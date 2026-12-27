@@ -1,0 +1,81 @@
+eznuclear:
+	make:
+		Filename: eznuclear.png
+	idle:
+		Filename: eznuclear.png
+	damaged-idle:
+		Filename: eznuclear.png
+		Start: 1
+	icon:
+		Filename: eznuclearicon.png
+
+ezfusion:
+	make:
+		Filename: ezfusion.png
+	idle:
+		Filename: ezfusion.png
+	damaged-idle:
+		Filename: ezfusion.png
+		Start: 1
+	icon:
+		Filename: ezfusionicon.png
+
+ezfinance:
+	make:
+		Filename: ezfinance.png
+	idle:
+		Filename: ezfinance.png
+	damaged-idle:
+		Filename: ezfinance.png
+		Start: 1
+	icon:
+		Filename: ezfinanceicon.png
+
+ezautoharv:
+	idle:
+		Filename: ezautoharv.png
+		Facings: 32
+	icon:
+		Filename: ezautoharvicon.png
+
+ezrefining:
+	icon:
+		Filename: ezrefiningicon.png
+
+ezcomposite:
+	icon:
+		Filename: ezcompositeicon.png
+
+ezoptics:
+	icon:
+		Filename: ezopticsicon.png
+
+ezarmour:
+	icon:
+		Filename: ezarmouricon.png
+
+ezair:
+	icon:
+		Filename: ezairicon.png
+
+ezcyber:
+	icon:
+		Filename: ezcybericon.png
+
+ezcommands:
+	scan:
+		Filename: ezscanicon.png
+	precision:
+		Filename: ezprecisionicon.png
+	gunrun:
+		Filename: ezgunrunicon.png
+	elite:
+		Filename: ezeliteicon.png
+
+afld:
+	icon:
+		Filename: ezafldicon.png
+
+atek:
+	icon:
+		Filename: ezatekicon.png

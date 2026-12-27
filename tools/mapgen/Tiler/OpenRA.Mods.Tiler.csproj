@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!-- Build-time only. An OpenRA utility command compiled into the playtest engine (GPLv3, .NET 8). -->
+	<PropertyGroup>
+		<PlaytestPath Condition="'$(PlaytestPath)' == ''">$(MSBuildThisFileDirectory)../../../../openra-europe-zero-day-tools/playtest</PlaytestPath>
+		<EngineRootPath>$(PlaytestPath)</EngineRootPath>
+	</PropertyGroup>
+	<Import Project="$(EngineRootPath)/Directory.Build.props" />
+	<ItemGroup>
+		<ProjectReference Include="$(PlaytestPath)/OpenRA.Game/OpenRA.Game.csproj">
+			<Private>False</Private>
+		</ProjectReference>
+		<ProjectReference Include="$(PlaytestPath)/OpenRA.Mods.Common/OpenRA.Mods.Common.csproj">
+			<Private>False</Private>
+		</ProjectReference>
+	</ItemGroup>
+</Project>

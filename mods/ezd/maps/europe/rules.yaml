@@ -1,0 +1,203 @@
+lm.bigben:
+	Inherits: V01
+	RenderSprites:
+		Image: v01
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Tooltip:
+		Name: actor-lm-bigben-name
+
+lm.eiffel:
+	Inherits: V01
+	RenderSprites:
+		Image: oilb
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Tooltip:
+		Name: actor-lm-eiffel-name
+
+lm.brandenburg:
+	Inherits: V01
+	RenderSprites:
+		Image: v10
+	Building:
+		Footprint: x
+		Dimensions: 1,1
+	Tooltip:
+		Name: actor-lm-brandenburg-name
+
+lm.colosseum:
+	Inherits: V01
+	RenderSprites:
+		Image: v15
+	Building:
+		Footprint: x
+		Dimensions: 1,1
+	Tooltip:
+		Name: actor-lm-colosseum-name
+
+lm.royalpalace:
+	Inherits: V01
+	RenderSprites:
+		Image: miss
+	Building:
+		Footprint: xxx xxx xxx
+		Dimensions: 3,3
+	Tooltip:
+		Name: actor-lm-royalpalace-name
+
+lm.culturepalace:
+	Inherits: V01
+	RenderSprites:
+		Image: bio
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Tooltip:
+		Name: actor-lm-culturepalace-name
+
+lm.lavra:
+	Inherits: V01
+	RenderSprites:
+		Image: v01
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Tooltip:
+		Name: actor-lm-lavra-name
+
+lm.stbasil:
+	Inherits: V01
+	RenderSprites:
+		Image: miss
+	Building:
+		Footprint: xxx xxx xxx
+		Dimensions: 3,3
+	Tooltip:
+		Name: actor-lm-stbasil-name
+
+lm.anitkabir:
+	Inherits: V01
+	RenderSprites:
+		Image: miss
+	Building:
+		Footprint: xxx xxx xxx
+		Dimensions: 3,3
+	Tooltip:
+		Name: actor-lm-anitkabir-name
+
+lm.cityhall:
+	Inherits: V01
+	RenderSprites:
+		Image: v01
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Tooltip:
+		Name: actor-lm-cityhall-name
+
+lm.acropolis:
+	Inherits: V01
+	RenderSprites:
+		Image: v01
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Tooltip:
+		Name: actor-lm-acropolis-name
+
+lm.hagia:
+	Inherits: V01
+	RenderSprites:
+		Image: miss
+	Building:
+		Footprint: xxx xxx xxx
+		Dimensions: 3,3
+	Tooltip:
+		Name: actor-lm-hagia-name
+
+lm.pisa:
+	Inherits: V01
+	RenderSprites:
+		Image: v10
+	Building:
+		Footprint: x
+		Dimensions: 1,1
+	Tooltip:
+		Name: actor-lm-pisa-name
+
+lm.atomium:
+	Inherits: V01
+	RenderSprites:
+		Image: bio
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Tooltip:
+		Name: actor-lm-atomium-name
+
+lm.kinderdijk:
+	Inherits: V01
+	RenderSprites:
+		Image: windmill
+	Building:
+		Footprint: x
+		Dimensions: 1,1
+	Tooltip:
+		Name: actor-lm-kinderdijk-name
+
+lm.schonbrunn:
+	Inherits: V01
+	RenderSprites:
+		Image: miss
+	Building:
+		Footprint: xxx xxx xxx
+		Dimensions: 3,3
+	Tooltip:
+		Name: actor-lm-schonbrunn-name
+
+lm.praguecastle:
+	Inherits: V01
+	RenderSprites:
+		Image: v01
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Tooltip:
+		Name: actor-lm-praguecastle-name
+
+lm.neuschwanstein:
+	Inherits: V01
+	RenderSprites:
+		Image: v01
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Tooltip:
+		Name: actor-lm-neuschwanstein-name
+
+lm.stonehenge:
+	Inherits: V01
+	RenderSprites:
+		Image: brik
+	Building:
+		Footprint: x
+		Dimensions: 1,1
+	Tooltip:
+		Name: actor-lm-stonehenge-name
+
+lm.edinburgh:
+	Inherits: V01
+	RenderSprites:
+		Image: v01
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Tooltip:
+		Name: actor-lm-edinburgh-name
+
+World:
+	HomelandStartingLocations:
+		Homelands: england, france, germany, italy, spain, poland, ukraine, russia, turkey, sweden

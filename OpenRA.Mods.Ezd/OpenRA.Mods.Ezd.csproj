@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<EngineRootPath>../engine</EngineRootPath>
+	</PropertyGroup>
+
+	<Import Project="$(EngineRootPath)/Directory.Build.props" />
+
+	<ItemGroup Condition="'$(EzdUseBuiltEngine)' != 'true'">
+		<ProjectReference Include="$(EngineRootPath)/OpenRA.Game/OpenRA.Game.csproj">
+			<Private>False</Private>
+		</ProjectReference>
+
+		<ProjectReference Include="$(EngineRootPath)/OpenRA.Mods.Common/OpenRA.Mods.Common.csproj">
+			<Private>False</Private>
+		</ProjectReference>
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(EzdUseBuiltEngine)' == 'true'">
+		<PackageReference Remove="StyleCop.Analyzers;Roslynator.Analyzers;Roslynator.Formatting.Analyzers" />
+		<Reference Include="OpenRA.Game" HintPath="$(EngineRootPath)/bin/OpenRA.Game.dll" Private="false" />
+		<Reference Include="OpenRA.Mods.Common" HintPath="$(EngineRootPath)/bin/OpenRA.Mods.Common.dll" Private="false" />
+		<Compile Remove="obj/**/*.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="$(EngineRootPath)/AUTHORS">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,252 @@
+# Extend each RA base plan. The four personalities share a modern production pool.
+Player:
+	HarvesterBotModule:
+		HarvesterTypes: harv
+	-UnitBuilderBotModule@rush:
+	-UnitBuilderBotModule@normal:
+	-UnitBuilderBotModule@turtle:
+	-UnitBuilderBotModule@naval:
+	# The plan random base building rarely reaches: technology, economy, aircraft and ships.
+	EzdBotModule:
+		RequiresCondition: enable-rush-ai || enable-normal-ai || enable-turtle-ai || enable-naval-ai
+		ConstructionYardTypes: fact
+		RefineryTypes: proc
+		HarvesterTypes: harv
+		NavalBuildings: syrd
+		Buildings: proc:1, tent:1, weap:1, proc:2, dome:1, proc:3, ezhub:1, fix:1, syrd:1, afld:1, ezcycmd:1, atek:1, afld:2, proc:4, afld:3
+		Units:
+			heli: 2
+			ezatak: 2
+			ezmangusta: 2
+			ezrafale: 1
+			ezgripen: 1
+			ezhvfighter: 1
+			dd: 2
+			ss: 2
+			ezsea: 2
+	UnitBuilderBotModule@ezd:
+		RequiresCondition: enable-rush-ai || enable-normal-ai || enable-turtle-ai || enable-naval-ai
+		UnitQueues: Vehicle, Infantry, Ship, Aircraft, Defense
+		UnitLimits:
+			harv: 5
+			mrj: 2
+			ezsniper: 4
+			ezscout: 2
+		UnitsToBuild:
+			e1: 18
+			ezmbt: 18
+			ezleopard: 18
+			ezchallenger: 18
+			ezcentauro: 18
+			e3: 10
+			ezifv: 10
+			ezpizarro: 10
+			ezcv90: 10
+			ezborsuk: 10
+			ezfpv: 10
+			ezloiter: 10
+			ezstrike: 10
+			eztb2: 10
+			ftrk: 6
+			ezskyranger: 6
+			ezhvmlrs: 6
+			eztos: 6
+			ezswarm: 6
+			ezfpvtruck: 6
+			ezlancet: 6
+			arty: 6
+			ezcaesar: 6
+			ezkrab: 6
+			harv: 4
+			ezsniper: 4
+			mrj: 4
+			ezscout: 2
+			ezhvfighter: 4
+			ezrafale: 4
+			ezgripen: 4
+			heli: 4
+			ezatak: 4
+			ezmangusta: 4
+			ss: 12
+			ezs80: 12
+			dd: 12
+			ca: 12
+			ezsea: 12
+			ezmagura: 12
+			ezarmour: 1
+			ezair: 1
+			ezcyber: 1
+			ezcyfw: 1
+	BaseBuilderBotModule@rush:
+		PowerTypes: powr,eznuclear
+		DefenseTypes: pbox,gun,sam,ezlaser,ezdragonfire
+		BuildingLimits:
+			ezhub: 2
+			ezcycmd: 1
+			ezhvcms: 1
+		BuildingFractions:
+			ezhub: 9
+			ezcycmd: 3
+			ezlaser: 5
+			ezdragonfire: 5
+			ezhvcms: 2
+	SquadManagerBotModule@rush:
+		AirUnitsTypes: heli, ezmangusta, ezatak, ezfpv, ezloiter, ezstrike, eztb2, ezhvfighter, ezrafale, ezgripen
+		NavalUnitsTypes: ss, ezs80, dd, ca, lst, ezsea, ezmagura
+		ExcludeFromSquadsTypes: harv, mcv, ezscout, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby
+	BaseBuilderBotModule@normal:
+		PowerTypes: powr,eznuclear
+		DefenseTypes: pbox,gun,sam,ezlaser,ezdragonfire
+		BuildingLimits:
+			ezhub: 2
+			ezcycmd: 1
+			ezhvcms: 1
+		BuildingFractions:
+			ezhub: 5
+			ezcycmd: 3
+			ezlaser: 5
+			ezdragonfire: 5
+			ezhvcms: 2
+	SquadManagerBotModule@normal:
+		AirUnitsTypes: heli, ezmangusta, ezatak, ezfpv, ezloiter, ezstrike, eztb2, ezhvfighter, ezrafale, ezgripen
+		NavalUnitsTypes: ss, ezs80, dd, ca, lst, ezsea, ezmagura
+		ExcludeFromSquadsTypes: harv, mcv, ezscout, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby
+	BaseBuilderBotModule@turtle:
+		PowerTypes: powr,eznuclear
+		DefenseTypes: pbox,gun,sam,ezlaser,ezdragonfire
+		BuildingLimits:
+			ezhub: 2
+			ezcycmd: 1
+			ezhvcms: 1
+		BuildingFractions:
+			ezhub: 5
+			ezcycmd: 3
+			ezlaser: 5
+			ezdragonfire: 5
+			ezhvcms: 2
+	SquadManagerBotModule@turtle:
+		AirUnitsTypes: heli, ezmangusta, ezatak, ezfpv, ezloiter, ezstrike, eztb2, ezhvfighter, ezrafale, ezgripen
+		NavalUnitsTypes: ss, ezs80, dd, ca, lst, ezsea, ezmagura
+		ExcludeFromSquadsTypes: harv, mcv, ezscout, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby
+	BaseBuilderBotModule@naval:
+		PowerTypes: powr,eznuclear
+		DefenseTypes: pbox,gun,sam,ezlaser,ezdragonfire
+		BuildingLimits:
+			ezhub: 2
+			ezcycmd: 1
+			ezhvcms: 1
+		BuildingFractions:
+			ezhub: 5
+			ezcycmd: 3
+			ezlaser: 5
+			ezdragonfire: 5
+			ezhvcms: 2
+	SquadManagerBotModule@naval:
+		AirUnitsTypes: heli, ezmangusta, ezatak, ezfpv, ezloiter, ezstrike, eztb2, ezhvfighter, ezrafale, ezgripen
+		NavalUnitsTypes: ss, ezs80, dd, ca, lst, ezsea, ezmagura
+		ExcludeFromSquadsTypes: harv, mcv, ezscout, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby
+	SupportPowerBotModule:
+		Decisions:
+			ezstormshadow:
+				OrderName: EzStormShadow
+				Consideration@1:
+					Types: Structure
+					CheckRadius: 2c0
+			ezfrenchcruise:
+				OrderName: EzFrenchCruise
+				Consideration@1:
+					Types: Structure
+					CheckRadius: 2c0
+			ezsurge:
+				OrderName: EzSurge
+				Consideration@1:
+					Against: Ally
+					Types: Structure
+					CheckRadius: 2c0
+			ezlanding:
+				OrderName: EzLanding
+				Consideration@1:
+					Types: Structure
+					CheckRadius: 2c0
+			ezairlift:
+				OrderName: EzAirlift
+				Consideration@1:
+					Types: Structure
+					CheckRadius: 2c0
+			ezmobilise:
+				OrderName: EzMobilise
+				Consideration@1:
+					Against: Ally
+					Types: Structure
+					CheckRadius: 2c0
+			ezraid:
+				OrderName: EzRaid
+				Consideration@1:
+					Types: Structure
+					CheckRadius: 2c0
+			ezblackout:
+				OrderName: EzBlackout
+				Consideration@1:
+					Types: Structure
+					CheckRadius: 2c0
+			ezpatrol:
+				OrderName: EzPatrol
+				Consideration@1:
+					Types: Structure
+					CheckRadius: 2c0
+			cyberlockdown:
+				OrderName: CyberLockdown
+				Consideration@1:
+					Against: Ally
+					Types: Structure
+					CheckRadius: 2c0
+			ezscan:
+				OrderName: EzScan
+				Consideration@1:
+					Types: Structure
+					CheckRadius: 2c0
+			ezprecision:
+				OrderName: EzPrecision
+				Consideration@1:
+					Types: Structure
+					CheckRadius: 2c0
+			ezgunrun:
+				OrderName: EzGunrun
+				Consideration@1:
+					Types: Structure
+					CheckRadius: 2c0
+			ezelite:
+				OrderName: EzElite
+				Consideration@1:
+					Types: Structure
+					CheckRadius: 2c0
+			ezhvcruisestrike:
+				OrderName: EzhvCruiseStrike
+				Consideration@1:
+					Types: Structure
+					CheckRadius: 2c0
+			ezhvbomberraid:
+				OrderName: EzhvBomberRaid
+				Consideration@1:
+					Types: Structure
+					CheckRadius: 2c0
+			ezhvhypersonicstrike:
+				OrderName: EzhvHypersonicStrike
+				Consideration@1:
+					Types: Structure
+					CheckRadius: 2c0
+			cybergridattack:
+				OrderName: CyberGridAttack
+				Consideration@1:
+					Types: Structure
+					CheckRadius: 2c0
+			cyberransomware:
+				OrderName: CyberRansomware
+				Consideration@1:
+					Types: Structure
+					CheckRadius: 2c0
+			cybertakeover:
+				OrderName: CyberTakeover
+				Consideration@1:
+					Types: Drone, Vehicle
+					CheckRadius: 3c0

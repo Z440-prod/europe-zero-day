@@ -1,0 +1,543 @@
+# Heavy weapons. Each one has counters, listed in docs/counters-heavy.md.
+
+# Rocket artillery. Firing gives away the launcher.
+EZHVMLRS:
+	Inherits: ^Vehicle
+	Inherits@GAINSEXPERIENCE: ^GainsExperience
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Buildable:
+		Queue: Vehicle
+		BuildPaletteOrder: 400
+		Prerequisites: techcenter, ~techlevel.high
+		Description: actor-ezhvmlrs.description
+	Valued:
+		Cost: 1800
+	Tooltip:
+		Name: actor-ezhvmlrs.name
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	-ClassicFacingBodyOrientation:
+	BodyOrientation:
+		QuantizedFacings: 32
+	Health:
+		HP: 18000
+	Armor:
+		Type: Light
+	Mobile:
+		Speed: 95
+		Locomotor: heavywheeled
+	RevealsShroud:
+		Range: 6c0
+		RevealGeneratedShroud: False
+	Armament:
+		Weapon: EzhvRocketSalvo
+		LocalOffset: -256,-128,400, -256,128,400
+	AttackFrontal:
+		FacingTolerance: 0
+		TargetFrozenActors: True
+		ForceFireIgnoresActors: True
+	AutoTarget:
+		ScanRadius: 18
+	RevealOnFire:
+		Duration: 200
+		Radius: 3c0
+	AnnounceOnSeen:
+		PingRadar: true
+		Notification: EnemyUnitsApproaching
+		TextNotification: notification-ezhv-mlrs-detected
+	FireWarheadsOnDeath:
+		Weapon: ArtilleryExplode
+		EmptyWeapon: UnitExplodeSmall
+
+EZHVRAIL:
+	Inherits: ^TrackedVehicle
+	Inherits@GAINSEXPERIENCE: ^GainsExperience
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Buildable:
+		Queue: Vehicle
+		BuildPaletteOrder: 401
+		Prerequisites: ~disabled
+		Description: actor-ezhvrail.description
+	Valued:
+		Cost: 2200
+	Tooltip:
+		Name: actor-ezhvrail.name
+		GenericName: actor-ezhvrail.generic-name
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	-ClassicFacingBodyOrientation:
+	BodyOrientation:
+		QuantizedFacings: 32
+	Health:
+		HP: 70000
+	Armor:
+		Type: Heavy
+	Mobile:
+		Speed: 85
+		TurnSpeed: 24
+	RevealsShroud:
+		Range: 8c0
+		RevealGeneratedShroud: False
+	Turreted:
+		TurnSpeed: 24
+	WithSpriteTurret:
+	Armament:
+		Weapon: EzhvRailShot
+		LocalOffset: 768,0,200
+		Recoil: 128
+		RecoilRecovery: 16
+	AttackTurreted:
+	Selectable:
+		DecorationBounds: 1280, 1280
+
+EZHVGUNSHIP:
+	Inherits: ^Helicopter
+	Inherits@AUTOTARGET: ^AutoTargetAllAssaultMove
+	Buildable:
+		Queue: Aircraft
+		BuildAtProductionType: Helicopter
+		BuildPaletteOrder: 400
+		Prerequisites: ~disabled
+		Description: actor-ezhvgunship.description
+	Valued:
+		Cost: 1900
+	Tooltip:
+		Name: actor-ezhvgunship.name
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	-ClassicFacingBodyOrientation:
+	BodyOrientation:
+		QuantizedFacings: 32
+	Health:
+		HP: 18000
+	RevealsShroud:
+		Range: 11c0
+		Type: GroundPosition
+		RevealGeneratedShroud: False
+	Armament@GUN:
+		Weapon: ChainGun
+		LocalOffset: 600,0,-60
+		MuzzleSequence: muzzle
+		PauseOnCondition: !ammo
+	Armament@MISSILE:
+		Name: secondary
+		Weapon: HellfireAG
+		LocalOffset: 0,-400,-85, 0,400,-85
+		PauseOnCondition: !ammo
+	AttackAircraft:
+		Armaments: primary, secondary
+		FacingTolerance: 80
+		PersistentTargeting: false
+		AttackType: Hover
+		OpportunityFire: False
+	WithMuzzleOverlay:
+	Aircraft:
+		TurnSpeed: 28
+		Speed: 150
+	AutoTarget:
+		InitialStance: Defend
+		InitialStanceAI: AttackAnything
+	WithIdleOverlay@ROTORAIR:
+		Offset: 0,0,85
+		Sequence: rotor
+		RequiresCondition: airborne
+	WithIdleOverlay@ROTORGROUND:
+		Offset: 0,0,85
+		Sequence: slow-rotor
+		RequiresCondition: !airborne
+	AmmoPool:
+		Armaments: primary, secondary
+		Ammo: 32
+		AmmoCondition: ammo
+	Rearmable:
+		RearmActors: hpad
+	WithAmmoPipsDecoration:
+		Position: BottomLeft
+		Margin: 4, 3
+		RequiresSelection: true
+		PipCount: 8
+	-SpawnActorOnDeath:
+	FireWarheadsOnDeath:
+		Weapon: UnitExplode
+
+# Stealth: unseen until it shoots, unless something that detects cloaked units is near.
+^EzhvStealth:
+	Cloak:
+		InitialDelay: 0
+		CloakDelay: 75
+		UncloakOn: Attack, Damage
+		CloakSound:
+		UncloakSound:
+
+EZHVFIGHTER:
+	Inherits: ^Plane
+	Inherits@STEALTH: ^EzhvStealth
+	Inherits@AUTOTARGET: ^AutoTargetAllAssaultMove
+	Buildable:
+		Queue: Aircraft
+		BuildAtProductionType: Plane
+		BuildPaletteOrder: 401
+		Prerequisites: ~afld, techcenter, ~techlevel.high
+		Description: actor-ezhvfighter.description
+	Valued:
+		Cost: 2000
+	Tooltip:
+		Name: actor-ezhvfighter.name
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	BodyOrientation:
+		QuantizedFacings: 32
+	Health:
+		HP: 9000
+	RevealsShroud:
+		Range: 11c0
+		Type: GroundPosition
+		RevealGeneratedShroud: False
+	Armament@AIR:
+		Weapon: EzhvAirMissile
+		LocalOffset: 0,-400,0, 0,400,0
+		PauseOnCondition: !ammo
+	Armament@GROUND:
+		Name: secondary
+		Weapon: EzhvStandoffMissile
+		LocalOffset: 0,-400,0, 0,400,0
+		PauseOnCondition: !ammo
+	AttackAircraft:
+		Armaments: primary, secondary
+		FacingTolerance: 80
+		PersistentTargeting: false
+		OpportunityFire: False
+	Aircraft:
+		CruiseAltitude: 2560
+		TurnSpeed: 24
+		Speed: 270
+		RepulsionSpeed: 40
+		MaximumPitch: 56
+	AutoTarget:
+		InitialStance: Defend
+		InitialStanceAI: AttackAnything
+	AmmoPool:
+		Armaments: primary, secondary
+		Ammo: 6
+		AmmoCondition: ammo
+	Rearmable:
+		RearmActors: afld, afld.ukraine
+	WithAmmoPipsDecoration:
+		Position: BottomLeft
+		Margin: 4, 3
+		RequiresSelection: true
+		PipCount: 6
+	-SpawnActorOnDeath:
+	FireWarheadsOnDeath@AIR:
+		Weapon: UnitExplode
+		RequiresCondition: airborne
+
+# Flown in by the Bomber Command support power.
+EZHVBOMBER:
+	Inherits: ^NeutralPlane
+	Inherits@STEALTH: ^EzhvStealth
+	BodyOrientation:
+		QuantizedFacings: 32
+	Tooltip:
+		Name: actor-ezhvbomber.name
+	Health:
+		HP: 24000
+	Aircraft:
+		CruiseAltitude: 2560
+		TurnSpeed: 20
+		Speed: 220
+		Repulsable: False
+	AttackBomber:
+		FacingTolerance: 8
+	Armament:
+		Weapon: EzhvStealthBomb
+		PauseOnCondition: !ammo
+	AmmoPool:
+		Ammo: 8
+		AmmoCondition: ammo
+	-Selectable:
+	Interactable:
+	-Voiced:
+	-MustBeDestroyed:
+	-EjectOnDeath:
+	-SpawnActorOnDeath:
+	-ActorLostNotification:
+	-MapEditorData:
+	RejectsOrders:
+	FireWarheadsOnDeath@AIR:
+		Weapon: UnitExplode
+		RequiresCondition: airborne
+
+# A cruise missile is a real flying thing, so air defence can shoot it down.
+EZHVCRUISE:
+	Inherits: ^NeutralPlane
+	BodyOrientation:
+		QuantizedFacings: 32
+	Tooltip:
+		Name: actor-ezhvcruise.name
+	Health:
+		HP: 6000
+	Aircraft:
+		CruiseAltitude: 1c768
+		TurnSpeed: 20
+		Speed: 260
+		Repulsable: False
+	RevealsShroud:
+		Range: 2c0
+		Type: GroundPosition
+	AttackBomber:
+		FacingTolerance: 16
+	Armament:
+		Weapon: EzhvCruiseWarhead
+	GrantConditionOnAttack:
+		Condition: spent
+	KillsSelf:
+		RequiresCondition: spent
+		RemoveInstead: true
+	LeavesTrails:
+		Offsets: -600,0,0
+		MovingInterval: 2
+		Image: smokey
+		SpawnAtLastPosition: False
+		Type: CenterPosition
+	-Selectable:
+	Interactable:
+	-Voiced:
+	-MustBeDestroyed:
+	-EjectOnDeath:
+	-SpawnActorOnDeath:
+	-ActorLostNotification:
+	-MapEditorData:
+	-CaptureManager:
+	-Capturable:
+	-CaptureNotification:
+	-UpdatesPlayerStatistics:
+	RejectsOrders:
+	FireWarheadsOnDeath@AIR:
+		Weapon: UnitExplodeSmall
+		RequiresCondition: airborne
+
+EZHVSAM:
+	Inherits: ^Defense
+	Inherits@IDISABLE: ^DisableOnLowPowerOrPowerDown
+	Inherits@AUTOTARGET: ^AutoTargetAir
+	Inherits@shape: ^2x2Shape
+	Selectable:
+		Bounds: 2048, 2048
+	Buildable:
+		Queue: Defense
+		BuildPaletteOrder: 400
+		Prerequisites: ~disabled
+		Description: actor-ezhvsam.description
+	Valued:
+		Cost: 2000
+	Tooltip:
+		Name: actor-ezhvsam.name
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Health:
+		HP: 60000
+	Armor:
+		Type: Heavy
+	BodyOrientation:
+		QuantizedFacings: 32
+	RevealsShroud:
+		Range: 14c0
+		RevealGeneratedShroud: False
+	DetectCloaked:
+		Range: 16c0
+	Turreted:
+		TurnSpeed: 80
+		InitialFacing: 0
+		RealignDelay: -1
+		RequiresCondition: !build-incomplete
+	WithSpriteTurret:
+		RequiresCondition: !build-incomplete
+		Recoils: false
+	Armament:
+		Weapon: EzhvLongSam
+		LocalOffset: 0,-200,600, 0,200,600
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete
+	RenderRangeCircle:
+		RangeCircleType: aa
+	RenderDetectionCircle:
+	Power:
+		Amount: -100
+
+^EzhvSilo:
+	Inherits: ^Building
+	Inherits@shape: ^2x2Shape
+	Inherits@power: ^DisableOnLowPower
+	Selectable:
+		Bounds: 2048, 2048
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Health:
+		HP: 80000
+	Armor:
+		Type: Wood
+	RevealsShroud:
+		Range: 5c0
+	SupportPowerChargeBar:
+	MustBeDestroyed:
+		RequiredForShortGame: false
+	ProvidesPrerequisite@buildingname:
+
+EZHVCMS:
+	Inherits: ^EzhvSilo
+	Buildable:
+		Queue: Defense
+		BuildPaletteOrder: 401
+		Prerequisites: techcenter, ~techlevel.high
+		BuildLimit: 1
+		Description: actor-ezhvcms.description
+	Valued:
+		Cost: 2500
+	Tooltip:
+		Name: actor-ezhvcms.name
+	Power:
+		Amount: -120
+	AirstrikePower:
+		OrderName: EzhvCruiseStrike
+		# The hypersonic strike takes this slot when superweapons are allowed.
+		Prerequisites: !techlevel.unrestricted
+		PauseOnCondition: disabled
+		IconImage: ezhvpowers
+		Icon: cruise
+		ChargeInterval: 6000
+		Name: actor-ezhvcms.power-name
+		Description: actor-ezhvcms.power-description
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		IncomingSpeechNotification: EnemyUnitsApproaching
+		IncomingTextNotification: notification-ezhv-cruise-incoming
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		DisplayBeacon: true
+		DisplayRadarPing: true
+		BeaconPoster: atomicon
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		UnitType: ezhvcruise
+		SquadSize: 3
+		SquadOffset: 1536,1536,0
+		CameraActor: camera
+		CameraRemoveDelay: 75
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: paradirection
+		SupportPowerPaletteOrder: 40
+	NukePower:
+		OrderName: EzhvHypersonicStrike
+		Prerequisites: techlevel.unrestricted
+		PauseOnCondition: disabled
+		Cursor: nuke
+		IconImage: ezhvpowers
+		Icon: hyper
+		ChargeInterval: 9000
+		Name: actor-ezhvhsm.power-name
+		Description: actor-ezhvhsm.power-description
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		IncomingSpeechNotification: AbombLaunchDetected
+		IncomingTextNotification: notification-ezhv-hypersonic-incoming
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		DisplayBeacon: true
+		DisplayRadarPing: true
+		BeaconPoster: atomicon
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		MissileWeapon: EzhvHypersonicWarhead
+		MissileImage: ezhvhypermissile
+		MissileDelay: 5
+		FlightDelay: 150
+		FlightVelocity: 1c0
+		SpawnOffset: 0,0,512
+		CameraRange: 8c0
+		SupportPowerPaletteOrder: 40
+
+EZHVHSM:
+	Inherits: ^EzhvSilo
+	Buildable:
+		Queue: Defense
+		BuildPaletteOrder: 402
+		Prerequisites: ~disabled
+		BuildLimit: 1
+		Description: actor-ezhvhsm.description
+	Valued:
+		Cost: 2500
+	Tooltip:
+		Name: actor-ezhvhsm.name
+	Power:
+		Amount: -150
+	NukePower:
+		OrderName: EzhvHypersonicStrike
+		PauseOnCondition: disabled
+		Cursor: nuke
+		IconImage: ezhvpowers
+		Icon: hyper
+		ChargeInterval: 9000
+		Name: actor-ezhvhsm.power-name
+		Description: actor-ezhvhsm.power-description
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		IncomingSpeechNotification: AbombLaunchDetected
+		IncomingTextNotification: notification-ezhv-hypersonic-incoming
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		DisplayBeacon: true
+		DisplayRadarPing: true
+		BeaconPoster: atomicon
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		MissileWeapon: EzhvHypersonicWarhead
+		MissileImage: ezhvhypermissile
+		MissileDelay: 5
+		FlightDelay: 150
+		FlightVelocity: 1c0
+		SpawnOffset: 0,0,512
+		CameraRange: 8c0
+		SupportPowerPaletteOrder: 101
+
+EZHVBMB:
+	Inherits: ^EzhvSilo
+	Buildable:
+		Queue: Defense
+		BuildPaletteOrder: 403
+		Prerequisites: ~disabled
+		BuildLimit: 1
+		Description: actor-ezhvbmb.description
+	Valued:
+		Cost: 2200
+	Tooltip:
+		Name: actor-ezhvbmb.name
+	Power:
+		Amount: -80
+	AirstrikePower:
+		OrderName: EzhvBomberRaid
+		PauseOnCondition: disabled
+		IconImage: ezhvpowers
+		Icon: bomber
+		ChargeInterval: 7500
+		Name: actor-ezhvbmb.power-name
+		Description: actor-ezhvbmb.power-description
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		IncomingSpeechNotification: EnemyUnitsApproaching
+		IncomingTextNotification: notification-ezhv-bomber-incoming
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		DisplayBeacon: true
+		DisplayRadarPing: true
+		BeaconPoster: pbmbicon
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		UnitType: ezhvbomber
+		CameraActor: camera
+		CameraRemoveDelay: 75
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: paradirection
+		SupportPowerPaletteOrder: 102

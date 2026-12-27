@@ -1,0 +1,370 @@
+# Reactor output is independent of hit points. A blackout suppresses output, not overheating.
+^EzReactor:
+	Inherits: ^Building
+	Inherits@POWER_OUTAGE: ^DisabledByPowerOutage
+	Inherits@shape: ^3x2Shape
+	Buildable:
+		Queue: Building
+	ProvidesPrerequisite:
+		Prerequisite: anypower
+	Building:
+		Footprint: xxx xxx
+		Dimensions: 3,2
+	Selectable:
+		Bounds: 3072, 2048
+	Armor:
+		Type: Wood
+	RevealsShroud:
+		Range: 5c0
+	CyberAffected:
+		BlackoutCondition: ez-blackout
+	Power:
+		RequiresCondition: !disabled && !ez-blackout && !ez-ransom && !build-incomplete
+	Targetable:
+		TargetTypes: GroundActor, Structure, C4, DetonateAttack, SpyInfiltrate
+
+EZNUCLEAR:
+	Inherits: ^EzReactor
+	Buildable:
+		BuildPaletteOrder: 114
+		Prerequisites: dome, ~techlevel.medium
+		Description: actor-eznuclear.description
+	Valued:
+		Cost: 1450
+	Tooltip:
+		Name: actor-eznuclear.name
+	Health:
+		HP: 90000
+	Power:
+		Amount: 600
+	WithRangeCircle:
+		Type: ezmeltdown
+		Range: 5c0
+		Color: FF5B2B80
+	FireWarheadsOnDeath:
+		Type: CenterPosition
+		Weapon: EzMeltdown
+		EmptyWeapon: EzMeltdown
+
+EZFUSION:
+	Inherits: ^EzReactor
+	Buildable:
+		BuildPaletteOrder: 115
+		Prerequisites: ~disabled
+		Description: actor-ezfusion.description
+		BuildLimit: 1
+	Valued:
+		Cost: 3500
+	Tooltip:
+		Name: actor-ezfusion.name
+	Health:
+		HP: 140000
+	Power:
+		Amount: 1500
+	-Capturable:
+	-CapturableProgressBar:
+	-CapturableProgressBlink:
+
+EZFINANCE:
+	Inherits: ^Building
+	# The build limit only greys out the icon when the building reports itself to the tech tree.
+	ProvidesPrerequisite@buildingname:
+	Inherits@shape: ^2x2Shape
+	Inherits@power: ^DisableOnLowPowerOrPowerDown
+	Selectable:
+		Bounds: 2048, 2048
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 165
+		Prerequisites: ~disabled
+		BuildLimit: 2
+		Description: actor-ezfinance.description
+	Valued:
+		Cost: 1800
+	Tooltip:
+		Name: actor-ezfinance.name
+	Health:
+		HP: 70000
+	Armor:
+		Type: Wood
+	RevealsShroud:
+		Range: 4c0
+	Power:
+		Amount: -60
+	-Capturable:
+	-CapturableProgressBar:
+	-CapturableProgressBlink:
+	CashTrickler:
+		PauseOnCondition: disabled || ez-ransom || build-incomplete
+		InitialDelay: 49
+		Interval: 49
+		Amount: 40
+
+EZAUTOHARV:
+	Inherits: HARV
+	Buildable:
+		BuildPaletteOrder: 111
+		Prerequisites: ~disabled
+		Description: actor-ezautoharv.description
+	Valued:
+		Cost: 1550
+	Tooltip:
+		Name: actor-ezautoharv.name
+	Health:
+		HP: 47000
+	Mobile:
+		Speed: 86
+	Harvester:
+		SearchOnCreation: true
+		SearchFromProcRadius: 28
+		SearchFromHarvesterRadius: 16
+		BaleLoadDelay: 3
+		BaleUnloadAmount: 2
+	StoresResources:
+		Capacity: 28
+	-ClassicFacingBodyOrientation:
+	BodyOrientation:
+		QuantizedFacings: 32
+	WithHarvesterSpriteBody:
+		ImageByFullness: ezautoharv
+	WithDockingAnimation:
+		DockSequence: idle
+		DockLoopSequence: idle
+	WithHarvestAnimation:
+		HarvestSequence: idle
+
+# Completed research is a permanent, non-spatial prerequisite owned by the player.
+# The shared Defense queue makes a doctrine decision exclusive even with several yards.
+^EzResearch:
+	AlwaysVisible:
+	Interactable:
+	RenderSprites:
+	ProvidesPrerequisite:
+	Buildable:
+		Queue: Defense
+		BuildLimit: 1
+
+EZREFINING:
+	Inherits: ^EzResearch
+	Buildable:
+		BuildPaletteOrder: 550
+		Prerequisites: ~disabled
+		Description: actor-ezrefining.description
+	Valued:
+		Cost: 1500
+	Tooltip:
+		Name: actor-ezrefining.name
+
+EZCOMPOSITE:
+	Inherits: ^EzResearch
+	Buildable:
+		BuildPaletteOrder: 551
+		Prerequisites: ~disabled
+		Description: actor-ezcomposite.description
+	Valued:
+		Cost: 1750
+	Tooltip:
+		Name: actor-ezcomposite.name
+
+EZOPTICS:
+	Inherits: ^EzResearch
+	Buildable:
+		BuildPaletteOrder: 552
+		Prerequisites: ~disabled
+		Description: actor-ezoptics.description
+	Valued:
+		Cost: 900
+	Tooltip:
+		Name: actor-ezoptics.name
+
+^EzDoctrine:
+	Inherits: ^EzResearch
+	ProvidesPrerequisite@CHOICE:
+		Prerequisite: ez.doctrine
+	Buildable:
+		Prerequisites: ~ez.rank2, ~!ez.doctrine
+		BuildDuration: 25
+		BuildDurationModifier: 100
+	Valued:
+		Cost: 0
+
+EZARMOUR:
+	Inherits: ^EzDoctrine
+	Buildable:
+		BuildPaletteOrder: 540
+		Description: actor-ezarmour.description
+	Tooltip:
+		Name: actor-ezarmour.name
+
+EZAIR:
+	Inherits: ^EzDoctrine
+	Buildable:
+		BuildPaletteOrder: 541
+		Description: actor-ezair.description
+	Tooltip:
+		Name: actor-ezair.name
+
+EZCYBER:
+	Inherits: ^EzDoctrine
+	Buildable:
+		BuildPaletteOrder: 542
+		Description: actor-ezcyber.description
+	Tooltip:
+		Name: actor-ezcyber.name
+
+^Vehicle:
+	GrantConditionOnPrerequisite@EZARMOUR:
+		Prerequisites: ezarmour
+		Condition: ez-armour
+	ReloadDelayMultiplier@EZARMOUR:
+		RequiresCondition: ez-armour
+		Modifier: 88
+	DamageMultiplier@EZARMOUR:
+		RequiresCondition: ez-armour
+		Modifier: 90
+
+^Plane:
+	ProductionTimeMultiplier@EZAIR:
+		Prerequisites: ezair
+		Multiplier: 80
+
+ezcycmd:
+	GrantConditionOnPrerequisite@EZCYBER:
+		Prerequisites: ezcyber
+		Condition: ez-cyber
+	CyberBandwidth@EZCYBER:
+		RequiresCondition: ez-cyber && !disabled
+		RequiresLink: true
+		Amount: 1
+
+DOME:
+	CommanderStatus:
+	ProvidesPrerequisite@EZUPLINK:
+		Prerequisite: ez.uplink
+		RequiresCondition: !jammed && !disabled && !build-incomplete && !ez-ransom && !ez-ddos
+
+# One radar station must be working. Rank and unspent credits survive radar loss.
+Player:
+	Commander:
+	GrantConditionOnPrerequisite@EZUPLINK:
+		Prerequisites: ez.uplink
+		Condition: ez-uplink
+	SpawnActorPower@EZSCAN:
+		EffectImage: explosion
+		OrderName: EzScan
+		Prerequisites: ez.rank1, dome
+		PauseOnCondition: !ez-call || !ez-uplink
+		IconImage: ezcommands
+		Icon: scan
+		Name: actor-ezscan.name
+		Description: actor-ezscan.description
+		ChargeInterval: 300
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		DisplayRadarPing: true
+		SupportPowerPaletteOrder: 10
+		Actor: camera
+		LifeTime: 300
+		DeploySound: sonpulse.aud
+		IncomingTextNotification: notification-ez-scan
+	AirstrikePower@EZPRECISION:
+		OrderName: EzPrecision
+		Prerequisites: ez.rank2, dome, !ez.rank3
+		PauseOnCondition: !ez-call || !ez-uplink
+		IconImage: ezcommands
+		Icon: precision
+		Name: actor-ezprecision.name
+		Description: actor-ezprecision.description
+		ChargeInterval: 750
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		DisplayRadarPing: true
+		SupportPowerPaletteOrder: 20
+		UnitType: ezhvcruise
+		CameraActor: camera
+		CameraRemoveDelay: 75
+		IncomingSpeechNotification: EnemyUnitsApproaching
+		IncomingTextNotification: notification-ez-precision
+		DisplayBeacon: true
+		BeaconPoster: pbmbicon
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		UseDirectionalTarget: true
+		DirectionArrowAnimation: paradirection
+	AirstrikePower@EZGUNRUN:
+		OrderName: EzGunrun
+		Prerequisites: ez.rank3, dome, !ez.rank5
+		PauseOnCondition: !ez-call || !ez-uplink
+		IconImage: ezcommands
+		Icon: gunrun
+		Name: actor-ezgunrun.name
+		Description: actor-ezgunrun.description
+		ChargeInterval: 1000
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		DisplayRadarPing: true
+		SupportPowerPaletteOrder: 20
+		UnitType: ezflyby
+		CameraActor: camera
+		CameraRemoveDelay: 75
+		IncomingSpeechNotification: EnemyUnitsApproaching
+		IncomingTextNotification: notification-ez-gunrun
+		DisplayBeacon: true
+		BeaconPoster: pbmbicon
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		UseDirectionalTarget: true
+		DirectionArrowAnimation: paradirection
+	ParatroopersPower@EZELITE:
+		OrderName: EzElite
+		Prerequisites: ez.rank5, dome
+		PauseOnCondition: !ez-call || !ez-uplink
+		IconImage: ezcommands
+		Icon: elite
+		Name: actor-ezelite.name
+		Description: actor-ezelite.description
+		ChargeInterval: 1500
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		DisplayRadarPing: true
+		SupportPowerPaletteOrder: 20
+		DropItems: e1r1, e1r1, e3r1, e3r1, ezsniper, medi
+		ReinforcementsArrivedSpeechNotification: ReinforcementsArrived
+		ReinforcementsArrivedTextNotification: notification-reinforcements-have-arrived
+		AllowImpassableCells: false
+		QuantizedFacings: 8
+		CameraActor: camera.paradrop
+		IncomingSpeechNotification: EnemyUnitsApproaching
+		IncomingTextNotification: notification-ez-elite
+		DisplayBeacon: true
+		BeaconPoster: pinficon
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		UseDirectionalTarget: true
+		DirectionArrowAnimation: paradirection
+
+# Both strike platforms are interceptable aircraft with a fixed, single flight path.
+EZFLYBY:
+	Inherits: EZHVBOMBER
+	-Cloak:
+	RenderSprites:
+		Image: ezhvgunship
+	Tooltip:
+		Name: actor-ezhvgunship.name
+	Health:
+		HP: 15000
+	Aircraft:
+		Speed: 145
+		CruiseAltitude: 1c768
+	WithIdleOverlay@ROTORAIR:
+		Offset: 0,0,85
+		Sequence: rotor
+		RequiresCondition: airborne
+	Armament:
+		Weapon: EzStrafe

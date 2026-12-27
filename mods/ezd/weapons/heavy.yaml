@@ -1,0 +1,147 @@
+# Jammable: the jammer truck deflects these rockets.
+EzhvRocketSalvo:
+	Inherits: ^AntiGroundMissile
+	ReloadDelay: 300
+	Range: 18c0
+	MinRange: 6c0
+	Burst: 8
+	BurstDelays: 4
+	Report: missile1.aud
+	TargetActorCenter: true
+	Projectile: Missile
+		Speed: 298
+		Inaccuracy: 1c256
+		CruiseAltitude: 4c0
+		RangeLimit: 26c0
+		Image: MISSILE
+		TrailImage: smokey
+		HorizontalRateOfTurn: 40
+	Warhead@1Dam: SpreadDamage
+		Spread: 426
+		Damage: 7000
+		Versus:
+			None: 100
+			Wood: 65
+			Light: 80
+			Heavy: 45
+			Concrete: 50
+
+EzhvRailShot:
+	ReloadDelay: 70
+	Range: 8c0
+	Report: turret1.aud
+	ValidTargets: Ground, Water, GroundActor, WaterActor
+	Projectile: Railgun
+		Duration: 12
+		BeamWidth: 64
+		BeamColor: A0E8FFE0
+		HelixColor: 40A0FFC0
+		HelixRadius: 64
+		DamageActorsInLine: true
+	Warhead@1Dam: SpreadDamage
+		Spread: 96
+		Damage: 22000
+		ValidTargets: GroundActor, WaterActor
+		ValidRelationships: Enemy, Neutral
+		Versus:
+			None: 10
+			Wood: 35
+			Light: 100
+			Heavy: 100
+			Concrete: 20
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		Explosions: med_explosion
+		ImpactSounds: kaboom12.aud
+
+EzhvAirMissile:
+	Inherits: Nike
+	ReloadDelay: 25
+	Range: 8c0
+	Burst: 2
+	BurstDelays: 6
+	Projectile: Missile
+		Speed: 600
+		RangeLimit: 14c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 7000
+
+EzhvStandoffMissile:
+	Inherits: Maverick
+	ReloadDelay: 40
+	Range: 8c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 6000
+		Versus:
+			Wood: 40
+			Concrete: 25
+
+EzhvLongSam:
+	Inherits: Nike
+	ReloadDelay: 60
+	Range: 16c0
+	MinRange: 3c0
+	Burst: 2
+	BurstDelays: 8
+	Projectile: Missile
+		Speed: 640
+		RangeLimit: 22c0
+		TrailImage: smokey
+		CloseEnough: 0c600
+	Warhead@1Dam: SpreadDamage
+		Damage: 9000
+
+EzhvStealthBomb:
+	Inherits: ParaBomb
+	ReloadDelay: 4
+	Range: 4c0
+	Warhead@1Dam: SpreadDamage
+		Spread: 1c0
+		Damage: 26000
+		Versus:
+			None: 60
+			Wood: 70
+			Light: 75
+			Heavy: 50
+			Concrete: 40
+
+EzhvCruiseWarhead:
+	ReloadDelay: 100
+	Range: 1c0
+	ValidTargets: Ground, Water, GroundActor, WaterActor
+	Projectile: InstantHit
+	Warhead@1Dam: SpreadDamage
+		Spread: 768
+		Damage: 30000
+		Falloff: 100, 60, 25, 10, 0
+		ValidTargets: GroundActor, WaterActor
+		Versus:
+			Wood: 75
+			Heavy: 70
+			Concrete: 50
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@2Smu: LeaveSmudge
+		SmudgeType: Crater
+		ValidTargets: Ground, Infantry
+	Warhead@3Eff: CreateEffect
+		Explosions: building
+		ImpactSounds: kaboom22.aud
+
+EzhvHypersonicWarhead:
+	ValidTargets: Ground, Water, GroundActor, WaterActor, Trees
+	Warhead@1Dam: SpreadDamage
+		Spread: 1c0
+		Damage: 110000
+		Falloff: 100, 55, 25, 8, 0
+		ValidTargets: GroundActor, WaterActor, Trees
+		Versus:
+			Heavy: 80
+			Concrete: 70
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@2Smu: LeaveSmudge
+		SmudgeType: Scorch
+		ValidTargets: Ground, Infantry
+		Size: 2
+	Warhead@3Eff: CreateEffect
+		Explosions: building
+		ImpactSounds: kaboom1.aud

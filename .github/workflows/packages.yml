@@ -1,0 +1,161 @@
+name: Build Europe Zero Day packages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags:
+      - 'release-*'
+
+# Only a deliberate release tag may publish the three verified bundles.
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+  DOTNET_MULTILEVEL_LOOKUP: '0'
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Choose a common, shell-safe version for all platforms
+        id: version
+        shell: bash
+        run: |
+          version="playtest-${GITHUB_RUN_NUMBER}"
+          if [[ "$GITHUB_REF" == refs/tags/release-* ]]; then
+            [[ "$GITHUB_REF_NAME" =~ ^release-[0-9]{8}$ ]] || {
+              echo 'Use a numeric release tag such as release-20261226.' >&2
+              exit 1
+            }
+            version="$GITHUB_REF_NAME"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          dotnet-version: '6.0.428'
+      - name: Build and verify the game under Xvfb
+        shell: bash
+        run: |
+          python3 tools/ci-verify.py source
+          test "$(dotnet --version)" = 6.0.428
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri libopenal1 libsdl2-2.0-0
+          xvfb-run -a -s "-screen 0 1920x1080x24" tools/verify-game.sh
+      # Use explicit globs. The profile also contains the local content install.
+      - name: Save game screenshots and diagnostics for review
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Game-checks-${{ github.run_id }}-${{ github.run_attempt }}
+          include-hidden-files: true
+          path: |
+            .build/logs/*.log
+            .build/config/openra/Logs/exception*.log
+            .build/config/openra/Screenshots/ezd/**/*.png
+          if-no-files-found: warn
+          retention-days: 7
+
+  package:
+    needs: validate
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            runner: ubuntu-24.04
+          - platform: linux
+            runner: ubuntu-24.04
+          - platform: macos
+            runner: macos-15
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    env:
+      PLATFORM: ${{ matrix.platform }}
+      VERSION_TAG: ${{ needs.validate.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          dotnet-version: '6.0.428'
+      - name: Install Windows cross-packaging tools
+        if: matrix.platform == 'windows'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends imagemagick nsis wine64 xauth xvfb zip p7zip-full
+          if ! command -v wine64; then
+            test -x /usr/lib/wine/wine64
+            echo /usr/lib/wine >> "$GITHUB_PATH"
+          fi
+      - name: Install Linux packaging tools
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends desktop-file-utils squashfs-tools
+      - name: Package with the SDK and inspect extracted files
+        shell: bash
+        run: |
+          test "$(dotnet --version)" = 6.0.428
+          make
+          mkdir dist
+          script="$PWD/packaging/$PLATFORM/buildpackage.sh"
+          checks=()
+          case "$PLATFORM" in
+            windows)
+              WINEDEBUG=-all WINEDLLOVERRIDES='mscoree,mshtml=' xvfb-run -a "$script" "$VERSION_TAG" "$PWD/dist"
+              ;;
+            linux)
+              APPIMAGE_EXTRACT_AND_RUN=1 "$script" "$VERSION_TAG" "$PWD/dist"
+              checks+=(--check-utility)
+              ;;
+            macos)
+              "$script" "$VERSION_TAG" "$PWD/dist"
+              ;;
+          esac
+          python3 tools/ci-verify.py "$PLATFORM" "$VERSION_TAG" "${checks[@]}"
+      - name: Store verified packages and SHA-256 checksums
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: EuropeZeroDay-${{ matrix.platform }}-${{ needs.validate.outputs.version }}
+          path: dist/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/release-')
+    needs: [validate, package]
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Publish one release for all platforms
+        shell: bash
+        run: |
+          mkdir packages
+          cd packages
+          gh run download "$GITHUB_RUN_ID" --pattern 'EuropeZeroDay-*' --dir ./
+          for platform in windows macos linux; do
+            (cd "EuropeZeroDay-$platform-$GITHUB_REF_NAME" && sha256sum -c "SHA256SUMS-$platform.txt")
+          done
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Europe Zero Day $GITHUB_REF_NAME" \
+            --notes "Install the same version on every computer. See the README for Quick Install, unsigned app warnings and LAN play." \
+            EuropeZeroDay-*/*

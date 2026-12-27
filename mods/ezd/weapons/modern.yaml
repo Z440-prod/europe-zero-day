@@ -1,0 +1,192 @@
+EzRifleBurst:
+	Inherits: M1Carbine
+	ReloadDelay: 28
+	Burst: 3
+	BurstDelays: 3
+	Warhead@1Dam: SpreadDamage
+		Damage: 800
+		Versus:
+			Light: 25
+			Heavy: 5
+
+EzATGM:
+	Inherits: Dragon
+	Range: 6c512
+	ReloadDelay: 65
+	Projectile: Missile
+		RangeLimit: 9c0
+		Speed: 260
+	Warhead@1Dam: SpreadDamage
+		Damage: 5000
+		Versus:
+			Heavy: 120
+			Wood: 52
+
+EzMarksman:
+	Inherits: SilencedPPK
+	Range: 9c0
+	ReloadDelay: 100
+	Warhead@1Dam: SpreadDamage
+		Damage: 10500
+
+EzSmoothbore:
+	Inherits: 90mm
+	Range: 5c768
+	ReloadDelay: 52
+	Warhead@1Dam: SpreadDamage
+		Damage: 6800
+		Versus:
+			None: 30
+			Light: 95
+			Wood: 60
+
+EzAutocannon:
+	Inherits: 25mm
+	Range: 5c512
+	ReloadDelay: 36
+	Burst: 3
+	BurstDelays: 4
+	Warhead@1Dam: SpreadDamage
+		Damage: 1750
+		Versus:
+			None: 130
+			Light: 115
+			Heavy: 30
+			Wood: 35
+
+EzRobotGun:
+	Inherits: M60mg
+	Range: 5c0
+	Burst: 4
+	BurstDelays: 3
+	ReloadDelay: 36
+
+# LaunchDrone turns each shot into an actor that air defence can intercept.
+EzOperatorLink:
+	ValidTargets: GroundActor, WaterActor
+	Range: 8c0
+	MinRange: 2c0
+	ReloadDelay: 230
+
+EzSwarmLink:
+	Inherits: EzOperatorLink
+	Range: 11c0
+	MinRange: 3c0
+	ReloadDelay: 320
+	Burst: 3
+	BurstDelays: 10
+
+EzFpvLink:
+	Inherits: EzSwarmLink
+	Range: 9c0
+	Burst: 4
+	BurstDelays: 7
+
+EzLancetLink:
+	Inherits: EzOperatorLink
+	Range: 15c0
+	MinRange: 5c0
+	ReloadDelay: 310
+
+EzMicroCharge:
+	Inherits: EzFpvCharge
+	Warhead@1Dam: SpreadDamage
+		Damage: 9000
+
+EzSeaCharge:
+	Inherits: EzFpvCharge
+	Range: 1c512
+	ValidTargets: WaterActor
+	Warhead@1Dam: SpreadDamage
+		Damage: 30000
+		ValidTargets: WaterActor
+	Warhead@2Eff: CreateEffect
+		Explosions: med_splash
+
+EzDragonFire:
+	Inherits: EzAntiDroneLaser
+	Range: 10c0
+	ReloadDelay: 9
+	Warhead@1Dam: SpreadDamage
+		Damage: 3000
+
+EzCaesarShell:
+	Inherits: 155mm
+	Range: 14c0
+	ReloadDelay: 100
+	Projectile: Bullet
+		Inaccuracy: 0c900
+
+EzKrabShell:
+	Inherits: 155mm
+	Range: 11c0
+	ReloadDelay: 135
+	Burst: 2
+	BurstDelays: 10
+	Warhead@1Dam: SpreadDamage
+		Damage: 19000
+
+EzSkyrangerGun:
+	Inherits: FLAK-23-AA
+	Range: 9c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 1650
+
+EzCentauroGun:
+	Inherits: EzSmoothbore
+	Range: 6c512
+	ReloadDelay: 65
+
+EzCv90Gun:
+	Inherits: EzAutocannon
+	Range: 6c0
+	ReloadDelay: 40
+	Warhead@1Dam: SpreadDamage
+		Versus:
+			Heavy: 55
+
+EzMaguraCharge:
+	Inherits: EzSeaCharge
+	Warhead@1Dam: SpreadDamage
+		Damage: 37500
+
+EzThermobaricSalvo:
+	Inherits: EzhvRocketSalvo
+	Range: 11c0
+	MinRange: 4c0
+	ReloadDelay: 260
+	Burst: 10
+	Projectile: Missile
+		Inaccuracy: 1c768
+	Warhead@1Dam: SpreadDamage
+		Spread: 560
+		Damage: 5200
+		Versus:
+			None: 125
+			Wood: 80
+			Heavy: 30
+			Concrete: 40
+
+EzPatrolMissile:
+	Inherits: HellfireAG
+	Range: 7c0
+	ReloadDelay: 48
+	Projectile: Missile
+		RangeLimit: 10c0
+
+EzFrenchWarhead:
+	Inherits: EzhvCruiseWarhead
+	Warhead@1Dam: SpreadDamage
+		Spread: 480
+		Damage: 44000
+		Versus:
+			Heavy: 110
+
+EzRaidCharge:
+	Inherits: EzhvCruiseWarhead
+	Warhead@1Dam: SpreadDamage
+		Spread: 640
+		Damage: 16000
+		Versus:
+			Wood: 50
+			Heavy: 100

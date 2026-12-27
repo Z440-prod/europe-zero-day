@@ -1,0 +1,665 @@
+# Cyber warfare. Attacks and their counters are listed in docs/counters-cyber.md.
+
+Player:
+	CyberState:
+
+^Building:
+	CyberAffected:
+		RansomCondition: ez-ransom
+		WormCondition: ez-worm
+	WithColoredOverlay@CYBERLOCK:
+		RequiresCondition: ez-ransom
+		Color: 80000090
+	WithColoredOverlay@CYBERWORM:
+		RequiresCondition: ez-worm
+		Color: 60008070
+	Sellable:
+		RequiresCondition: !build-incomplete && !being-captured && !being-demolished && !ez-ransom
+
+# Linked defences reload faster; infected ones slower.
+^Defense:
+	CyberAffected:
+		LinkedCondition: ez-linked
+	ReloadDelayMultiplier@LINKED:
+		RequiresCondition: ez-linked
+		Modifier: 85
+	ReloadDelayMultiplier@WORM:
+		RequiresCondition: ez-worm
+		Modifier: 150
+
+E6:
+	CyberCleaner:
+
+EXCHANGE:
+	CyberBandwidth:
+		Amount: 1
+
+PROC:
+	DockHost:
+		RequiresCondition: !ez-ransom
+
+FACT:
+	CyberAffected:
+		WormStallCondition: ez-worm-stall
+	Sellable:
+		RequiresCondition: !build-incomplete && !chrono-vortex && !being-captured && !being-demolished && !ez-ransom
+	Transforms:
+		PauseOnCondition: chrono-vortex || being-captured || being-demolished || build-incomplete || ez-ransom
+	Production:
+		PauseOnCondition: ez-ransom || ez-worm-stall
+
+WEAP:
+	CyberAffected:
+		WormStallCondition: ez-worm-stall
+	Production:
+		PauseOnCondition: ez-ransom || ez-worm-stall
+
+TENT:
+	CyberAffected:
+		WormStallCondition: ez-worm-stall
+	Production:
+		PauseOnCondition: ez-ransom || ez-worm-stall
+
+BARR:
+	CyberAffected:
+		WormStallCondition: ez-worm-stall
+	Production:
+		PauseOnCondition: ez-ransom || ez-worm-stall
+
+KENN:
+	CyberAffected:
+		WormStallCondition: ez-worm-stall
+	Production:
+		PauseOnCondition: ez-ransom || ez-worm-stall
+
+HPAD:
+	CyberAffected:
+		WormStallCondition: ez-worm-stall
+	Production:
+		PauseOnCondition: ez-ransom || ez-worm-stall
+
+AFLD:
+	CyberAffected:
+		WormStallCondition: ez-worm-stall
+	Production:
+		PauseOnCondition: ez-ransom || ez-worm-stall
+
+SYRD:
+	CyberAffected:
+		WormStallCondition: ez-worm-stall
+	Production:
+		PauseOnCondition: ez-ransom || ez-worm-stall
+
+SPEN:
+	CyberAffected:
+		WormStallCondition: ez-worm-stall
+	Production:
+		PauseOnCondition: ez-ransom || ez-worm-stall
+
+EZHUB:
+	CyberAffected:
+		WormStallCondition: ez-worm-stall
+	Production:
+		PauseOnCondition: ez-ransom || ez-worm-stall
+
+DOME:
+	CyberAffected:
+		DdosCondition: ez-ddos
+	ProvidesRadar:
+		RequiresCondition: !jammed && !disabled && !ez-ddos && !ez-ransom
+
+MSLO:
+	CyberAffected:
+		DdosCondition: ez-ddos
+	NukePower:
+		PauseOnCondition: disabled || ez-ddos || ez-ransom
+
+IRON:
+	CyberAffected:
+		DdosCondition: ez-ddos
+	GrantExternalConditionPower@IRONCURTAIN:
+		PauseOnCondition: disabled || ez-ddos || ez-ransom
+
+PDOX:
+	CyberAffected:
+		DdosCondition: ez-ddos
+	ChronoshiftPower@chronoshift:
+		PauseOnCondition: disabled || ez-ddos || ez-ransom
+	ChronoshiftPower@advancedchronoshift:
+		PauseOnCondition: disabled || ez-ddos || ez-ransom
+
+POWR:
+	CyberAffected:
+		BlackoutCondition: ez-blackout
+	Power:
+		RequiresCondition: !disabled && !ez-blackout && !ez-ransom
+
+APWR:
+	CyberAffected:
+		BlackoutCondition: ez-blackout
+	Power:
+		RequiresCondition: !disabled && !ez-blackout && !ez-ransom
+
+TSLA:
+	AttackTesla:
+		PauseOnCondition: disabled || build-incomplete || ez-ransom
+
+AGUN:
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete || ez-ransom
+
+GUN:
+	AttackTurreted:
+		PauseOnCondition: build-incomplete || ez-ransom
+
+FTUR:
+	AttackTurreted:
+		PauseOnCondition: build-incomplete || ez-ransom
+
+PBOX:
+	AttackGarrisoned:
+		PauseOnCondition: build-incomplete || ez-ransom
+
+HBOX:
+	AttackGarrisoned:
+		PauseOnCondition: build-incomplete || ez-ransom
+
+EZLASER:
+	AttackOmni:
+		PauseOnCondition: disabled || ez-ransom
+
+V2RL:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+ARTY:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+4TNK:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+E3:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+MSUB:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+CA:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+DD:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+SS:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+PT:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+MIG:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+YAK:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+HELI:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+HIND:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+MH60:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+SAM:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete || ez-ransom
+
+^Drone:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+	FirepowerMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 40
+	TemporaryOwnerManager:
+
+ezcydc:
+	Inherits: ^Building
+	ProvidesPrerequisite@buildingname:
+	Inherits@shape: ^2x2Shape
+	Selectable:
+		Bounds: 2048, 2048
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 160
+		Prerequisites: ~disabled
+		Description: actor-ezcydc.description
+	Valued:
+		Cost: 1500
+	Tooltip:
+		Name: actor-ezcydc.name
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Health:
+		HP: 70000
+	Armor:
+		Type: Wood
+	RevealsShroud:
+		Range: 5c0
+	Power:
+		Amount: -60
+	Inherits@power: ^DisableOnLowPowerOrPowerDown
+	CyberNode:
+		RequiresCondition: !disabled
+		Range: 10c0
+	WithRangeCircle:
+		Type: ezcylink
+		Range: 10c0
+		Color: 40C0FF60
+	CyberBandwidth:
+		RequiresCondition: !disabled
+		RequiresLink: true
+		Amount: 2
+	CyberDecoy:
+
+ezcycmd:
+	Inherits: ^Building
+	ProvidesPrerequisite@buildingname:
+	Inherits@shape: ^2x2Shape
+	Selectable:
+		Bounds: 2048, 2048
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 162
+		Prerequisites: dome, ~techlevel.medium
+		Description: actor-ezcycmd.description
+		BuildLimit: 1
+	Valued:
+		Cost: 2000
+	Tooltip:
+		Name: actor-ezcycmd.name
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Health:
+		HP: 80000
+	Armor:
+		Type: Wood
+	RevealsShroud:
+		Range: 5c0
+	Power:
+		Amount: -80
+	Inherits@power: ^DisableOnLowPower
+	CyberCommand:
+	CyberNode:
+		RequiresCondition: !disabled
+		Range: 10c0
+	WithRangeCircle:
+		Type: ezcylink
+		Range: 10c0
+		Color: 40C0FF60
+	CyberBandwidth:
+		RequiresCondition: !disabled
+		RequiresLink: true
+		Amount: 3
+	CyberDecoy:
+	CyberUpgradeHost:
+		RequiresCondition: !disabled
+	CyberAffected:
+		DdosCondition: ez-ddos
+	CyberPower@GRID:
+		OrderName: CyberGridAttack
+		Action: GridAttack
+		PauseOnCondition: disabled || ez-ddos || ez-ransom
+		Icon: grid
+		IconImage: ezcyicons
+		Name: actor-ezcy-grid.name
+		Description: actor-ezcy-grid.description
+		Bandwidth: 80
+		Trace: 55
+		ChargeInterval: 2250
+		SupportPowerPaletteOrder: 50
+		Duration: 750
+		DefendedDuration: 250
+		BlackoutDuration: 500
+	CyberPower@RANSOM:
+		OrderName: CyberRansomware
+		Action: Ransomware
+		PauseOnCondition: disabled || ez-ddos || ez-ransom
+		Icon: ransom
+		IconImage: ezcyicons
+		Name: actor-ezcy-ransom.name
+		Description: actor-ezcy-ransom.description
+		Bandwidth: 70
+		Trace: 45
+		ChargeInterval: 1800
+		SupportPowerPaletteOrder: 60
+		Duration: 1500
+		DefendedDuration: 250
+	CyberPower@TAKEOVER:
+		OrderName: CyberTakeover
+		Action: Takeover
+		PauseOnCondition: disabled || ez-ddos || ez-ransom
+		Icon: hijack
+		IconImage: ezcyicons
+		Name: actor-ezcy-takeover.name
+		Description: actor-ezcy-takeover.description
+		Bandwidth: 60
+		Trace: 40
+		ChargeInterval: 1750
+		SupportPowerPaletteOrder: 70
+		Duration: 750
+		SpoofDuration: 1000
+	CyberPower@LOCKDOWN:
+		OrderName: CyberLockdown
+		Action: Lockdown
+		PauseOnCondition: disabled || ez-ddos || ez-ransom
+		Icon: lockdown
+		IconImage: ezcyicons
+		Name: actor-ezcy-lockdown.name
+		Description: actor-ezcy-lockdown.description
+		Bandwidth: 80
+		Trace: 0
+		ChargeInterval: 4500
+		SupportPowerPaletteOrder: 30
+		Duration: 750
+		Prerequisites: ~bonus.sweden
+
+# Defences: bought in the Defense tab once a Cyber Command stands, installed into it.
+ezcyfw:
+	AlwaysVisible:
+	Interactable:
+	RenderSprites:
+	Buildable:
+		Queue: Defense
+		BuildPaletteOrder: 500
+		Prerequisites: ~ezcycmd, ~!ezcyup.shield, ~techlevel.medium
+		Description: actor-ezcyfw.description
+		BuildLimit: 1
+	Valued:
+		Cost: 1200
+	Tooltip:
+		Name: actor-ezcyfw.name
+	CyberUpgrade:
+
+ezcybak:
+	AlwaysVisible:
+	Interactable:
+	RenderSprites:
+	Buildable:
+		Queue: Defense
+		BuildPaletteOrder: 501
+		Prerequisites: ~disabled
+		Description: actor-ezcybak.description
+		BuildLimit: 1
+	Valued:
+		Cost: 600
+	Tooltip:
+		Name: actor-ezcybak.name
+	CyberUpgrade:
+
+ezcyair:
+	AlwaysVisible:
+	Interactable:
+	RenderSprites:
+	Buildable:
+		Queue: Defense
+		BuildPaletteOrder: 502
+		Prerequisites: ~disabled
+		Description: actor-ezcyair.description
+		BuildLimit: 1
+	Valued:
+		Cost: 800
+	Tooltip:
+		Name: actor-ezcyair.name
+	CyberUpgrade:
+
+ezcyenc:
+	AlwaysVisible:
+	Interactable:
+	RenderSprites:
+	Buildable:
+		Queue: Defense
+		BuildPaletteOrder: 503
+		Prerequisites: ~disabled
+		Description: actor-ezcyenc.description
+		BuildLimit: 1
+	Valued:
+		Cost: 700
+	Tooltip:
+		Name: actor-ezcyenc.name
+	CyberUpgrade:
+
+ezcyins:
+	AlwaysVisible:
+	Interactable:
+	RenderSprites:
+	Buildable:
+		Queue: Defense
+		BuildPaletteOrder: 504
+		Prerequisites: ~disabled
+		Description: actor-ezcyins.description
+		BuildLimit: 1
+	Valued:
+		Cost: 700
+	Tooltip:
+		Name: actor-ezcyins.name
+	CyberUpgrade:
+
+ezcyhoney:
+	AlwaysVisible:
+	Interactable:
+	RenderSprites:
+	Buildable:
+		Queue: Defense
+		BuildPaletteOrder: 505
+		Prerequisites: ~disabled
+		Description: actor-ezcyhoney.description
+		BuildLimit: 1
+	Valued:
+		Cost: 600
+	Tooltip:
+		Name: actor-ezcyhoney.name
+	CyberUpgrade:
+
+# The heavy weapons of heavy.yaml.
+EZHVCMS:
+	CyberAffected:
+		DdosCondition: ez-ddos
+	AirstrikePower:
+		PauseOnCondition: disabled || ez-ddos || ez-ransom
+	NukePower:
+		PauseOnCondition: disabled || ez-ddos || ez-ransom
+
+EZHVHSM:
+	CyberAffected:
+		DdosCondition: ez-ddos
+	NukePower:
+		PauseOnCondition: disabled || ez-ddos || ez-ransom
+
+EZHVBMB:
+	CyberAffected:
+		DdosCondition: ez-ddos
+	AirstrikePower:
+		PauseOnCondition: disabled || ez-ddos || ez-ransom
+
+EZHVMLRS:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+EZHVGUNSHIP:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+EZHVFIGHTER:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+
+EZHVSAM:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	JamsMissiles@SPOOF:
+		RequiresCondition: ez-spoofed
+		Range: 12c0
+		DeflectionRelationships: Ally
+	InaccuracyMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 300
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete || ez-ransom
+
+EZHVCRUISE:
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	FirepowerMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 40

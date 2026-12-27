@@ -1,0 +1,115 @@
+# Europe ground types: how they look, move and fight. Snow, Highland, Marsh, Urban and Forest
+# come from tools/mapgen/tileset.py.
+^Palettes:
+	PaletteFromFile@terrain-snowpart:
+		Name: terrain-snow
+		Filename: snow.pal
+		ShadowIndex: 3, 4
+
+^BaseWorld:
+	Locomotor@FOOT:
+		TerrainSpeeds:
+			Snow: 85
+			Highland: 90
+			Marsh: 45
+			Urban: 111
+			Forest: 80
+	Locomotor@WHEELED:
+		TerrainSpeeds:
+			Snow: 75
+			Highland: 70
+			Marsh: 25
+			Urban: 120
+			Forest: 45
+	Locomotor@HEAVYWHEELED:
+		TerrainSpeeds:
+			Snow: 75
+			Highland: 70
+			Marsh: 25
+			Urban: 120
+			Forest: 45
+	Locomotor@LIGHTTRACKED:
+		TerrainSpeeds:
+			Snow: 85
+			Highland: 80
+			Marsh: 40
+			Urban: 110
+			Forest: 60
+	Locomotor@TRACKED:
+		TerrainSpeeds:
+			Snow: 85
+			Highland: 80
+			Marsh: 40
+			Urban: 110
+			Forest: 60
+	Locomotor@HEAVYTRACKED:
+		TerrainSpeeds:
+			Snow: 85
+			Highland: 80
+			Marsh: 30
+			Urban: 110
+			Forest: 55
+
+World:
+	ResourceLayer:
+		ResourceTypes:
+			Ore:
+				AllowedTerrainTypes: Clear, Road, Snow, Highland
+			Gems:
+				AllowedTerrainTypes: Clear, Road, Snow, Highland
+
+EditorWorld:
+	EditorResourceLayer:
+		ResourceTypes:
+			Ore:
+				AllowedTerrainTypes: Clear, Road, Snow, Highland
+			Gems:
+				AllowedTerrainTypes: Clear, Road, Snow, Highland
+
+^BasicBuilding:
+	Building:
+		TerrainTypes: Clear,Road,Snow,Highland,Urban
+
+^Wall:
+	Building:
+		TerrainTypes: Clear,Road,Snow,Highland,Urban
+
+^Helicopter:
+	Aircraft:
+		LandableTerrainTypes: Clear, Rough, Road, Ore, Beach, Gems, Snow, Highland, Urban, Marsh
+
+# Hills see and shoot further, streets give cover, woods hide infantry.
+^GroundBonuses:
+	GrantConditionOnTerrain@HIGHLAND:
+		Condition: on-highland
+		TerrainTypes: Highland
+	RevealsShroudMultiplier@HIGHLAND:
+		Modifier: 125
+		RequiresCondition: on-highland
+	RangeMultiplier@HIGHLAND:
+		Modifier: 115
+		RequiresCondition: on-highland
+
+^Vehicle:
+	Inherits@ground: ^GroundBonuses
+
+^Infantry:
+	Inherits@ground: ^GroundBonuses
+	GrantConditionOnTerrain@URBAN:
+		Condition: in-town
+		TerrainTypes: Urban
+	DamageMultiplier@URBAN:
+		Modifier: 65
+		RequiresCondition: in-town
+	GrantConditionOnTerrain@FOREST:
+		Condition: in-forest
+		TerrainTypes: Forest
+	Cloak@FOREST:
+		RequiresCondition: in-forest
+		InitialDelay: 50
+		CloakDelay: 50
+		UncloakOn: Attack, Damage
+		CloakSound:
+		UncloakSound:
+		CloakStyle: Alpha
+		CloakedAlpha: 0.6

@@ -1,0 +1,85 @@
+# Capturable places on the Europe map.
+CAPITAL:
+	Inherits: MISS
+	RenderSprites:
+		Image: miss
+	Tooltip:
+		Name: actor-capital-name
+	-TooltipDescription@ally:
+	-TooltipDescription@other:
+	TooltipDescription:
+		Description: actor-capital-description
+	CashTrickler:
+		Interval: 250
+		Amount: 150
+		RequiresCondition: enabled
+	GrantConditionOnCombatantOwner:
+		Condition: enabled
+
+EXCHANGE:
+	Inherits: BIO
+	RenderSprites:
+		Image: bio
+	Tooltip:
+		Name: actor-exchange-name
+	-TooltipDescription@ally:
+	-TooltipDescription@other:
+	TooltipDescription:
+		Description: actor-exchange-description
+	CaptureManager:
+	Capturable:
+		Types: building
+	CapturableProgressBar:
+	CashTrickler:
+		Interval: 250
+		Amount: 60
+		RequiresCondition: enabled
+	GrantConditionOnCombatantOwner:
+		Condition: enabled
+
+AIRPORT:
+	Inherits: FCOM
+	RenderSprites:
+		Image: fcom
+	Tooltip:
+		Name: actor-airport-name
+	-TooltipDescription@ally:
+	-TooltipDescription@other:
+	TooltipDescription:
+		Description: actor-airport-description
+
+EZBANK:
+	Inherits: MISS
+	RenderSprites:
+		Image: miss
+	Tooltip:
+		Name: actor-ezbank-name
+	-TooltipDescription@ally:
+	-TooltipDescription@other:
+	TooltipDescription:
+		Description: actor-ezbank-description
+	GivesCashOnCapture:
+		Amount: 400
+	CashTrickler:
+		Interval: 250
+		Amount: 80
+		RequiresCondition: enabled
+	GrantConditionOnCombatantOwner:
+		Condition: enabled
+
+EZPORT:
+	Inherits: FCOM
+	RenderSprites:
+		Image: fcom
+	Tooltip:
+		Name: actor-ezport-name
+	-TooltipDescription@ally:
+	-TooltipDescription@other:
+	TooltipDescription:
+		Description: actor-ezport-description
+	CashTrickler:
+		Interval: 250
+		Amount: 100
+		RequiresCondition: enabled
+	GrantConditionOnCombatantOwner:
+		Condition: enabled

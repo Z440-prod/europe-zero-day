@@ -1,0 +1,78 @@
+ezscout:
+	idle:
+		Filename: ezscout.png
+		Facings: 32
+		Length: 3
+		Tick: 40
+	icon:
+		Filename: ezscouticon.png
+
+ezfpv:
+	idle:
+		Filename: ezfpv.png
+		Facings: 32
+		Length: 3
+		Tick: 40
+	icon:
+		Filename: ezfpvicon.png
+
+ezloiter:
+	idle:
+		Filename: ezloiter.png
+		Facings: 32
+	icon:
+		Filename: ezloitericon.png
+
+ezstrike:
+	idle:
+		Filename: ezstrike.png
+		Facings: 32
+	icon:
+		Filename: ezstrikeicon.png
+
+ezintercept:
+	idle:
+		Filename: ezintercept.png
+		Facings: 32
+	icon:
+		Filename: ezintercepticon.png
+
+ezhub:
+	make:
+		Filename: ezhub.png
+	idle:
+		Filename: ezhub.png
+	damaged-idle:
+		Filename: ezhub.png
+		Start: 1
+	icon:
+		Filename: ezhubicon.png
+
+ezlaser:
+	make:
+		Filename: ezlaser.png
+	idle:
+		Filename: ezlaser.png
+	damaged-idle:
+		Filename: ezlaser.png
+		Start: 1
+	icon:
+		Filename: ezlasericon.png
+
+eznet:
+	make:
+		Filename: eznet.png
+	idle:
+		Filename: eznet.png
+	damaged-idle:
+		Filename: eznet.png
+		Start: 1
+	icon:
+		Filename: ezneticon.png
+
+mrj:
+	idle:
+		Filename: ezjammer.png
+		UseClassicFacings: False
+	icon:
+		Filename: ezjammericon.png

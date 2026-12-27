@@ -1,0 +1,9 @@
+actor-lm-eiffel-name = Eiffel Tower
+actor-lm-brandenburg-name = Brandenburg Gate
+actor-lm-colosseum-name = Colosseum
+actor-lm-culturepalace-name = Palace of Culture
+actor-lm-atomium-name = Atomium
+actor-lm-kinderdijk-name = Kinderdijk Windmills
+actor-lm-schonbrunn-name = Schonbrunn Palace
+actor-lm-praguecastle-name = Prague Castle
+actor-lm-neuschwanstein-name = Neuschwanstein Castle

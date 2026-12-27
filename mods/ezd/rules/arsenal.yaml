@@ -1,0 +1,338 @@
+# One shared tech tree: every country can build both former Red Alert rosters.
+FACT:
+	ProvidesPrerequisite@ez-allies:
+		Prerequisite: structures.allies
+	ProvidesPrerequisite@ez-soviet:
+		Prerequisite: structures.soviet
+
+WEAP:
+	ProvidesPrerequisite@ez-allies:
+		Prerequisite: vehicles.allies
+	ProvidesPrerequisite@ez-soviet:
+		Prerequisite: vehicles.soviet
+
+TENT:
+	Buildable:
+		Prerequisites: anypower, ~structures.allies, ~techlevel.infonly
+	ProvidesPrerequisite@ez-allies:
+		Prerequisite: infantry.allies
+	ProvidesPrerequisite@ez-soviet:
+		Prerequisite: infantry.soviet
+	ProvidesPrerequisite@ez-barr:
+		Prerequisite: barr
+
+# The tent is the single barracks.
+BARR:
+	Buildable:
+		Prerequisites: ~disabled
+
+# Everything in the mod moves faster than in classic RA.
+
+^Vehicle:
+	SpeedMultiplier@EZPACE:
+		Modifier: 135
+
+^Infantry:
+	SpeedMultiplier@EZPACE:
+		Modifier: 135
+
+^Ship:
+	SpeedMultiplier@EZPACE:
+		Modifier: 135
+
+^NeutralPlane:
+	SpeedMultiplier@EZPACE:
+		Modifier: 135
+
+
+
+# Keep legacy actors available for existing scenarios and saved replays.
+DOG:
+	Buildable:
+		Prerequisites: ~disabled
+
+KENN:
+	Buildable:
+		Prerequisites: ~disabled
+
+E4:
+	Buildable:
+		Prerequisites: ~disabled
+
+FTUR:
+	Buildable:
+		Prerequisites: ~disabled
+
+SHOK:
+	Buildable:
+		Prerequisites: ~disabled
+
+TTNK:
+	Buildable:
+		Prerequisites: ~disabled
+
+TSLA:
+	Buildable:
+		Prerequisites: ~disabled
+
+CTNK:
+	Buildable:
+		Prerequisites: ~disabled
+
+PDOX:
+	Buildable:
+		Prerequisites: ~disabled
+
+IRON:
+	Buildable:
+		Prerequisites: ~disabled
+
+MGG:
+	Buildable:
+		Prerequisites: ~disabled
+
+GAP:
+	Buildable:
+		Prerequisites: ~disabled
+
+QTNK:
+	Buildable:
+		Prerequisites: ~disabled
+
+DTRK:
+	Buildable:
+		Prerequisites: ~disabled
+
+YAK:
+	Buildable:
+		Prerequisites: ~disabled
+
+MIG:
+	Buildable:
+		Prerequisites: ~disabled
+
+HIND:
+	Buildable:
+		Prerequisites: ~disabled
+
+V2RL:
+	Buildable:
+		Prerequisites: ~disabled
+
+1TNK:
+	Buildable:
+		Prerequisites: ~disabled
+
+2TNK:
+	Buildable:
+		Prerequisites: ~disabled
+
+3TNK:
+	Buildable:
+		Prerequisites: ~disabled
+
+4TNK:
+	Buildable:
+		Prerequisites: ~disabled
+
+# One building or unit per job: the rest stay defined for maps and replays.
+E2:
+	Buildable:
+		Prerequisites: ~disabled
+
+SPY:
+	Buildable:
+		Prerequisites: ~disabled
+
+SPY.England:
+	Buildable:
+		Prerequisites: ~disabled
+
+THF:
+	Buildable:
+		Prerequisites: ~disabled
+
+MECH:
+	Buildable:
+		Prerequisites: ~disabled
+
+JEEP:
+	Buildable:
+		Prerequisites: ~disabled
+
+APC:
+	Buildable:
+		Prerequisites: ~disabled
+
+MNLY:
+	Buildable:
+		Prerequisites: ~disabled
+
+TRUK:
+	Buildable:
+		Prerequisites: ~disabled
+
+STNK:
+	Buildable:
+		Prerequisites: ~disabled
+
+MH60:
+	Buildable:
+		Prerequisites: ~disabled
+
+PT:
+	Buildable:
+		Prerequisites: ~disabled
+
+MSUB:
+	Buildable:
+		Prerequisites: ~disabled
+
+APWR:
+	Buildable:
+		Prerequisites: ~disabled
+
+STEK:
+	Buildable:
+		Prerequisites: ~disabled
+
+SILO:
+	Buildable:
+		Prerequisites: ~disabled
+
+HPAD:
+	Buildable:
+		Prerequisites: ~disabled
+
+AFLD.Ukraine:
+	Buildable:
+		Prerequisites: ~disabled
+
+SPEN:
+	Buildable:
+		Prerequisites: ~disabled
+
+FENC:
+	Buildable:
+		Prerequisites: ~disabled
+
+HBOX:
+	Buildable:
+		Prerequisites: ~disabled
+
+AGUN:
+	Buildable:
+		Prerequisites: ~disabled
+
+MSLO:
+	Buildable:
+		Prerequisites: ~disabled
+
+FPWR:
+	Buildable:
+		Prerequisites: ~disabled
+
+TENF:
+	Buildable:
+		Prerequisites: ~disabled
+
+SYRF:
+	Buildable:
+		Prerequisites: ~disabled
+
+WEAF:
+	Buildable:
+		Prerequisites: ~disabled
+
+DOMF:
+	Buildable:
+		Prerequisites: ~disabled
+
+FIXF:
+	Buildable:
+		Prerequisites: ~disabled
+
+FAPW:
+	Buildable:
+		Prerequisites: ~disabled
+
+ATEF:
+	Buildable:
+		Prerequisites: ~disabled
+
+PDOF:
+	Buildable:
+		Prerequisites: ~disabled
+
+MSLF:
+	Buildable:
+		Prerequisites: ~disabled
+
+FACF:
+	Buildable:
+		Prerequisites: ~disabled
+
+# The single airfield builds and rearms jets and helicopters.
+AFLD:
+	Tooltip:
+		Name: actor-ezairbase.name
+	Buildable:
+		Prerequisites: dome, ~techlevel.medium
+		Description: actor-ezairbase.description
+	Production:
+		Produces: Aircraft, Plane, Helicopter
+	ProvidesPrerequisite@ez-allies:
+		Prerequisite: aircraft.allies
+	ProvidesPrerequisite@ez-soviet:
+		Prerequisite: aircraft.soviet
+	-AirstrikePower@spyplane:
+	-ParatroopersPower@paratroopers:
+	-AirstrikePower@parabombs:
+	-SupportPowerChargeBar:
+
+TRAN:
+	Buildable:
+		Prerequisites: ~afld, ~techlevel.medium
+
+HELI:
+	Rearmable:
+		RearmActors: afld
+
+# The single naval yard also builds submarines.
+SYRD:
+	Buildable:
+		Description: actor-ezyard.description
+	Production:
+		Produces: Ship, Boat, Submarine
+	ProvidesPrerequisite@ez-allies:
+		Prerequisite: ships.allies
+	ProvidesPrerequisite@ez-soviet:
+		Prerequisite: ships.soviet
+
+# Refineries hold the ore that silos used to.
+PROC:
+	StoresPlayerResources:
+		Capacity: 5000
+
+# The single tech centre.
+ATEK:
+	Tooltip:
+		Name: actor-ezatek.name
+	Buildable:
+		Description: actor-ezatek.description
+	-GpsPower:
+
+SAM:
+	Buildable:
+		Description: actor-ezsam.description
+	DetectCloaked:
+		Range: 10c0
+	RenderDetectionCircle:
+
+Player:
+	ResourceStorageWarning:
+		TextNotification: notification-ez-storage
+
+E7:
+	Buildable:
+		Prerequisites: ~disabled

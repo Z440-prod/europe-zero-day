@@ -1,0 +1,37 @@
+EzMeltdown:
+	Warhead@1Dam: SpreadDamage
+		DamageCalculationType: CenterPosition
+		Spread: 1c0
+		Falloff: 100, 100, 75, 42, 16, 0
+		Damage: 95000
+		ValidRelationships: Ally, Neutral, Enemy
+		ValidTargets: GroundActor, WaterActor
+		Versus:
+			Heavy: 65
+			Concrete: 40
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		Explosions: nuke
+		ImpactSounds: kaboom22.aud
+	Warhead@3Smu: LeaveSmudge
+		SmudgeType: Crater
+		ValidTargets: Ground
+
+EzStrafe:
+	ReloadDelay: 4
+	Range: 5c0
+	ValidTargets: Ground, Water, GroundActor, WaterActor
+	Report: gun11.aud
+	Projectile: InstantHit
+	Warhead@1Dam: SpreadDamage
+		Spread: 768
+		Falloff: 100, 75, 30, 0
+		Damage: 5000
+		ValidTargets: GroundActor, WaterActor
+		Versus:
+			Wood: 40
+			Heavy: 50
+			Concrete: 25
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		Explosions: med_explosion

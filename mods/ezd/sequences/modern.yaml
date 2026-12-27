@@ -1,0 +1,507 @@
+# Infantry use eight headings with six running frames and four attack frames each.
+e1:
+	stand:
+		Filename: eze1.png
+		Start: 0
+		Length: 1
+	stand2:
+		Filename: eze1.png
+		Start: 0
+		Length: 1
+	run:
+		Filename: eze1.png
+		Start: 8
+		Length: 6
+	shoot:
+		Filename: eze1.png
+		Start: 56
+		Length: 4
+	idle1:
+		Filename: eze1.png
+		Start: 0
+		Length: 1
+	idle2:
+		Filename: eze1.png
+		Start: 0
+		Length: 1
+	icon:
+		Filename: eze1icon.png
+
+e3:
+	stand:
+		Filename: eze3.png
+		Start: 0
+		Length: 1
+	stand2:
+		Filename: eze3.png
+		Start: 0
+		Length: 1
+	run:
+		Filename: eze3.png
+		Start: 8
+		Length: 6
+	shoot:
+		Filename: eze3.png
+		Start: 56
+		Length: 4
+	idle1:
+		Filename: eze3.png
+		Start: 0
+		Length: 1
+	idle2:
+		Filename: eze3.png
+		Start: 0
+		Length: 1
+	icon:
+		Filename: eze3icon.png
+
+e6:
+	stand:
+		Filename: eze6.png
+		Start: 0
+		Length: 1
+	stand2:
+		Filename: eze6.png
+		Start: 0
+		Length: 1
+	run:
+		Filename: eze6.png
+		Start: 8
+		Length: 6
+	idle1:
+		Filename: eze6.png
+		Start: 0
+		Length: 1
+	idle2:
+		Filename: eze6.png
+		Start: 0
+		Length: 1
+	icon:
+		Filename: eze6icon.png
+
+ezsniper:
+	Inherits: e1
+	stand:
+		Filename: ezsniper.png
+		Start: 0
+		Length: 1
+	stand2:
+		Filename: ezsniper.png
+		Start: 0
+		Length: 1
+	run:
+		Filename: ezsniper.png
+		Start: 8
+		Length: 6
+	shoot:
+		Filename: ezsniper.png
+		Start: 56
+		Length: 4
+	idle1:
+		Filename: ezsniper.png
+		Start: 0
+		Length: 1
+	idle2:
+		Filename: ezsniper.png
+		Start: 0
+		Length: 1
+	icon:
+		Filename: ezsnipericon.png
+
+ezoperator:
+	Inherits: e1
+	stand:
+		Filename: ezoperator.png
+		Start: 0
+		Length: 1
+	stand2:
+		Filename: ezoperator.png
+		Start: 0
+		Length: 1
+	run:
+		Filename: ezoperator.png
+		Start: 8
+		Length: 6
+	shoot:
+		Filename: ezoperator.png
+		Start: 56
+		Length: 4
+	idle1:
+		Filename: ezoperator.png
+		Start: 0
+		Length: 1
+	idle2:
+		Filename: ezoperator.png
+		Start: 0
+		Length: 1
+	icon:
+		Filename: ezoperatoricon.png
+
+apc:
+	idle:
+		Filename: ezapc.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezapcicon.png
+
+ftrk:
+	idle:
+		Filename: ezftrk.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	turret:
+		Filename: ezftrk-turret.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezftrkicon.png
+
+arty:
+	idle:
+		Filename: ezarty.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezartyicon.png
+
+heli:
+	idle:
+		Filename: ezheli.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezheliicon.png
+
+tran:
+	idle:
+		Filename: eztran.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: eztranicon.png
+
+ezmbt:
+	idle:
+		Filename: ezmbt.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	turret:
+		Filename: ezmbt-turret.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	icon:
+		Filename: ezmbticon.png
+
+ezifv:
+	idle:
+		Filename: ezifv.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	turret:
+		Filename: ezifv-turret.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: minigun.shp
+		Length: 6
+		Facings: 8
+	icon:
+		Filename: ezifvicon.png
+
+ezugv:
+	idle:
+		Filename: ezugv.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	turret:
+		Filename: ezugv-turret.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: minigun.shp
+		Length: 6
+		Facings: 8
+	icon:
+		Filename: ezugvicon.png
+
+ezsea:
+	idle:
+		Filename: ezsea.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezseaicon.png
+
+ezswarm:
+	idle:
+		Filename: ezswarm.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezswarmicon.png
+
+ezchallenger:
+	Inherits: ezmbt
+	idle:
+		Filename: ezchallenger.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	turret:
+		Filename: ezchallenger-turret.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezchallengericon.png
+
+ezdragonfire:
+	Inherits: ezlaser
+	make:
+		Filename: ezdragonfire.png
+	idle:
+		Filename: ezdragonfire.png
+	damaged-idle:
+		Filename: ezdragonfire.png
+	icon:
+		Filename: ezdragonfireicon.png
+
+ezcaesar:
+	Inherits: arty
+	idle:
+		Filename: ezcaesar.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezcaesaricon.png
+
+ezrafale:
+	idle:
+		Filename: ezrafale.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezrafaleicon.png
+
+ezleopard:
+	Inherits: ezmbt
+	idle:
+		Filename: ezleopard.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	turret:
+		Filename: ezleopard-turret.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezleopardicon.png
+
+ezskyranger:
+	Inherits: ftrk
+	idle:
+		Filename: ezskyranger.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	turret:
+		Filename: ezskyranger-turret.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezskyrangericon.png
+
+ezcentauro:
+	Inherits: ezmbt
+	idle:
+		Filename: ezcentauro.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	turret:
+		Filename: ezcentauro-turret.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezcentauroicon.png
+
+ezmangusta:
+	Inherits: heli
+	idle:
+		Filename: ezmangusta.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezmangustaicon.png
+
+ezpizarro:
+	Inherits: ezifv
+	idle:
+		Filename: ezpizarro.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	turret:
+		Filename: ezpizarro-turret.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezpizarroicon.png
+
+ezs80:
+	idle:
+		Filename: ezs80.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezs80icon.png
+
+ezkrab:
+	Inherits: arty
+	idle:
+		Filename: ezkrab.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezkrabicon.png
+
+ezborsuk:
+	Inherits: ezifv
+	idle:
+		Filename: ezborsuk.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	turret:
+		Filename: ezborsuk-turret.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezborsukicon.png
+
+ezfpvtruck:
+	idle:
+		Filename: ezfpvtruck.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezfpvtruckicon.png
+
+ezmagura:
+	idle:
+		Filename: ezmagura.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezmaguraicon.png
+
+eztos:
+	idle:
+		Filename: eztos.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: eztosicon.png
+
+ezlancet:
+	idle:
+		Filename: ezlancet.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezlanceticon.png
+
+eztb2:
+	idle:
+		Filename: eztb2.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: eztb2icon.png
+
+ezatak:
+	Inherits: heli
+	idle:
+		Filename: ezatak.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezatakicon.png
+
+ezcv90:
+	Inherits: ezifv
+	idle:
+		Filename: ezcv90.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	turret:
+		Filename: ezcv90-turret.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezcv90icon.png
+
+ezgripen:
+	idle:
+		Filename: ezgripen.png
+		Start: 0
+		Facings: 32
+		UseClassicFacings: False
+	icon:
+		Filename: ezgripenicon.png
+
+eznational:
+	storm:
+		Filename: ezstormicon.png
+	frenchcruise:
+		Filename: ezfrenchcruiseicon.png
+	surge:
+		Filename: ezsurgeicon.png
+	landing:
+		Filename: ezlandingicon.png
+	airlift:
+		Filename: ezairlifticon.png
+	mobilise:
+		Filename: ezmobiliseicon.png
+	raid:
+		Filename: ezraidicon.png
+	control:
+		Filename: ezcontrolicon.png
+	blackout:
+		Filename: ezblackouticon.png

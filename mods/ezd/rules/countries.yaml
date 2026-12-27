@@ -1,0 +1,237 @@
+# Each country has a passive bonus here, two replacements and a signature power in modern.yaml.
+^BaseWorld:
+	-Faction@allies:
+	-Faction@soviet:
+	-Faction@randomallies:
+	-Faction@randomsoviet:
+	Faction@england:
+		Name: country-england-name
+		Description: country-england-description
+		InternalName: england
+		Side: Europe
+	Faction@france:
+		Name: country-france-name
+		Description: country-france-description
+		InternalName: france
+		Side: Europe
+	Faction@germany:
+		Name: country-germany-name
+		Description: country-germany-description
+		InternalName: germany
+		Side: Europe
+	Faction@italy:
+		Name: country-italy-name
+		Description: country-italy-description
+		InternalName: italy
+		Side: Europe
+	Faction@spain:
+		Name: country-spain-name
+		Description: country-spain-description
+		InternalName: spain
+		Side: Europe
+	Faction@poland:
+		Name: country-poland-name
+		Description: country-poland-description
+		InternalName: poland
+		Side: Europe
+	Faction@ukraine:
+		Name: country-ukraine-name
+		Description: country-ukraine-description
+		InternalName: ukraine
+		Side: Europe
+	Faction@russia:
+		Name: country-russia-name
+		Description: country-russia-description
+		InternalName: russia
+		Side: Europe
+	Faction@turkey:
+		Name: country-turkey-name
+		Description: country-turkey-description
+		InternalName: turkey
+		Side: Europe
+	Faction@sweden:
+		Name: country-sweden-name
+		Description: country-sweden-description
+		InternalName: sweden
+		Side: Europe
+	Faction@random:
+		RandomFactionMembers: england, france, germany, italy, spain, poland, ukraine, russia, turkey, sweden
+
+World:
+	-MapStartingLocations:
+	HomelandStartingLocations:
+		SeparateTeamSpawnsCheckboxDisplayOrder: 6
+	# No reds or browns close to the human player's red.
+	ColorPickerManager:
+		PresetColors: F57606, DDB8FF, ACF218, 06F739, F2BC18, 200738, 280DF6, 79F2AA, 34BA93, F861A4, C718F2, 79CEF2, 2F86F2
+	StartingUnits@lightallies:
+		Factions: england, france, germany, italy, spain, poland, ukraine, russia, turkey, sweden
+		SupportActors: e1,e1,e1,e1,e3,e3,e3
+	-StartingUnits@lightsoviet:
+	StartingUnits@heavyallies:
+		Factions: france, spain, poland, ukraine, russia, turkey, sweden
+		SupportActors: e1,e1,e1,e1,e3,e3,e3,ezmbt,ezmbt
+	-StartingUnits@heavysoviet:
+	StartingUnits@heavyengland:
+		Class: heavy
+		ClassName: options-starting-units.heavy-support
+		Factions: england
+		BaseActor: mcv
+		SupportActors: e1,e1,e1,e1,e3,e3,e3,ezchallenger,ezchallenger
+		InnerSupportRadius: 3
+		OuterSupportRadius: 5
+	StartingUnits@heavygermany:
+		Class: heavy
+		ClassName: options-starting-units.heavy-support
+		Factions: germany
+		BaseActor: mcv
+		SupportActors: e1,e1,e1,e1,e3,e3,e3,ezleopard,ezleopard
+		InnerSupportRadius: 3
+		OuterSupportRadius: 5
+	StartingUnits@heavyitaly:
+		Class: heavy
+		ClassName: options-starting-units.heavy-support
+		Factions: italy
+		BaseActor: mcv
+		SupportActors: e1,e1,e1,e1,e3,e3,e3,ezcentauro,ezcentauro
+		InnerSupportRadius: 3
+		OuterSupportRadius: 5
+	StartingUnits@mcvonly:
+		Factions: england, france, germany, italy, spain, poland, turkey, sweden, russia, ukraine
+
+Player:
+	ProvidesPrerequisite@bonus-england:
+		Factions: england
+		Prerequisite: bonus.england
+	ProvidesPrerequisite@bonus-france:
+		Factions: france
+		Prerequisite: bonus.france
+	ProvidesPrerequisite@bonus-germany:
+		Factions: germany
+		Prerequisite: bonus.germany
+	ProvidesPrerequisite@bonus-italy:
+		Factions: italy
+		Prerequisite: bonus.italy
+	ProvidesPrerequisite@bonus-spain:
+		Factions: spain
+		Prerequisite: bonus.spain
+	ProvidesPrerequisite@bonus-poland:
+		Factions: poland
+		Prerequisite: bonus.poland
+	ProvidesPrerequisite@bonus-ukraine:
+		Factions: ukraine
+		Prerequisite: bonus.ukraine
+	ProvidesPrerequisite@bonus-russia:
+		Factions: russia
+		Prerequisite: bonus.russia
+	ProvidesPrerequisite@bonus-turkey:
+		Factions: turkey
+		Prerequisite: bonus.turkey
+	ProvidesPrerequisite@bonus-sweden:
+		Factions: sweden
+		Prerequisite: bonus.sweden
+
+^Infantry:
+	GrantConditionOnPrerequisite@england:
+		Condition: bonus-england
+		Prerequisites: bonus.england
+	RevealsShroudMultiplier@bonus-england:
+		Modifier: 115
+		RequiresCondition: bonus-england
+
+^Vehicle:
+	GrantConditionOnPrerequisite@england:
+		Condition: bonus-england
+		Prerequisites: bonus.england
+	RevealsShroudMultiplier@bonus-england:
+		Modifier: 115
+		RequiresCondition: bonus-england
+	GrantConditionOnPrerequisite@germany:
+		Condition: bonus-germany
+		Prerequisites: bonus.germany
+	DamageMultiplier@bonus-germany:
+		Modifier: 88
+		RequiresCondition: bonus-germany
+	ProductionTimeMultiplier@bonus-poland:
+		Multiplier: 85
+		Prerequisites: bonus.poland
+
+^Ship:
+	GrantConditionOnPrerequisite@england:
+		Condition: bonus-england
+		Prerequisites: bonus.england
+	RevealsShroudMultiplier@bonus-england:
+		Modifier: 115
+		RequiresCondition: bonus-england
+	GrantConditionOnPrerequisite@italy:
+		Condition: bonus-italy
+		Prerequisites: bonus.italy
+	DamageMultiplier@bonus-italy:
+		Modifier: 88
+		RequiresCondition: bonus-italy
+	ProductionCostMultiplier@bonus-italy:
+		Multiplier: 85
+		Prerequisites: bonus.italy
+
+^Plane:
+	GrantConditionOnPrerequisite@england:
+		Condition: bonus-england
+		Prerequisites: bonus.england
+	RevealsShroudMultiplier@bonus-england:
+		Modifier: 115
+		RequiresCondition: bonus-england
+	GrantConditionOnPrerequisite@turkey:
+		Condition: bonus-turkey
+		Prerequisites: bonus.turkey
+	FirepowerMultiplier@bonus-turkey:
+		Modifier: 112
+		RequiresCondition: bonus-turkey
+	ProductionCostMultiplier@bonus-france:
+		Multiplier: 85
+		Prerequisites: bonus.france
+
+HARV:
+	GrantConditionOnPrerequisite@spain:
+		Condition: bonus-spain
+		Prerequisites: bonus.spain
+	SpeedMultiplier@bonus-spain:
+		Modifier: 120
+		RequiresCondition: bonus-spain
+	ProductionCostMultiplier@bonus-spain:
+		Multiplier: 85
+		Prerequisites: bonus.spain
+
+PROC:
+	ProductionCostMultiplier@bonus-spain:
+		Multiplier: 90
+		Prerequisites: bonus.spain
+
+ARTY:
+	GrantConditionOnPrerequisite@russia:
+		Condition: bonus-russia
+		Prerequisites: bonus.russia
+	FirepowerMultiplier@bonus-russia:
+		Modifier: 115
+		RequiresCondition: bonus-russia
+	ProductionCostMultiplier@bonus-russia:
+		Multiplier: 90
+		Prerequisites: bonus.russia
+
+EZHVMLRS:
+	GrantConditionOnPrerequisite@russia:
+		Condition: bonus-russia
+		Prerequisites: bonus.russia
+	FirepowerMultiplier@bonus-russia:
+		Modifier: 115
+		RequiresCondition: bonus-russia
+	ProductionCostMultiplier@bonus-russia:
+		Multiplier: 90
+		Prerequisites: bonus.russia
+
+^BasicBuilding:
+	GrantConditionOnPrerequisite@sweden:
+		Condition: bonus-sweden
+		Prerequisites: bonus.sweden
+	DamageMultiplier@bonus-sweden:
+		Modifier: 88
+		RequiresCondition: bonus-sweden

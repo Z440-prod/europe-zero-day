@@ -1,0 +1,35 @@
+{actor}:
+	Inherits: ^Building
+	Inherits@shape: ^2x2Shape
+	ProvidesPrerequisite@buildingname:
+	ProvidesPrerequisite@country:
+		Prerequisite: bonus.{id}
+	ProvidesPrerequisite@hq:
+		Prerequisite: ez.hq
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: {order}
+		Prerequisites: fact, ~!ez.hq
+		BuildLimit: 1
+		Description: actor-ezhq-{id}.description
+	Valued:
+		Cost: 500
+	Tooltip:
+		Name: actor-ezhq-{id}.name
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Selectable:
+		Bounds: 2048, 2048
+	Health:
+		HP: 60000
+	Armor:
+		Type: Wood
+	RevealsShroud:
+		Range: 5c0
+	Power:
+		Amount: -10
+	-Capturable:
+	-CapturableProgressBar:
+	-CapturableProgressBlink:
+	-SpawnActorsOnSell:

@@ -1,0 +1,314 @@
+# Drones, and the things that stop them. Counters are listed in docs/counters.md.
+
+^Drone:
+	Inherits: ^Helicopter
+	Inherits@COUNTERS: ^EzDroneCounters
+	-ClassicFacingBodyOrientation:
+	BodyOrientation:
+		QuantizedFacings: 32
+	-EjectOnDeath:
+	-SpawnActorOnDeath:
+	-MustBeDestroyed:
+	-Repairable:
+	Targetable@GROUND:
+		TargetTypes: GroundActor, Vehicle, Drone
+	Targetable@AIRBORNE:
+		TargetTypes: AirborneActor, Drone
+	FireWarheadsOnDeath:
+		RequiresCondition: airborne
+		Weapon: UnitExplodeSmall
+	Aircraft:
+		CanSlide: True
+		TurnSpeed: 80
+		CruiseAltitude: 1c0
+	ProductionCostMultiplier@UKRAINE:
+		Multiplier: 75
+		Prerequisites: bonus.ukraine
+	Buildable:
+		Queue: Aircraft
+		BuildAtProductionType: Drone
+
+# Air, sea, ground and scripted attack drones all respond to the same jammer and net.
+^EzDroneCounters:
+	ExternalCondition@JAMMED:
+		Condition: ez-jammed
+	ExternalCondition@NETTED:
+		Condition: ez-netted
+	SpeedMultiplier@JAMMED:
+		RequiresCondition: ez-jammed
+		Modifier: 40
+	ChangesHealth@JAMMED:
+		RequiresCondition: ez-jammed
+		PercentageStep: -5
+		Delay: 10
+		StartIfBelow: 101
+	ChangesHealth@NETTED:
+		RequiresCondition: ez-netted
+		PercentageStep: -25
+		Delay: 1
+		StartIfBelow: 101
+
+^Kamikaze:
+	Inherits: ^Drone
+	Aircraft:
+		# Allow several attackers inside the 0c768 detonation radius.
+		IdealSeparation: 0c640
+	GrantConditionOnAttack@SPENT:
+		Condition: spent
+	KillsSelf:
+		RequiresCondition: spent
+	# A used drone is not a loss worth announcing.
+	ActorLostNotification:
+		RequiresCondition: !spent
+	AttackAircraft:
+		FacingTolerance: 80
+		AttackType: Hover
+		PauseOnCondition: ez-jammed
+
+EZSCOUT:
+	Inherits: ^Drone
+	Buildable:
+		BuildPaletteOrder: 100
+		Prerequisites: ~ezhub, ~techlevel.medium
+		Description: actor-ezscout.description
+	Valued:
+		Cost: 200
+	Tooltip:
+		Name: actor-ezscout.name
+	Health:
+		HP: 2000
+	Aircraft:
+		Speed: 170
+	RevealsShroud:
+		Range: 14c0
+		Type: GroundPosition
+	DetectCloaked:
+		Range: 7c0
+
+EZFPV:
+	Inherits: ^Kamikaze
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Buildable:
+		BuildPaletteOrder: 101
+		Prerequisites: ~ezhub, ~techlevel.medium
+		Description: actor-ezfpv.description
+	Valued:
+		Cost: 300
+	Tooltip:
+		Name: actor-ezfpv.name
+	Health:
+		HP: 2500
+	Aircraft:
+		Speed: 180
+	RevealsShroud:
+		Range: 6c0
+		Type: GroundPosition
+	Armament:
+		Weapon: EzFpvCharge
+	AutoTarget:
+		InitialStance: Defend
+		InitialStanceAI: AttackAnything
+
+EZLOITER:
+	Inherits: ^Kamikaze
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Buildable:
+		BuildPaletteOrder: 102
+		Prerequisites: ~ezhub, dome, ~techlevel.medium
+		Description: actor-ezloiter.description
+	Valued:
+		Cost: 700
+	Tooltip:
+		Name: actor-ezloiter.name
+	Health:
+		HP: 5000
+	Aircraft:
+		Speed: 120
+		TurnSpeed: 40
+	RevealsShroud:
+		Range: 10c0
+		Type: GroundPosition
+	Armament:
+		Weapon: EzLoiterCharge
+	AutoTarget:
+		InitialStance: Defend
+		InitialStanceAI: AttackAnything
+
+EZSTRIKE:
+	Inherits: ^Drone
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Buildable:
+		BuildPaletteOrder: 103
+		Prerequisites: ~ezhub, atek, ~techlevel.high
+		Description: actor-ezstrike.description
+	Valued:
+		Cost: 1400
+	Tooltip:
+		Name: actor-ezstrike.name
+	Health:
+		HP: 12000
+	Aircraft:
+		Speed: 110
+		TurnSpeed: 20
+	RevealsShroud:
+		Range: 12c0
+		Type: GroundPosition
+	Armament:
+		Weapon: HellfireAG
+		PauseOnCondition: !ammo || ez-jammed
+	AttackAircraft:
+		FacingTolerance: 80
+		AttackType: Hover
+	AmmoPool:
+		Ammo: 4
+		AmmoCondition: ammo
+	Rearmable:
+		RearmActors: ezhub, afld
+	WithAmmoPipsDecoration:
+		Position: BottomLeft
+		Margin: 4, 3
+		RequiresSelection: true
+
+EZINTERCEPT:
+	Inherits: ^Kamikaze
+	Inherits@AUTOTARGET: ^AutoTargetAir
+	Buildable:
+		BuildPaletteOrder: 104
+		Prerequisites: ~disabled
+		Description: actor-ezintercept.description
+	Valued:
+		Cost: 250
+	Tooltip:
+		Name: actor-ezintercept.name
+	Health:
+		HP: 3000
+	Aircraft:
+		Speed: 230
+	RevealsShroud:
+		Range: 9c0
+		Type: GroundPosition
+	Armament:
+		Weapon: EzInterceptCharge
+
+EZHUB:
+	Inherits: ^Building
+	ProvidesPrerequisite@buildingname:
+	Inherits@shape: ^2x2Shape
+	Inherits@PRIMARY: ^PrimaryBuilding
+	Selectable:
+		Bounds: 2048, 2048
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 85
+		Prerequisites: weap, ~techlevel.medium
+		Description: actor-ezhub.description
+	Valued:
+		Cost: 1000
+	Tooltip:
+		Name: actor-ezhub.name
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Health:
+		HP: 70000
+	Armor:
+		Type: Wood
+	RevealsShroud:
+		Range: 5c0
+	Exit@1:
+		SpawnOffset: 0,0,0
+		ExitCell: 0,0
+	RallyPoint:
+	Production:
+		Produces: Aircraft, Drone
+	Reservable:
+	ProductionBar:
+		ProductionType: Aircraft
+	Power:
+		Amount: -30
+
+EZLASER:
+	Inherits: ^Defense
+	Inherits@power: ^DisableOnLowPower
+	Selectable:
+		Bounds: 1024, 1024
+	Buildable:
+		Queue: Defense
+		BuildPaletteOrder: 95
+		Prerequisites: dome, ~techlevel.medium
+		Description: actor-ezlaser.description
+	Valued:
+		Cost: 900
+	Tooltip:
+		Name: actor-ezlaser.name
+	Health:
+		HP: 30000
+	Armor:
+		Type: Heavy
+	RevealsShroud:
+		Range: 8c0
+	Power:
+		Amount: -40
+	Armament:
+		Weapon: EzAntiDroneLaser
+		LocalOffset: 0,0,256
+	AttackOmni:
+		PauseOnCondition: disabled
+	AutoTarget:
+		ScanRadius: 8
+	AutoTargetPriority@DRONE:
+		ValidTargets: Drone
+	WithRangeCircle:
+		Type: ezlaser
+		Range: 8c0
+		Color: FF202080
+
+EZNET:
+	Inherits: ^Defense
+	-RenderRangeCircle:
+	Selectable:
+		Bounds: 1024, 1024
+	Buildable:
+		Queue: Defense
+		BuildPaletteOrder: 96
+		Prerequisites: ~disabled
+		Description: actor-eznet.description
+	Valued:
+		Cost: 300
+	Tooltip:
+		Name: actor-eznet.name
+	Health:
+		HP: 20000
+	Armor:
+		Type: Wood
+	RevealsShroud:
+		Range: 3c0
+	ProximityExternalCondition@NET:
+		Range: 4c0
+		ValidRelationships: Enemy
+		Condition: ez-netted
+	WithRangeCircle:
+		Type: eznet
+		Range: 4c0
+		Color: FFFFFF60
+
+MRJ:
+	-WithIdleOverlay@SPINNER:
+	-ClassicFacingBodyOrientation:
+	BodyOrientation:
+		QuantizedFacings: 32
+	Buildable:
+		Prerequisites: dome, ~techlevel.medium
+		Description: actor-ez-jammer.description
+	Valued:
+		Cost: 900
+	Tooltip:
+		Name: actor-ez-jammer.name
+	ProximityExternalCondition@DRONEJAM:
+		Range: 8c0
+		ValidRelationships: Enemy
+		Condition: ez-jammed
+	WithRangeCircle@DRONEJAM:
+		Type: dronejammer
+		Range: 8c0
+		Color: 00FFFF80

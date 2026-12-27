@@ -1,0 +1,116 @@
+ezhvmlrs:
+	idle:
+		Filename: ezhv_mlrs.png
+		Facings: 32
+	icon:
+		Filename: ezhv_mlrsicon.png
+
+ezhvrail:
+	idle:
+		Filename: ezhv_rail.png
+		Facings: 32
+	turret:
+		Filename: ezhv_rail.png
+		Start: 32
+		Facings: 32
+	icon:
+		Filename: ezhv_railicon.png
+
+ezhvgunship:
+	idle:
+		Filename: ezhv_gunship.png
+		Facings: 32
+	rotor:
+		Filename: lrotor.shp
+		Length: 4
+	slow-rotor:
+		Filename: lrotor.shp
+		Start: 4
+		Length: 8
+	muzzle:
+		Filename: minigun.shp
+		Length: 6
+		Facings: 8
+	icon:
+		Filename: ezhv_gunshipicon.png
+
+ezhvfighter:
+	idle:
+		Filename: ezhv_fighter.png
+		Facings: 32
+	icon:
+		Filename: ezhv_fightericon.png
+
+ezhvbomber:
+	idle:
+		Filename: ezhv_bomber.png
+		Facings: 32
+
+ezhvcruise:
+	idle:
+		Filename: ezhv_cruise.png
+		Facings: 32
+
+ezhvsam:
+	make:
+		Filename: ezhv_sam.png
+	idle:
+		Filename: ezhv_sam.png
+	damaged-idle:
+		Filename: ezhv_sam.png
+		Start: 1
+	turret:
+		Filename: ezhv_sam.png
+		Start: 2
+		Facings: 32
+	icon:
+		Filename: ezhv_samicon.png
+
+ezhvcms:
+	make:
+		Filename: ezhv_cms.png
+	idle:
+		Filename: ezhv_cms.png
+	damaged-idle:
+		Filename: ezhv_cms.png
+		Start: 1
+	icon:
+		Filename: ezhv_cmsicon.png
+
+ezhvhsm:
+	make:
+		Filename: ezhv_hsm.png
+	idle:
+		Filename: ezhv_hsm.png
+	damaged-idle:
+		Filename: ezhv_hsm.png
+		Start: 1
+	icon:
+		Filename: ezhv_hsmicon.png
+
+ezhvbmb:
+	make:
+		Filename: ezhv_bmb.png
+	idle:
+		Filename: ezhv_bmb.png
+	damaged-idle:
+		Filename: ezhv_bmb.png
+		Start: 1
+	icon:
+		Filename: ezhv_bmbicon.png
+
+ezhvhypermissile:
+	up:
+		Filename: ezhv_hyperup.png
+		ZOffset: 1023
+	down:
+		Filename: ezhv_hyperdown.png
+		ZOffset: 1023
+
+ezhvpowers:
+	cruise:
+		Filename: ezhv_cruiseicon.png
+	hyper:
+		Filename: ezhv_hypericon.png
+	bomber:
+		Filename: ezhv_bombericon.png

@@ -1,0 +1,33 @@
+# Stock RA cannot spawn drones from a shot, so the carriers fire them as guided munitions.
+EzOperatorLink:
+	Projectile: Missile
+		Speed: 180
+		Arm: 0
+		Blockable: false
+		Inaccuracy: 0
+		HorizontalRateOfTurn: 80
+		RangeLimit: 20c0
+		Image: ezfpv
+	Warhead@1Dam: SpreadDamage
+		Spread: 256
+		Damage: 16000
+		ValidTargets: GroundActor, WaterActor
+		Versus:
+			None: 50
+			Wood: 50
+			Concrete: 35
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@2Eff: CreateEffect
+		Explosions: artillery_explosion
+		ImpactSounds: kaboom12.aud
+
+EzLancetLink:
+	Projectile: Missile
+		Speed: 120
+		Image: ezloiter
+		RangeLimit: 24c0
+	Warhead@1Dam: SpreadDamage
+		Spread: 683
+		Damage: 26000
+		Versus:
+			Concrete: 60

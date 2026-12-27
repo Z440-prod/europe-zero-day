@@ -1,0 +1,8 @@
+# Map-only rules, written by hand. Everything else is derived from mods/ezd by build.py.
+World:
+	LuaScript:
+		Scripts: ezd-intro.lua
+
+EXCHANGE:
+	Tooltip:
+		Name: actor-exchange-name

@@ -1,0 +1,67 @@
+ezcydc:
+	make:
+		Filename: ezcydc.png
+	idle:
+		Filename: ezcydc.png
+	damaged-idle:
+		Filename: ezcydc.png
+		Start: 1
+	icon:
+		Filename: ezcydcicon.png
+
+ezcycmd:
+	make:
+		Filename: ezcy_cmd.png
+	idle:
+		Filename: ezcy_cmd.png
+	damaged-idle:
+		Filename: ezcy_cmd.png
+		Start: 1
+	icon:
+		Filename: ezcy_cmdicon.png
+
+ezcyfw:
+	icon:
+		Filename: ezcy_fwicon.png
+
+ezcybak:
+	icon:
+		Filename: ezcy_bakicon.png
+
+ezcyair:
+	icon:
+		Filename: ezcy_airicon.png
+
+ezcyenc:
+	icon:
+		Filename: ezcy_encicon.png
+
+ezcyins:
+	icon:
+		Filename: ezcy_insicon.png
+
+ezcyhoney:
+	icon:
+		Filename: ezcy_honeyicon.png
+
+ezcyicons:
+	ddos:
+		Filename: ezcy_ddosicon.png
+	ransom:
+		Filename: ezcy_ransomicon.png
+	grid:
+		Filename: ezcy_gridicon.png
+	hijack:
+		Filename: ezcy_hijackicon.png
+	spoof:
+		Filename: ezcy_spooficon.png
+	backdoor:
+		Filename: ezcy_backdooricon.png
+	worm:
+		Filename: ezcy_wormicon.png
+	scan:
+		Filename: ezcy_scanicon.png
+	lockdown:
+		Filename: ezcy_lockdownicon.png
+	pay:
+		Filename: ezcy_payicon.png

@@ -1,0 +1,1045 @@
+# Keep the original soldier IDs for garrisons, pilots, reinforcements and veteran drops.
+E1:
+	Buildable:
+		Description: actor-eze1.description
+	Tooltip:
+		Name: actor-eze1.name
+	Valued:
+		Cost: 150
+	Health:
+		HP: 5500
+	Armament@PRIMARY:
+		Weapon: EzRifleBurst
+	RevealsShroud:
+		Range: 5c0
+
+E3:
+	Buildable:
+		Description: actor-eze3.description
+	Tooltip:
+		Name: actor-eze3.name
+	Valued:
+		Cost: 400
+	Armament@SECONDARY:
+		Weapon: EzATGM
+	Armament@GARRISONEDSECONDARY:
+		Weapon: EzATGM
+	AutoTarget:
+		ScanRadius: 7
+
+E6:
+	Buildable:
+		Description: actor-eze6.description
+	Tooltip:
+		Name: actor-eze6.name
+	Mobile:
+		Speed: 63
+	Health:
+		HP: 3500
+
+EZSNIPER:
+	Inherits: E1
+	Buildable:
+		BuildPaletteOrder: 32
+		Prerequisites: ~barracks, dome, ~techlevel.medium
+		Description: actor-ezsniper.description
+	Selectable:
+		Class: EZSNIPER
+	Tooltip:
+		Name: actor-ezsniper.name
+	Valued:
+		Cost: 550
+	Health:
+		HP: 3000
+	RevealsShroud:
+		Range: 9c0
+	Armament@PRIMARY:
+		Weapon: EzMarksman
+	Armament@GARRISONED:
+		Weapon: EzMarksman
+	RevealOnFire:
+		Radius: 2c0
+		Duration: 60
+
+EZOPERATOR:
+	Inherits: E1
+	Buildable:
+		BuildPaletteOrder: 33
+		Prerequisites: ~disabled
+		Description: actor-ezoperator.description
+	Selectable:
+		Class: EZOPERATOR
+	Tooltip:
+		Name: actor-ezoperator.name
+	Valued:
+		Cost: 650
+	Health:
+		HP: 4000
+	RevealsShroud:
+		Range: 7c0
+	Armament@PRIMARY:
+		Weapon: EzOperatorLink
+	LaunchDrone:
+
+APC:
+	Buildable:
+		Description: actor-ezapc.description
+	Tooltip:
+		Name: actor-ezapc.name
+	-ClassicFacingBodyOrientation:
+	BodyOrientation:
+		QuantizedFacings: 32
+	Cargo:
+		MaxWeight: 7
+	Armament:
+		Weapon: EzRobotGun
+
+EZMBT:
+	Inherits: 2TNK
+	Buildable:
+		Prerequisites: fix, ~techlevel.medium, ~!bonus.england, ~!bonus.germany, ~!bonus.italy
+		Description: actor-ezmbt.description
+	Tooltip:
+		Name: actor-ezmbt.name
+	Valued:
+		Cost: 1200
+	-ClassicFacingBodyOrientation:
+	BodyOrientation:
+		QuantizedFacings: 32
+	-SpawnActorOnDeath:
+	Health:
+		HP: 55000
+	Mobile:
+		Speed: 85
+	RevealsShroud:
+		Range: 7c0
+	Turreted:
+		TurnSpeed: 32
+	Armament:
+		Weapon: EzSmoothbore
+
+EZIFV:
+	Inherits: APC
+	Buildable:
+		BuildPaletteOrder: 150
+		Prerequisites: ~techlevel.low, ~!bonus.spain, ~!bonus.poland, ~!bonus.sweden
+		Description: actor-ezifv.description
+	Tooltip:
+		Name: actor-ezifv.name
+	Valued:
+		Cost: 900
+	Health:
+		HP: 30000
+	Armor:
+		Type: Light
+	Mobile:
+		Speed: 112
+	RevealsShroud:
+		Range: 6c0
+	Cargo:
+		MaxWeight: 3
+	-AttackFrontal:
+	AttackTurreted:
+	Turreted:
+		TurnSpeed: 48
+	WithSpriteTurret:
+	Armament:
+		Weapon: EzAutocannon
+		LocalOffset: 500,0,180
+
+EZUGV:
+	Inherits: 1TNK
+	Buildable:
+		BuildPaletteOrder: 145
+		Prerequisites: ~disabled
+		Description: actor-ezugv.description
+	Tooltip:
+		Name: actor-ezugv.name
+	Valued:
+		Cost: 450
+	-ClassicFacingBodyOrientation:
+	BodyOrientation:
+		QuantizedFacings: 32
+	Health:
+		HP: 16000
+	Armor:
+		Type: Light
+	Mobile:
+		Speed: 115
+		Locomotor: lighttracked
+	Armament:
+		Weapon: EzRobotGun
+		LocalOffset: 280,0,105
+		PauseOnCondition: ez-jammed
+	Turreted:
+		TurnSpeed: 50
+	DetectCloaked:
+		Range: 4c0
+	Inherits@RADIO: ^EzRadioControlled
+
+# Uncrewed ground and naval units share the jammer, hijack and laser counters.
+^EzRadioControlled:
+	Inherits@COUNTERS: ^EzDroneCounters
+	Targetable@DRONE:
+		TargetTypes: Drone
+	CyberAffected:
+		SpoofCondition: ez-spoofed
+	FirepowerMultiplier@SPOOF:
+		RequiresCondition: ez-spoofed
+		Modifier: 40
+	TemporaryOwnerManager:
+	ProductionCostMultiplier@UKRAINE:
+		Multiplier: 75
+		Prerequisites: bonus.ukraine
+
+EZSEA:
+	Inherits: ^Ship
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Inherits@RADIO: ^EzRadioControlled
+	Buildable:
+		Queue: Ship
+		BuildAtProductionType: Boat
+		BuildPaletteOrder: 25
+		Prerequisites: ~syrd, ~techlevel.low, ~!bonus.ukraine
+		Description: actor-ezsea.description
+	Tooltip:
+		Name: actor-ezsea.name
+	Valued:
+		Cost: 450
+	Health:
+		HP: 5500
+	Armor:
+		Type: Light
+	Mobile:
+		TurnSpeed: 60
+		Speed: 175
+	RevealsShroud:
+		Range: 7c0
+	Armament:
+		Weapon: EzSeaCharge
+	AttackFrontal:
+		FacingTolerance: 96
+		PauseOnCondition: ez-jammed
+	GrantConditionOnAttack:
+		Condition: spent
+	KillsSelf:
+		RequiresCondition: spent
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+
+EZSWARM:
+	Inherits: ^Vehicle
+	Inherits@EXPERIENCE: ^GainsExperience
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Buildable:
+		Queue: Vehicle
+		BuildPaletteOrder: 245
+		Prerequisites: ezhub, dome, ~techlevel.medium, ~!bonus.ukraine, ~!bonus.russia
+		Description: actor-ezswarm.description
+	Tooltip:
+		Name: actor-ezswarm.name
+	Valued:
+		Cost: 1550
+	Health:
+		HP: 16500
+	Armor:
+		Type: Light
+	-ClassicFacingBodyOrientation:
+	BodyOrientation:
+		QuantizedFacings: 32
+	Mobile:
+		Speed: 105
+		Locomotor: heavywheeled
+	RevealsShroud:
+		Range: 7c0
+	Armament:
+		Weapon: EzSwarmLink
+	AttackFrontal:
+		FacingTolerance: 96
+	LaunchDrone:
+	RevealOnFire:
+		Radius: 3c0
+		Duration: 125
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+
+# Launched drones have limited fuel, including after a cancelled order or a hijack.
+EZMICRO:
+	Inherits: EZFPV
+	-Buildable:
+	RenderSprites:
+		Image: ezfpv
+	-MapEditorData:
+	-ActorLostNotification:
+	Valued:
+		Cost: 80
+	Armament:
+		Weapon: EzMicroCharge
+	Health:
+		HP: 1500
+	KillsSelf@BATTERY:
+		Delay: 300
+		RemoveInstead: true
+
+EZLOITERROUND:
+	Inherits: EZLOITER
+	-Buildable:
+	RenderSprites:
+		Image: ezloiter
+	-MapEditorData:
+	-ActorLostNotification:
+	Valued:
+		Cost: 170
+	KillsSelf@BATTERY:
+		Delay: 425
+		RemoveInstead: true
+
+FTRK:
+	Buildable:
+		Prerequisites: ~techlevel.low, ~!bonus.germany
+	-ClassicFacingBodyOrientation:
+	BodyOrientation:
+		QuantizedFacings: 32
+	Turreted:
+		Offset: 0,0,0
+
+ARTY:
+	Buildable:
+		Prerequisites: dome, ~techlevel.medium, ~!bonus.france, ~!bonus.poland
+	-ClassicFacingBodyOrientation:
+	BodyOrientation:
+		QuantizedFacings: 32
+	RevealOnFire:
+		Duration: 100
+		Radius: 2c0
+
+HELI:
+	Buildable:
+		Prerequisites: ~afld, atek, ~techlevel.high, ~!bonus.italy, ~!bonus.turkey
+		Description: actor-ezheli.description
+	Tooltip:
+		Name: actor-ezheli.name
+	-ClassicFacingBodyOrientation:
+	BodyOrientation:
+		QuantizedFacings: 32
+	AutoTarget:
+		InitialStance: Defend
+		InitialStanceAI: AttackAnything
+	Aircraft:
+		Speed: 165
+		TurnSpeed: 26
+	Valued:
+		Cost: 1600
+
+TRAN:
+	Buildable:
+		Description: actor-eztran.description
+	Tooltip:
+		Name: actor-eztran.name
+	-ClassicFacingBodyOrientation:
+	BodyOrientation:
+		QuantizedFacings: 32
+	Aircraft:
+		Speed: 155
+	Cargo:
+		MaxWeight: 10
+
+EZLASER:
+	Buildable:
+		Prerequisites: dome, ~techlevel.medium, ~!bonus.england
+
+EZHVFIGHTER:
+	Buildable:
+		Prerequisites: ~afld, techcenter, ~techlevel.high, ~!bonus.france, ~!bonus.sweden
+
+EZHVMLRS:
+	Buildable:
+		Prerequisites: techcenter, ~techlevel.high, ~!bonus.russia
+
+SS:
+	Buildable:
+		Prerequisites: ~syrd, ~techlevel.low, ~!bonus.spain
+
+EZSTRIKE:
+	Buildable:
+		Prerequisites: ~ezhub, atek, ~techlevel.high, ~!bonus.turkey
+
+# The national variants replace one shared production slot each.
+^BaseWorld:
+	Locomotor@BORSUK:
+		Name: borsuk
+		Crushes: wall, mine, crate
+		TerrainSpeeds:
+			Clear: 100
+			Rough: 88
+			Road: 125
+			Bridge: 125
+			Ore: 88
+			Gems: 88
+			Beach: 88
+			Snow: 85
+			Highland: 80
+			Marsh: 60
+			Urban: 110
+			Forest: 60
+			Water: 40
+
+EZCHALLENGER:
+	Inherits: EZMBT
+	Buildable:
+		Prerequisites: fix, ~techlevel.medium, ~bonus.england
+		Description: actor-ezchallenger.description
+	Tooltip:
+		Name: actor-ezchallenger.name
+	Valued:
+		Cost: 1300
+	Health:
+		HP: 70000
+	Mobile:
+		Speed: 72
+	Turreted:
+		TurnSpeed: 26
+
+EZDRAGONFIRE:
+	Inherits: EZLASER
+	Buildable:
+		Prerequisites: dome, ~techlevel.medium, ~bonus.england
+		Description: actor-ezdragonfire.description
+	Tooltip:
+		Name: actor-ezdragonfire.name
+	Valued:
+		Cost: 1200
+	Health:
+		HP: 35000
+	Armament:
+		Weapon: EzDragonFire
+	RevealsShroud:
+		Range: 10c0
+	WithRangeCircle:
+		Range: 10c0
+	AutoTarget:
+		ScanRadius: 10
+	Power:
+		Amount: -60
+
+EZCAESAR:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: dome, ~techlevel.medium, ~bonus.france
+		Description: actor-ezcaesar.description
+	Tooltip:
+		Name: actor-ezcaesar.name
+	Valued:
+		Cost: 1000
+	Health:
+		HP: 11500
+	Mobile:
+		Speed: 120
+		Locomotor: heavywheeled
+	Armament:
+		Weapon: EzCaesarShell
+
+EZRAFALE:
+	Inherits: EZHVFIGHTER
+	Buildable:
+		Prerequisites: ~afld, techcenter, ~techlevel.high, ~bonus.france
+		Description: actor-ezrafale.description
+	Tooltip:
+		Name: actor-ezrafale.name
+	Valued:
+		Cost: 2100
+	Health:
+		HP: 11000
+	Aircraft:
+		Speed: 275
+	-Cloak:
+	AmmoPool:
+		Ammo: 8
+	FirepowerMultiplier@RAFALE:
+		Modifier: 115
+
+EZLEOPARD:
+	Inherits: EZMBT
+	Buildable:
+		Prerequisites: fix, ~techlevel.medium, ~bonus.germany
+		Description: actor-ezleopard.description
+	Tooltip:
+		Name: actor-ezleopard.name
+	Valued:
+		Cost: 1350
+	Health:
+		HP: 56000
+	Mobile:
+		Speed: 90
+	ReloadDelayMultiplier@LEOPARD:
+		Modifier: 85
+
+EZSKYRANGER:
+	Inherits: FTRK
+	Buildable:
+		Prerequisites: ~techlevel.low, ~bonus.germany
+		Description: actor-ezskyranger.description
+	Tooltip:
+		Name: actor-ezskyranger.name
+	Valued:
+		Cost: 800
+	Health:
+		HP: 22000
+	Mobile:
+		Speed: 108
+	Armament@AA:
+		Weapon: EzSkyrangerGun
+	RevealsShroud:
+		Range: 9c0
+	AutoTarget:
+		ScanRadius: 9
+
+EZCENTAURO:
+	Inherits: EZMBT
+	Buildable:
+		Prerequisites: fix, ~techlevel.medium, ~bonus.italy
+		Description: actor-ezcentauro.description
+	Tooltip:
+		Name: actor-ezcentauro.name
+	Valued:
+		Cost: 900
+	Health:
+		HP: 42000
+	Mobile:
+		Speed: 128
+		Locomotor: wheeled
+	Armament:
+		Weapon: EzCentauroGun
+
+EZMANGUSTA:
+	Inherits: HELI
+	Buildable:
+		Prerequisites: ~afld, atek, ~techlevel.high, ~bonus.italy
+		Description: actor-ezmangusta.description
+	Tooltip:
+		Name: actor-ezmangusta.name
+	Valued:
+		Cost: 1500
+	Health:
+		HP: 13000
+	Aircraft:
+		Speed: 180
+	Armament@SECONDARY:
+		Weapon: EzPatrolMissile
+
+EZPIZARRO:
+	Inherits: EZIFV
+	Buildable:
+		Prerequisites: ~techlevel.low, ~bonus.spain
+		Description: actor-ezpizarro.description
+	Tooltip:
+		Name: actor-ezpizarro.name
+	Valued:
+		Cost: 1000
+	Health:
+		HP: 35000
+	Mobile:
+		Speed: 104
+	Cargo:
+		MaxWeight: 4
+
+EZS80:
+	Inherits: SS
+	Buildable:
+		Prerequisites: ~syrd, ~techlevel.low, ~bonus.spain
+		Description: actor-ezs80.description
+	Tooltip:
+		Name: actor-ezs80.name
+	Valued:
+		Cost: 1050
+	Health:
+		HP: 28000
+	Mobile:
+		Speed: 95
+	DetectCloaked:
+		Range: 8c0
+	Cloak:
+		CloakDelay: 30
+
+EZKRAB:
+	Inherits: ARTY
+	Buildable:
+		Prerequisites: dome, ~techlevel.medium, ~bonus.poland
+		Description: actor-ezkrab.description
+	Tooltip:
+		Name: actor-ezkrab.name
+	Valued:
+		Cost: 1100
+	Health:
+		HP: 20000
+	Mobile:
+		Speed: 75
+		Locomotor: tracked
+	Armament:
+		Weapon: EzKrabShell
+
+EZBORSUK:
+	Inherits: EZIFV
+	Buildable:
+		Prerequisites: ~techlevel.low, ~bonus.poland
+		Description: actor-ezborsuk.description
+	Tooltip:
+		Name: actor-ezborsuk.name
+	Valued:
+		Cost: 900
+	Health:
+		HP: 27500
+	Mobile:
+		Speed: 107
+		Locomotor: borsuk
+
+EZFPVTRUCK:
+	Inherits: EZSWARM
+	Buildable:
+		Prerequisites: ezhub, dome, ~techlevel.medium, ~bonus.ukraine
+		Description: actor-ezfpvtruck.description
+	Tooltip:
+		Name: actor-ezfpvtruck.name
+	Valued:
+		Cost: 1650
+	Health:
+		HP: 14500
+	Mobile:
+		Speed: 118
+	Armament:
+		Weapon: EzFpvLink
+
+EZMAGURA:
+	Inherits: EZSEA
+	Buildable:
+		Prerequisites: ~syrd, ~techlevel.low, ~bonus.ukraine
+		Description: actor-ezmagura.description
+	Tooltip:
+		Name: actor-ezmagura.name
+	Valued:
+		Cost: 550
+	Health:
+		HP: 6500
+	Mobile:
+		Speed: 195
+	Armament:
+		Weapon: EzMaguraCharge
+
+EZTOS:
+	Inherits: EZHVMLRS
+	Buildable:
+		Prerequisites: techcenter, ~techlevel.high, ~bonus.russia
+		Description: actor-eztos.description
+	Tooltip:
+		Name: actor-eztos.name
+	Valued:
+		Cost: 1900
+	Health:
+		HP: 35000
+	Mobile:
+		Speed: 70
+		Locomotor: tracked
+	Armament:
+		Weapon: EzThermobaricSalvo
+	Armor:
+		Type: Heavy
+
+EZLANCET:
+	Inherits: EZSWARM
+	Buildable:
+		Prerequisites: ezhub, dome, ~techlevel.medium, ~bonus.russia
+		Description: actor-ezlancet.description
+	Tooltip:
+		Name: actor-ezlancet.name
+	Valued:
+		Cost: 1600
+	Health:
+		HP: 15500
+	Mobile:
+		Speed: 98
+	Armament:
+		Weapon: EzLancetLink
+	LaunchDrone:
+		Drone: ezloiterround
+
+EZTB2:
+	Inherits: EZSTRIKE
+	Buildable:
+		Prerequisites: ~ezhub, atek, ~techlevel.high, ~bonus.turkey
+		Description: actor-eztb2.description
+	Tooltip:
+		Name: actor-eztb2.name
+	Valued:
+		Cost: 1750
+	Health:
+		HP: 14000
+	Aircraft:
+		Speed: 125
+	Armament:
+		Weapon: EzPatrolMissile
+	AmmoPool:
+		Ammo: 6
+	RevealsShroud:
+		Range: 14c0
+
+EZATAK:
+	Inherits: HELI
+	Buildable:
+		Prerequisites: ~afld, atek, ~techlevel.high, ~bonus.turkey
+		Description: actor-ezatak.description
+	Tooltip:
+		Name: actor-ezatak.name
+	Valued:
+		Cost: 1800
+	Health:
+		HP: 14500
+	Aircraft:
+		Speed: 172
+	ReloadDelayMultiplier@ATAK:
+		Modifier: 80
+	AmmoPool:
+		Ammo: 10
+
+EZCV90:
+	Inherits: EZIFV
+	Buildable:
+		Prerequisites: ~techlevel.low, ~bonus.sweden
+		Description: actor-ezcv90.description
+	Tooltip:
+		Name: actor-ezcv90.name
+	Valued:
+		Cost: 950
+	Health:
+		HP: 31500
+	Mobile:
+		Speed: 111
+	Armament:
+		Weapon: EzCv90Gun
+
+EZGRIPEN:
+	Inherits: EZHVFIGHTER
+	Buildable:
+		Prerequisites: ~afld, techcenter, ~techlevel.high, ~bonus.sweden
+		Description: actor-ezgripen.description
+	Tooltip:
+		Name: actor-ezgripen.name
+	Valued:
+		Cost: 1750
+	Health:
+		HP: 7800
+	Aircraft:
+		Speed: 315
+		TurnSpeed: 32
+	-Cloak:
+
+# National powers charge on the construction yard once radar is available.
+FACT:
+	CyberAffected:
+		DdosCondition: ez-ddos
+	AirstrikePower@EZSTORMSHADOW:
+		OrderName: EzStormShadow
+		Prerequisites: ~bonus.england, ~dome
+		PauseOnCondition: build-incomplete || ez-ddos || ez-ransom
+		IconImage: eznational
+		Icon: storm
+		ChargeInterval: 5700
+		Name: power-ezstorm.name
+		Description: power-ezstorm.description
+		SupportPowerPaletteOrder: 30
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		IncomingTextNotification: power-ezstorm.incoming
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		DisplayRadarPing: true
+		IncomingSpeechNotification: EnemyUnitsApproaching
+		DisplayBeacon: true
+		BeaconPoster: atomicon
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		CameraActor: camera
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: paradirection
+		UnitType: ezhvcruise
+		SquadSize: 2
+		SquadOffset: 1024,650,0
+	AirstrikePower@EZFRENCHCRUISE:
+		OrderName: EzFrenchCruise
+		Prerequisites: ~bonus.france, ~dome
+		PauseOnCondition: build-incomplete || ez-ddos || ez-ransom
+		IconImage: eznational
+		Icon: frenchcruise
+		ChargeInterval: 4500
+		Name: power-ezfrenchcruise.name
+		Description: power-ezfrenchcruise.description
+		SupportPowerPaletteOrder: 30
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		IncomingTextNotification: power-ezfrenchcruise.incoming
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		DisplayRadarPing: true
+		IncomingSpeechNotification: EnemyUnitsApproaching
+		DisplayBeacon: true
+		BeaconPoster: atomicon
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		CameraActor: camera
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: paradirection
+		UnitType: ezprecisionmissile
+	SpawnActorPower@EZSURGE:
+		EffectImage: explosion
+		OrderName: EzSurge
+		Prerequisites: ~bonus.germany, ~dome
+		PauseOnCondition: build-incomplete || ez-ddos || ez-ransom
+		IconImage: eznational
+		Icon: surge
+		ChargeInterval: 4800
+		Name: power-ezsurge.name
+		Description: power-ezsurge.description
+		SupportPowerPaletteOrder: 30
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		Actor: ezsurge
+		LifeTime: 1125
+	ProduceActorPower@EZLANDING:
+		OrderName: EzLanding
+		Prerequisites: ~bonus.italy, ~dome, ~syrd
+		PauseOnCondition: build-incomplete || ez-ddos || ez-ransom
+		IconImage: eznational
+		Icon: landing
+		ChargeInterval: 6000
+		Name: power-ezlanding.name
+		Description: power-ezlanding.description
+		SupportPowerPaletteOrder: 30
+		ReadyAudio: ReinforcementsArrived
+		ReadyTextNotification: notification-reinforcements-have-arrived
+		BlockedTextNotification: power-ezlanding.blocked
+		Type: Boat
+		Actors: ezlanding
+	ParatroopersPower@EZAIRLIFT:
+		OrderName: EzAirlift
+		Prerequisites: ~bonus.spain, ~dome
+		PauseOnCondition: build-incomplete || ez-ddos || ez-ransom
+		IconImage: eznational
+		Icon: airlift
+		ChargeInterval: 5250
+		Name: power-ezairlift.name
+		Description: power-ezairlift.description
+		SupportPowerPaletteOrder: 30
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		IncomingTextNotification: power-ezairlift.incoming
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		DisplayRadarPing: true
+		IncomingSpeechNotification: EnemyUnitsApproaching
+		DisplayBeacon: true
+		BeaconPoster: pinficon
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		CameraActor: camera.paradrop
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: paradirection
+		DropItems: e1r1,e1r1,e3r1,ezsniper,e6,medi
+		AllowImpassableCells: false
+		QuantizedFacings: 8
+		ReinforcementsArrivedSpeechNotification: ReinforcementsArrived
+		ReinforcementsArrivedTextNotification: notification-reinforcements-have-arrived
+	ProduceActorPower@EZMOBILISE:
+		OrderName: EzMobilise
+		Prerequisites: ~bonus.poland, ~dome, ~weap
+		PauseOnCondition: build-incomplete || ez-ddos || ez-ransom
+		IconImage: eznational
+		Icon: mobilise
+		ChargeInterval: 6500
+		Name: power-ezmobilise.name
+		Description: power-ezmobilise.description
+		SupportPowerPaletteOrder: 30
+		ReadyAudio: ReinforcementsArrived
+		ReadyTextNotification: notification-reinforcements-have-arrived
+		BlockedTextNotification: power-ezmobilise.blocked
+		Type: Vehicle
+		Actors: ezmobilise
+	AirstrikePower@EZRAID:
+		OrderName: EzRaid
+		Prerequisites: ~bonus.ukraine, ~dome
+		PauseOnCondition: build-incomplete || ez-ddos || ez-ransom
+		IconImage: eznational
+		Icon: raid
+		ChargeInterval: 6450
+		Name: power-ezraid.name
+		Description: power-ezraid.description
+		SupportPowerPaletteOrder: 30
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		IncomingTextNotification: power-ezraid.incoming
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		DisplayRadarPing: true
+		IncomingSpeechNotification: EnemyUnitsApproaching
+		DisplayBeacon: true
+		BeaconPoster: atomicon
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		CameraActor: camera
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: paradirection
+		UnitType: ezraid
+		SquadSize: 7
+		SquadOffset: 1200,860,0
+	SpawnActorPower@EZPATROL:
+		EffectImage: explosion
+		OrderName: EzPatrol
+		Prerequisites: ~bonus.turkey, ~dome
+		PauseOnCondition: build-incomplete || ez-ddos || ez-ransom
+		IconImage: eznational
+		Icon: control
+		ChargeInterval: 3000
+		Name: power-ezcontrol.name
+		Description: power-ezcontrol.description
+		SupportPowerPaletteOrder: 30
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		Actor: ezpatrol
+		LifeTime: -1
+
+ezcycmd:
+	SpawnActorPower@EZBLACKOUT:
+		EffectImage: explosion
+		OrderName: EzBlackout
+		Prerequisites: ~bonus.russia, ~dome
+		PauseOnCondition: disabled || ez-ddos || ez-ransom
+		IconImage: eznational
+		Icon: blackout
+		ChargeInterval: 4950
+		Name: power-ezblackout.name
+		Description: power-ezblackout.description
+		SupportPowerPaletteOrder: 30
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		IncomingTextNotification: power-ezblackout.incoming
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		DisplayRadarPing: true
+		Actor: ezblackout
+		LifeTime: 300
+
+EZPRECISIONMISSILE:
+	Inherits: EZHVCRUISE
+	RenderSprites:
+		Image: ezhvcruise
+	Aircraft:
+		Speed: 310
+	Armament:
+		Weapon: EzFrenchWarhead
+
+EZRAID:
+	Inherits: EZHVCRUISE
+	Inherits@COUNTERS: ^EzDroneCounters
+	RenderSprites:
+		Image: ezfpv
+	Tooltip:
+		Name: actor-ezfpv.name
+	-LeavesTrails:
+	Targetable@AIRBORNE:
+		TargetTypes: AirborneActor, Drone
+	Health:
+		HP: 2400
+	Aircraft:
+		Speed: 205
+	Armament:
+		Weapon: EzRaidCharge
+		PauseOnCondition: ez-jammed
+	ChangesHealth@JAMMED:
+		RequiresCondition: ez-jammed
+		PercentageStep: -10
+		Delay: 5
+		StartIfBelow: 101
+
+EZSURGE:
+	Inherits: CAMERA
+	-RevealsShroud:
+	-MapEditorData:
+	ProvidesPrerequisite:
+
+^Vehicle:
+	ProductionTimeMultiplier@SURGE:
+		Prerequisites: ezsurge
+		Multiplier: 65
+
+^Soldier:
+	ProductionTimeMultiplier@SURGE:
+		Prerequisites: ezsurge
+		Multiplier: 65
+
+^Plane:
+	ProductionTimeMultiplier@SURGE:
+		Prerequisites: ezsurge
+		Multiplier: 65
+
+EZLANDING:
+	Inherits: LST
+	RenderSprites:
+		Image: lst
+	-Buildable:
+	-MapEditorData:
+	Cargo:
+		InitialUnits: e1,e1,e3,e3,e6
+
+EZMOBILISE:
+	Inherits: APC
+	RenderSprites:
+		Image: apc
+	-Buildable:
+	-MapEditorData:
+	Cargo:
+		InitialUnits: e1,e1,e1,e3,e3,medi
+
+EZPATROL:
+	Inherits: EZSCOUT
+	RenderSprites:
+		Image: ezscout
+	-Buildable:
+	-MapEditorData:
+	Health:
+		HP: 5000
+	KillsSelf@BATTERY:
+		Delay: 1125
+		RemoveInstead: true
+
+EZBLACKOUT:
+	Inherits: CAMERA
+	-RevealsShroud:
+	-MapEditorData:
+	ProximityExternalCondition@RADAR:
+		Condition: jammed
+		Range: 7c0
+		ValidRelationships: Enemy
+	ProximityExternalCondition@DISRUPTION:
+		Condition: ez-static
+		Range: 7c0
+		ValidRelationships: Enemy
+
+^Defense:
+	ExternalCondition@BLACKOUT:
+		Condition: ez-static
+	ReloadDelayMultiplier@BLACKOUT:
+		RequiresCondition: ez-static
+		Modifier: 250
+
+^EzDroneCounters:
+	ExternalCondition@BLACKOUT:
+		Condition: ez-static
+	SpeedMultiplier@BLACKOUT:
+		RequiresCondition: ez-static
+		Modifier: 40
+
+# Crates hand out nothing that can no longer be built.
+CRATE:
+	-GiveUnitCrateAction@jeep:
+	-GiveUnitCrateAction@apc:
+	-GiveUnitCrateAction@pt:
+	-GiveUnitCrateAction@msub:
+	GiveUnitCrateAction@1tnk:
+		Units: ezifv
