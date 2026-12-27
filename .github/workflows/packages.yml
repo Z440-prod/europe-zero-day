@@ -81,7 +81,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     env:
-      PLATFORM: ${{ matrix.platform }}
+      EZD_PACKAGE: ${{ matrix.platform }}
       VERSION_TAG: ${{ needs.validate.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -112,9 +112,9 @@ jobs:
           test "$(dotnet --version)" = 6.0.428
           make
           mkdir dist
-          script="$PWD/packaging/$PLATFORM/buildpackage.sh"
+          script="$PWD/packaging/$EZD_PACKAGE/buildpackage.sh"
           checks=()
-          case "$PLATFORM" in
+          case "$EZD_PACKAGE" in
             windows)
               WINEDEBUG=-all WINEDLLOVERRIDES='mscoree,mshtml=' xvfb-run -a "$script" "$VERSION_TAG" "$PWD/dist"
               ;;
@@ -126,7 +126,7 @@ jobs:
               "$script" "$VERSION_TAG" "$PWD/dist"
               ;;
           esac
-          python3 tools/ci-verify.py "$PLATFORM" "$VERSION_TAG" "${checks[@]}"
+          python3 tools/ci-verify.py "$EZD_PACKAGE" "$VERSION_TAG" "${checks[@]}"
       - name: Store verified packages and SHA-256 checksums
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
