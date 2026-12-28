@@ -30,19 +30,19 @@ BARR:
 
 ^Vehicle:
 	SpeedMultiplier@EZPACE:
-		Modifier: 135
+		Modifier: 155
 
 ^Infantry:
 	SpeedMultiplier@EZPACE:
-		Modifier: 135
+		Modifier: 155
 
 ^Ship:
 	SpeedMultiplier@EZPACE:
-		Modifier: 135
+		Modifier: 155
 
 ^NeutralPlane:
 	SpeedMultiplier@EZPACE:
-		Modifier: 135
+		Modifier: 155
 
 
 

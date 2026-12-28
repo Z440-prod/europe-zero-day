@@ -1,178 +1,1017 @@
-# Extend each RA base plan. The four personalities share a modern production pool.
+# Computer players, for the mod and for the map edition alike: only stock bot traits, no C#.
+# Six opponents share the modules below; conditions say who uses which.
+#   recruit  easy: small raids, no support powers        normal   balanced, combined arms, expands
+#   rush     early raids that never stop                 turtle   walls of guns, then a big push
+#   naval    aircraft, drones and ships                  brutal   normal with extra income and faster production
+# Every production queue has its own unit builder, because one builder serves only one queue a second.
 Player:
+	ModularBot@RecruitAI:
+		Name: bot-ezd-recruit.name
+		Type: recruit
+	ModularBot@RushAI:
+		Name: bot-ezd-rush.name
+	ModularBot@NormalAI:
+		Name: bot-ezd-normal.name
+	ModularBot@TurtleAI:
+		Name: bot-ezd-turtle.name
+	ModularBot@NavalAI:
+		Name: bot-ezd-naval.name
+	ModularBot@BrutalAI:
+		Name: bot-ezd-brutal.name
+		Type: brutal
+	GrantConditionOnBotOwner@normal:
+		Bots: normal, recruit, brutal
+	GrantConditionOnBotOwner@recruit:
+		Condition: enable-recruit-ai
+		Bots: recruit
+	GrantConditionOnBotOwner@brutal:
+		Condition: enable-brutal-ai
+		Bots: brutal
+	CashTrickler@brutal:
+		RequiresCondition: enable-brutal-ai
+		Interval: 250
+		Amount: 300
+		ShowTicks: False
+	ProvidesPrerequisite@brutal:
+		RequiresCondition: enable-brutal-ai
+		Prerequisite: bot.brutal
+	ProvidesPrerequisite@recruit:
+		RequiresCondition: enable-recruit-ai
+		Prerequisite: bot.recruit
+	# Stages of a match. Losing the factory sends a computer player back to the opening.
+	GrantConditionOnPrerequisite@BOTFACTORY:
+		Condition: bot-factory
+		Prerequisites: weap, tent
+	GrantConditionOnPrerequisite@BOTRADAR:
+		Condition: bot-radar
+		Prerequisites: dome
+	GrantConditionOnPrerequisite@BOTEXPAND:
+		Condition: bot-expand
+		Prerequisites: fix, dome
+	# The ore search is the most expensive thing a computer player does on the large map: search less often.
 	HarvesterBotModule:
 		HarvesterTypes: harv
+		ScanForIdleHarvestersInterval: 600
+		ScanIntervalMultiplerWhenNoResources: 2
+		HarvesterEnemyAvoidanceRadius: 20c0
 	-UnitBuilderBotModule@rush:
 	-UnitBuilderBotModule@normal:
 	-UnitBuilderBotModule@turtle:
 	-UnitBuilderBotModule@naval:
-	# The plan random base building rarely reaches: technology, economy, aircraft and ships.
-	EzdBotModule:
-		RequiresCondition: enable-rush-ai || enable-normal-ai || enable-turtle-ai || enable-naval-ai
-		ConstructionYardTypes: fact
-		RefineryTypes: proc
-		HarvesterTypes: harv
-		NavalBuildings: syrd
-		Buildings: proc:1, tent:1, weap:1, proc:2, dome:1, proc:3, ezhub:1, fix:1, syrd:1, afld:1, ezcycmd:1, atek:1, afld:2, proc:4, afld:3
-		Units:
-			heli: 2
-			ezatak: 2
-			ezmangusta: 2
-			ezrafale: 1
-			ezgripen: 1
-			ezhvfighter: 1
-			dd: 2
-			ss: 2
-			ezsea: 2
-	UnitBuilderBotModule@ezd:
-		RequiresCondition: enable-rush-ai || enable-normal-ai || enable-turtle-ai || enable-naval-ai
-		UnitQueues: Vehicle, Infantry, Ship, Aircraft, Defense
-		UnitLimits:
-			harv: 5
-			mrj: 2
-			ezsniper: 4
-			ezscout: 2
+	-MinelayerBotModule@turtle:
+
+	# Economy. This builder stands first: vehicles that other modules ask for (construction vehicles) go through it.
+	UnitBuilderBotModule@economy:
+		RequiresCondition: (enable-normal-ai && !enable-recruit-ai) || enable-turtle-ai || enable-naval-ai
+		UnitQueues: Vehicle
+		ProductionMinCashRequirement: 400
 		UnitsToBuild:
-			e1: 18
-			ezmbt: 18
-			ezleopard: 18
-			ezchallenger: 18
-			ezcentauro: 18
-			e3: 10
-			ezifv: 10
-			ezpizarro: 10
-			ezcv90: 10
-			ezborsuk: 10
-			ezfpv: 10
-			ezloiter: 10
-			ezstrike: 10
-			eztb2: 10
-			ftrk: 6
-			ezskyranger: 6
-			ezhvmlrs: 6
-			eztos: 6
-			ezswarm: 6
-			ezfpvtruck: 6
-			ezlancet: 6
+			harv: 100
+		UnitLimits:
+			harv: 7
+	UnitBuilderBotModule@economy-recruit:
+		RequiresCondition: enable-recruit-ai
+		UnitQueues: Vehicle
+		ProductionMinCashRequirement: 400
+		UnitsToBuild:
+			harv: 100
+		UnitLimits:
+			harv: 2
+	UnitBuilderBotModule@economy-small:
+		RequiresCondition: enable-rush-ai
+		UnitQueues: Vehicle
+		ProductionMinCashRequirement: 400
+		UnitsToBuild:
+			harv: 100
+		UnitLimits:
+			harv: 4
+	# Engineers take oil derricks, banks and ports, which pay for the war.
+	UnitBuilderBotModule@engineers:
+		RequiresCondition: (enable-rush-ai || enable-normal-ai || enable-turtle-ai || enable-naval-ai) && !enable-recruit-ai
+		UnitQueues: Infantry
+		ProductionMinCashRequirement: 700
+		UnitsToBuild:
+			e6: 100
+		UnitLimits:
+			e6: 2
+		UnitDelays:
+			e6: 2200
+	CaptureManagerBotModule:
+		RequiresCondition: enable-rush-ai || enable-normal-ai || enable-turtle-ai || enable-naval-ai
+		CapturingActorTypes: e6
+		CapturableActorTypes: oilb, ezbank, ezport, exchange, capital, airport
+		CapturableRelationships: Neutral
+		CheckCaptureTargetsForVisibility: False
+		MaximumCaptureTargetOptions: 200
+		MinimumCaptureDelay: 200
+	McvManagerBotModule:
+		RequiresCondition: (enable-rush-ai || enable-normal-ai || enable-turtle-ai || enable-naval-ai) && (!bot-expand || enable-recruit-ai)
+	# Further construction yards, up to 50 cells out: more ore, faster building, a base closer to the front.
+	McvManagerBotModule@expand:
+		RequiresCondition: bot-expand && !enable-recruit-ai && !enable-normal-ai && !enable-turtle-ai
+		McvTypes: mcv
+		ConstructionYardTypes: fact
+		McvFactoryTypes: weap
+		MinimumConstructionYardCount: 2
+		MinBaseRadius: 26
+		RestrictMCVDeploymentFallbackToBase: False
+	McvManagerBotModule@expandfar:
+		RequiresCondition: bot-expand && !enable-recruit-ai && (enable-normal-ai || enable-turtle-ai)
+		McvTypes: mcv
+		ConstructionYardTypes: fact
+		McvFactoryTypes: weap
+		MinimumConstructionYardCount: 3
+		MinBaseRadius: 26
+		RestrictMCVDeploymentFallbackToBase: False
+
+	# Armies.
+	UnitBuilderBotModule@infantry:
+		RequiresCondition: (enable-normal-ai && !enable-recruit-ai) || enable-turtle-ai
+		UnitQueues: Infantry
+		ProductionMinCashRequirement: 600
+		UnitsToBuild:
+			e1: 60
+			e3: 32
+			ezsniper: 8
+		UnitLimits:
+			e1: 30
+			e3: 18
+			ezsniper: 4
+	UnitBuilderBotModule@infantry-rush:
+		RequiresCondition: enable-rush-ai
+		UnitQueues: Infantry
+		ProductionMinCashRequirement: 200
+		UnitsToBuild:
+			e1: 58
+			e3: 36
+			ezsniper: 6
+		UnitLimits:
+			e1: 35
+			e3: 22
+			ezsniper: 3
+	UnitBuilderBotModule@infantry-recruit:
+		RequiresCondition: enable-recruit-ai
+		UnitQueues: Infantry
+		ProductionMinCashRequirement: 900
+		UnitsToBuild:
+			e1: 65
+			e3: 35
+		UnitLimits:
+			e1: 10
+			e3: 5
+	UnitBuilderBotModule@infantry-light:
+		RequiresCondition: enable-naval-ai
+		UnitQueues: Infantry
+		ProductionMinCashRequirement: 700
+		UnitsToBuild:
+			e1: 60
+			e3: 40
+		UnitLimits:
+			e1: 20
+			e3: 14
+	UnitBuilderBotModule@vehicles-rush:
+		RequiresCondition: enable-rush-ai
+		UnitQueues: Vehicle
+		ProductionMinCashRequirement: 350
+		UnitsToBuild:
+			ezmbt: 40
+			ezleopard: 40
+			ezabrams: 40
+			ez99a: 40
+			ezarjun: 40
+			eztype10: 40
+			ezchallenger: 40
+			ezcentauro: 40
+			ezifv: 45
+			ezpizarro: 45
+			ezcv90: 45
+			ezguarani: 45
+			ezborsuk: 45
+			ftrk: 8
+			ezskyranger: 8
 			arty: 6
 			ezcaesar: 6
 			ezkrab: 6
-			harv: 4
-			ezsniper: 4
+			ezswarm: 8
+			ezfpvtruck: 8
+			ezlancet: 8
+			ezwingswarm: 8
+		UnitLimits:
+			ftrk: 3
+			ezskyranger: 3
+			arty: 3
+			ezcaesar: 3
+			ezkrab: 3
+			ezswarm: 3
+			ezfpvtruck: 3
+			ezlancet: 3
+			ezwingswarm: 3
+	UnitBuilderBotModule@vehicles-normal:
+		RequiresCondition: enable-normal-ai && !enable-recruit-ai
+		UnitQueues: Vehicle
+		ProductionMinCashRequirement: 350
+		UnitsToBuild:
+			ezmbt: 42
+			ezleopard: 42
+			ezabrams: 42
+			ez99a: 42
+			ezarjun: 42
+			eztype10: 42
+			ezchallenger: 42
+			ezcentauro: 42
+			ezifv: 24
+			ezpizarro: 24
+			ezcv90: 24
+			ezguarani: 24
+			ezborsuk: 24
+			ftrk: 9
+			ezskyranger: 9
+			arty: 13
+			ezcaesar: 13
+			ezkrab: 13
+			ezhvmlrs: 10
+			eztos: 10
+			ezbrahmos: 10
+			ezswarm: 10
+			ezfpvtruck: 10
+			ezlancet: 10
+			ezwingswarm: 10
+			mrj: 3
+		UnitLimits:
+			ftrk: 5
+			ezskyranger: 5
+			arty: 8
+			ezcaesar: 8
+			ezkrab: 8
+			ezhvmlrs: 8
+			eztos: 8
+			ezbrahmos: 8
+			ezswarm: 6
+			ezfpvtruck: 6
+			ezlancet: 6
+			ezwingswarm: 6
+			mrj: 1
+	UnitBuilderBotModule@vehicles-turtle:
+		RequiresCondition: enable-turtle-ai
+		UnitQueues: Vehicle
+		ProductionMinCashRequirement: 400
+		UnitsToBuild:
+			ezmbt: 34
+			ezleopard: 34
+			ezabrams: 34
+			ez99a: 34
+			ezarjun: 34
+			eztype10: 34
+			ezchallenger: 34
+			ezcentauro: 34
+			ezifv: 10
+			ezpizarro: 10
+			ezcv90: 10
+			ezguarani: 10
+			ezborsuk: 10
+			ftrk: 10
+			ezskyranger: 10
+			arty: 24
+			ezcaesar: 24
+			ezkrab: 24
+			ezhvmlrs: 20
+			eztos: 20
+			ezbrahmos: 20
+			ezswarm: 10
+			ezfpvtruck: 10
+			ezlancet: 10
+			ezwingswarm: 10
 			mrj: 4
-			ezscout: 2
-			ezhvfighter: 4
-			ezrafale: 4
-			ezgripen: 4
+		UnitLimits:
+			ftrk: 5
+			ezskyranger: 5
+			arty: 10
+			ezcaesar: 10
+			ezkrab: 10
+			ezhvmlrs: 8
+			eztos: 8
+			ezbrahmos: 8
+			ezswarm: 4
+			ezfpvtruck: 4
+			ezlancet: 4
+			ezwingswarm: 4
+			mrj: 2
+	UnitBuilderBotModule@vehicles-naval:
+		RequiresCondition: enable-naval-ai
+		UnitQueues: Vehicle
+		ProductionMinCashRequirement: 700
+		UnitsToBuild:
+			ezmbt: 30
+			ezleopard: 30
+			ezabrams: 30
+			ez99a: 30
+			ezarjun: 30
+			eztype10: 30
+			ezchallenger: 30
+			ezcentauro: 30
+			ezifv: 30
+			ezpizarro: 30
+			ezcv90: 30
+			ezguarani: 30
+			ezborsuk: 30
+			ftrk: 20
+			ezskyranger: 20
+			ezswarm: 20
+			ezfpvtruck: 20
+			ezlancet: 20
+			ezwingswarm: 20
+		UnitLimits:
+			ezmbt: 25
+			ezleopard: 25
+			ezabrams: 25
+			ez99a: 25
+			ezarjun: 25
+			eztype10: 25
+			ezchallenger: 25
+			ezcentauro: 25
+			ezifv: 14
+			ezpizarro: 14
+			ezcv90: 14
+			ezguarani: 14
+			ezborsuk: 14
+			ftrk: 8
+			ezskyranger: 8
+			ezswarm: 10
+			ezfpvtruck: 10
+			ezlancet: 10
+			ezwingswarm: 10
+	UnitBuilderBotModule@vehicles-recruit:
+		RequiresCondition: enable-recruit-ai
+		UnitQueues: Vehicle
+		ProductionMinCashRequirement: 900
+		UnitsToBuild:
+			ezmbt: 45
+			ezleopard: 45
+			ezabrams: 45
+			ez99a: 45
+			ezarjun: 45
+			eztype10: 45
+			ezchallenger: 45
+			ezcentauro: 45
+			ezifv: 45
+			ezpizarro: 45
+			ezcv90: 45
+			ezguarani: 45
+			ezborsuk: 45
+			ftrk: 10
+			ezskyranger: 10
+		UnitLimits:
+			ezmbt: 6
+			ezleopard: 6
+			ezabrams: 6
+			ez99a: 6
+			ezarjun: 6
+			eztype10: 6
+			ezchallenger: 6
+			ezcentauro: 6
+			ezifv: 6
+			ezpizarro: 6
+			ezcv90: 6
+			ezguarani: 6
+			ezborsuk: 6
+			ftrk: 2
+			ezskyranger: 2
+	UnitBuilderBotModule@aircraft:
+		RequiresCondition: (enable-normal-ai && !enable-recruit-ai) || enable-turtle-ai
+		UnitQueues: Aircraft
+		ProductionMinCashRequirement: 1500
+		UnitsToBuild:
+			ezfpv: 30
+			ezloiter: 20
+			ezstrike: 20
+			eztb2: 20
+			ezreaper: 20
+			heli: 20
+			ezatak: 20
+			ezmangusta: 20
+			eztucano: 20
+			ezhvfighter: 20
+			ezrafale: 20
+			ezgripen: 20
+		UnitLimits:
+			ezfpv: 8
+			ezloiter: 5
+			ezstrike: 3
+			eztb2: 3
+			ezreaper: 3
+			heli: 3
+			ezatak: 3
+			ezmangusta: 3
+			eztucano: 3
+			ezhvfighter: 3
+			ezrafale: 3
+			ezgripen: 3
+	UnitBuilderBotModule@aircraft-rush:
+		RequiresCondition: enable-rush-ai
+		UnitQueues: Aircraft
+		ProductionMinCashRequirement: 900
+		UnitsToBuild:
+			ezfpv: 70
+			ezloiter: 20
+			ezstrike: 10
+			eztb2: 10
+			ezreaper: 10
+		UnitLimits:
+			ezfpv: 12
+			ezloiter: 4
+			ezstrike: 2
+			eztb2: 2
+			ezreaper: 2
+	UnitBuilderBotModule@aircraft-naval:
+		RequiresCondition: enable-naval-ai
+		UnitQueues: Aircraft
+		ProductionMinCashRequirement: 700
+		UnitsToBuild:
+			ezfpv: 25
+			ezloiter: 20
+			ezstrike: 20
+			eztb2: 20
+			ezreaper: 20
+			heli: 30
+			ezatak: 30
+			ezmangusta: 30
+			eztucano: 30
+			ezhvfighter: 30
+			ezrafale: 30
+			ezgripen: 30
+		UnitLimits:
+			ezfpv: 10
+			ezloiter: 8
+			ezstrike: 4
+			eztb2: 4
+			ezreaper: 4
 			heli: 4
 			ezatak: 4
 			ezmangusta: 4
-			ss: 12
-			ezs80: 12
-			dd: 12
-			ca: 12
-			ezsea: 12
-			ezmagura: 12
-			ezarmour: 1
-			ezair: 1
-			ezcyber: 1
-			ezcyfw: 1
+			eztucano: 4
+			ezhvfighter: 4
+			ezrafale: 4
+			ezgripen: 4
+	UnitBuilderBotModule@ships:
+		RequiresCondition: enable-rush-ai || (enable-normal-ai && !enable-recruit-ai) || enable-turtle-ai
+		UnitQueues: Ship
+		ProductionMinCashRequirement: 1800
+		UnitsToBuild:
+			ezsea: 40
+			ezmagura: 40
+			ss: 25
+			ezs80: 25
+			dd: 25
+			ezaegis: 25
+			ca: 15
+		UnitLimits:
+			ezsea: 4
+			ezmagura: 4
+			ss: 3
+			ezs80: 3
+			dd: 3
+			ezaegis: 3
+			ca: 1
+	UnitBuilderBotModule@ships-naval:
+		RequiresCondition: enable-naval-ai
+		UnitQueues: Ship
+		ProductionMinCashRequirement: 800
+		UnitsToBuild:
+			ezsea: 30
+			ezmagura: 30
+			ss: 25
+			ezs80: 25
+			dd: 30
+			ezaegis: 30
+			ca: 20
+		UnitLimits:
+			ezsea: 8
+			ezmagura: 8
+			ss: 6
+			ezs80: 6
+			dd: 6
+			ezaegis: 6
+			ca: 4
+	# The Cyber Shield is bought in the defence tab.
+	UnitBuilderBotModule@shield:
+		RequiresCondition: enable-rush-ai || enable-normal-ai || enable-naval-ai || enable-turtle-ai
+		UnitQueues: Defense
+		ProductionMinCashRequirement: 1500
+		UnitsToBuild:
+			ezcyfw: 50
+
+	# Bases. The opening is the same for everyone: power, refinery, barracks, factory.
+	BaseBuilderBotModule@opening:
+		RequiresCondition: (enable-rush-ai || enable-normal-ai || enable-turtle-ai || enable-naval-ai) && !bot-factory
+		MinimumExcessPower: 20
+		MaximumExcessPower: 60
+		ExcessPowerIncrement: 20
+		ExcessPowerIncreaseThreshold: 4
+		ConstructionYardTypes: fact
+		RefineryTypes: proc
+		PowerTypes: powr
+		BarracksTypes: tent
+		VehiclesFactoryTypes: weap
+		ProductionTypes: tent, weap
+		AdditionalMinimumRefineryCount: 0
+		NewProductionCashThreshold: 0
+		ProductionMinCashRequirement: 300
+		StructureProductionInactiveDelay: 40
+		AssignRallyPointsInterval: 500
+		BuildingLimits:
+			tent: 1
+			weap: 1
+		BuildingFractions:
+			tent: 100
+			weap: 100
+		# The barracks comes first.
+		BuildingDelays:
+			weap: 1700
+	# Shipyards have a builder of their own that asks rarely. The other builders would try again and again to
+	# build one as soon as they are rich and own a captured port, and build nothing else.
+	BaseBuilderBotModule@shipyard:
+		RequiresCondition: (enable-rush-ai || enable-normal-ai || enable-turtle-ai || enable-naval-ai) && bot-factory && bot-radar && !enable-recruit-ai
+		MinimumExcessPower: 20
+		MaximumExcessPower: 20
+		ConstructionYardTypes: fact
+		PowerTypes: powr
+		NavalProductionTypes: syrd
+		NewProductionCashThreshold: 0
+		ProductionMinCashRequirement: 1500
+		MaxBaseRadius: 15
+		StructureProductionInactiveDelay: 1200
+		StructureProductionActiveDelay: 100
+		AssignRallyPointsInterval: 100000
+		BuildingLimits:
+			syrd: 1
+		BuildingFractions:
+			syrd: 100
 	BaseBuilderBotModule@rush:
-		PowerTypes: powr,eznuclear
-		DefenseTypes: pbox,gun,sam,ezlaser,ezdragonfire
+		RequiresCondition: enable-rush-ai && bot-factory
+		MinimumExcessPower: 40
+		MaximumExcessPower: 160
+		PowerTypes: powr, eznuclear
+		BarracksTypes: tent
+		ProductionTypes: tent, weap
+		DefenseTypes: pbox, gun, sam, ezlaser, ezdragonfire, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+		AdditionalMinimumRefineryCount: 0
+		NewProductionCashThreshold: 8000
+		StructureProductionInactiveDelay: 75
+		AssignRallyPointsInterval: 500
+		ProductionMinCashRequirement: 400
 		BuildingLimits:
-			ezhub: 2
+			proc: 4
+			tent: 3
+			weap: 4
+			syrd: 0
+			dome: 1
+			fix: 1
+			atek: 1
 			ezcycmd: 1
 			ezhvcms: 1
+			ezhub: 1
+			afld: 1
 		BuildingFractions:
+			proc: 20
+			tent: 10
+			weap: 8
+			fix: 9
+			dome: 9
 			ezhub: 9
-			ezcycmd: 3
-			ezlaser: 5
-			ezdragonfire: 5
-			ezhvcms: 2
-	SquadManagerBotModule@rush:
-		AirUnitsTypes: heli, ezmangusta, ezatak, ezfpv, ezloiter, ezstrike, eztb2, ezhvfighter, ezrafale, ezgripen
-		NavalUnitsTypes: ss, ezs80, dd, ca, lst, ezsea, ezmagura
-		ExcludeFromSquadsTypes: harv, mcv, ezscout, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby
+			atek: 3
+			afld: 2
+			ezcycmd: 1
+			pbox: 5
+			gun: 5
+			sam: 4
+			ezlaser: 4
+			ezdragonfire: 3
+			ezhvcms: 1
+		BuildingDelays:
+			tent: 3500
+			weap: 4500
+			fix: 4500
+			dome: 6000
+			ezhub: 3500
+			atek: 9000
+			afld: 11000
+			ezcycmd: 14000
+			pbox: 6000
+			gun: 7000
+			sam: 8000
+			ezlaser: 8000
+			ezdragonfire: 9000
+			ezhvcms: 16000
+	BaseBuilderBotModule@recruit:
+		RequiresCondition: enable-recruit-ai && bot-factory
+		ConstructionYardTypes: fact
+		RefineryTypes: proc
+		VehiclesFactoryTypes: weap
+		ExcessPowerIncrement: 40
+		ExcessPowerIncreaseThreshold: 4
+		MinimumExcessPower: 40
+		MaximumExcessPower: 160
+		PowerTypes: powr, eznuclear
+		BarracksTypes: tent
+		ProductionTypes: tent, weap
+		DefenseTypes: pbox, gun, sam, ezlaser, ezdragonfire, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+		AdditionalMinimumRefineryCount: 0
+		NewProductionCashThreshold: 0
+		StructureProductionInactiveDelay: 75
+		AssignRallyPointsInterval: 500
+		ProductionMinCashRequirement: 400
+		BuildingLimits:
+			syrd: 0
+			dome: 1
+			fix: 1
+			atek: 1
+			ezcycmd: 0
+			ezhvcms: 0
+			proc: 2
+			tent: 1
+			weap: 1
+			ezhub: 0
+			afld: 1
+		BuildingFractions:
+			proc: 18
+			fix: 5
+			dome: 5
+			atek: 3
+			afld: 2
+			pbox: 6
+			gun: 6
+			sam: 4
+		BuildingDelays:
+			proc: 4000
+			fix: 6000
+			dome: 8000
+			atek: 14000
+			afld: 12000
+			pbox: 5000
+			gun: 7000
+			sam: 10000
 	BaseBuilderBotModule@normal:
-		PowerTypes: powr,eznuclear
-		DefenseTypes: pbox,gun,sam,ezlaser,ezdragonfire
+		RequiresCondition: enable-normal-ai && bot-factory && !enable-recruit-ai
+		MinimumExcessPower: 40
+		MaximumExcessPower: 220
+		PowerTypes: powr, eznuclear
+		BarracksTypes: tent
+		ProductionTypes: tent, weap
+		-NavalProductionTypes:
+		DefenseTypes: pbox, gun, sam, ezlaser, ezdragonfire, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+		AdditionalMinimumRefineryCount: 0
+		NewProductionCashThreshold: 8000
+		StructureProductionInactiveDelay: 75
+		AssignRallyPointsInterval: 500
+		ProductionMinCashRequirement: 400
 		BuildingLimits:
-			ezhub: 2
+			proc: 6
+			tent: 2
+			weap: 4
+			syrd: 0
+			dome: 1
+			fix: 1
+			atek: 1
 			ezcycmd: 1
 			ezhvcms: 1
+			ezhub: 2
+			afld: 3
 		BuildingFractions:
-			ezhub: 5
-			ezcycmd: 3
+			proc: 22
+			tent: 5
+			weap: 8
+			fix: 9
+			dome: 9
+			ezhub: 6
+			atek: 6
+			afld: 7
+			ezcycmd: 2
+			pbox: 6
+			gun: 7
+			sam: 6
 			ezlaser: 5
 			ezdragonfire: 5
 			ezhvcms: 2
-	SquadManagerBotModule@normal:
-		AirUnitsTypes: heli, ezmangusta, ezatak, ezfpv, ezloiter, ezstrike, eztb2, ezhvfighter, ezrafale, ezgripen
-		NavalUnitsTypes: ss, ezs80, dd, ca, lst, ezsea, ezmagura
-		ExcludeFromSquadsTypes: harv, mcv, ezscout, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby
+		BuildingDelays:
+			tent: 5000
+			weap: 4500
+			fix: 2800
+			dome: 4000
+			ezhub: 5000
+			atek: 7000
+			afld: 7000
+			ezcycmd: 11000
+			pbox: 4500
+			gun: 5500
+			sam: 7000
+			ezlaser: 7000
+			ezdragonfire: 7000
+			ezhvcms: 12000
 	BaseBuilderBotModule@turtle:
-		PowerTypes: powr,eznuclear
-		DefenseTypes: pbox,gun,sam,ezlaser,ezdragonfire
+		RequiresCondition: enable-turtle-ai && bot-factory
+		MinimumExcessPower: 40
+		MaximumExcessPower: 260
+		PowerTypes: powr, eznuclear
+		BarracksTypes: tent
+		ProductionTypes: tent, weap
+		-NavalProductionTypes:
+		DefenseTypes: pbox, gun, sam, ezlaser, ezdragonfire, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+		AdditionalMinimumRefineryCount: 0
+		NewProductionCashThreshold: 8000
+		StructureProductionInactiveDelay: 75
+		AssignRallyPointsInterval: 500
+		ProductionMinCashRequirement: 400
 		BuildingLimits:
-			ezhub: 2
+			proc: 6
+			tent: 2
+			weap: 3
+			syrd: 0
+			dome: 1
+			fix: 1
+			atek: 1
 			ezcycmd: 1
 			ezhvcms: 1
+			ezhub: 1
+			afld: 2
 		BuildingFractions:
+			proc: 22
+			tent: 2
+			weap: 5
+			fix: 5
+			dome: 9
 			ezhub: 5
-			ezcycmd: 3
-			ezlaser: 5
-			ezdragonfire: 5
-			ezhvcms: 2
-	SquadManagerBotModule@turtle:
-		AirUnitsTypes: heli, ezmangusta, ezatak, ezfpv, ezloiter, ezstrike, eztb2, ezhvfighter, ezrafale, ezgripen
-		NavalUnitsTypes: ss, ezs80, dd, ca, lst, ezsea, ezmagura
-		ExcludeFromSquadsTypes: harv, mcv, ezscout, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby
+			atek: 6
+			afld: 4
+			ezcycmd: 4
+			pbox: 12
+			gun: 14
+			sam: 9
+			ezlaser: 8
+			ezdragonfire: 10
+			ezhvcms: 4
+		BuildingDelays:
+			tent: 6000
+			weap: 5000
+			fix: 3500
+			dome: 3000
+			ezhub: 6000
+			atek: 5500
+			afld: 8000
+			ezcycmd: 8000
+			pbox: 2500
+			gun: 3000
+			ezhvcms: 8000
 	BaseBuilderBotModule@naval:
-		PowerTypes: powr,eznuclear
-		DefenseTypes: pbox,gun,sam,ezlaser,ezdragonfire
+		RequiresCondition: enable-naval-ai && bot-factory
+		MinimumExcessPower: 40
+		MaximumExcessPower: 300
+		PowerTypes: powr, eznuclear
+		BarracksTypes: tent
+		ProductionTypes: tent, weap
+		-NavalProductionTypes:
+		DefenseTypes: pbox, gun, sam, ezlaser, ezdragonfire, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+		AdditionalMinimumRefineryCount: 0
+		NewProductionCashThreshold: 8000
+		StructureProductionInactiveDelay: 75
+		AssignRallyPointsInterval: 500
+		ProductionMinCashRequirement: 400
 		BuildingLimits:
-			ezhub: 2
+			proc: 5
+			tent: 2
+			weap: 3
+			syrd: 0
+			dome: 1
+			fix: 1
+			atek: 1
 			ezcycmd: 1
 			ezhvcms: 1
+			ezhub: 2
+			afld: 5
 		BuildingFractions:
-			ezhub: 5
-			ezcycmd: 3
-			ezlaser: 5
+			proc: 22
+			tent: 2
+			weap: 2
+			fix: 2
+			dome: 9
+			ezhub: 9
+			atek: 9
+			afld: 18
+			ezcycmd: 2
+			pbox: 5
+			gun: 6
+			sam: 7
+			ezlaser: 6
 			ezdragonfire: 5
 			ezhvcms: 2
+		BuildingDelays:
+			tent: 6000
+			weap: 6000
+			sam: 6000
+			ezlaser: 7000
+			fix: 8000
+			dome: 2500
+			ezhub: 3000
+			atek: 5500
+			afld: 4500
+			ezcycmd: 12000
+			pbox: 3500
+			gun: 4500
+			ezhvcms: 12000
+
+	# Fighting. Three commands work at the same time: the main army, fast raiders and drones.
+	# The first waves are small and quick. With a radar station, the army gathers in strength.
+	# Every update sends the whole squad off again, one path search per unit on a large map, all in one tick:
+	# AttackForceInterval is twice the stock value for that reason.
+	SquadManagerBotModule@rush:
+		RequiresCondition: enable-rush-ai && !bot-radar
+		AttackForceInterval: 150
+		SquadSize: 5
+		SquadSizeRandomBonus: 3
+		ProtectUnitScanRadius: 24
+		ProtectionScanRadius: 12
+		RushInterval: 400
+		AirUnitsTypes: heli, ezatak, ezmangusta, eztucano, ezhvfighter, ezrafale, ezgripen, ezapache, ezkizilelma
+		NavalUnitsTypes: ss, ezs80, dd, ezaegis, ca, lst, ezsea, ezmagura
+		ExcludeFromSquadsTypes: harv, mcv, e6, ezscout, ezpatrol, tran, badr, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby, ezwing, ezb2, ezfpv, ezloiter, ezstrike, eztb2, ezreaper, ezifv, ezpizarro, ezcv90, ezguarani, ezborsuk
+		ConstructionYardTypes: fact
+		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+	SquadManagerBotModule@rush-late:
+		RequiresCondition: enable-rush-ai && bot-radar
+		AttackForceInterval: 150
+		SquadSize: 11
+		SquadSizeRandomBonus: 5
+		ProtectUnitScanRadius: 24
+		ProtectionScanRadius: 12
+		RushInterval: 400
+		AirUnitsTypes: heli, ezatak, ezmangusta, eztucano, ezhvfighter, ezrafale, ezgripen, ezapache, ezkizilelma
+		NavalUnitsTypes: ss, ezs80, dd, ezaegis, ca, lst, ezsea, ezmagura
+		ExcludeFromSquadsTypes: harv, mcv, e6, ezscout, ezpatrol, tran, badr, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby, ezwing, ezb2, ezfpv, ezloiter, ezstrike, eztb2, ezreaper, ezifv, ezpizarro, ezcv90, ezguarani, ezborsuk
+		ConstructionYardTypes: fact
+		AircraftTargetType: AirborneActor
+		IgnoredEnemyTargetTypes: AirborneActor
+		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+	SquadManagerBotModule@normal:
+		RequiresCondition: enable-normal-ai && !enable-recruit-ai && !bot-radar
+		AttackForceInterval: 150
+		SquadSize: 9
+		SquadSizeRandomBonus: 3
+		ProtectUnitScanRadius: 24
+		ProtectionScanRadius: 12
+		AirUnitsTypes: heli, ezatak, ezmangusta, eztucano, ezhvfighter, ezrafale, ezgripen, ezapache, ezkizilelma
+		NavalUnitsTypes: ss, ezs80, dd, ezaegis, ca, lst, ezsea, ezmagura
+		ExcludeFromSquadsTypes: harv, mcv, e6, ezscout, ezpatrol, tran, badr, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby, ezwing, ezb2, ezfpv, ezloiter, ezstrike, eztb2, ezreaper, ezifv, ezpizarro, ezcv90, ezguarani, ezborsuk
+		ConstructionYardTypes: fact
+		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+	SquadManagerBotModule@normal-late:
+		RequiresCondition: enable-normal-ai && !enable-recruit-ai && bot-radar
+		AttackForceInterval: 150
+		SquadSize: 17
+		SquadSizeRandomBonus: 8
+		ProtectUnitScanRadius: 24
+		ProtectionScanRadius: 12
+		AirUnitsTypes: heli, ezatak, ezmangusta, eztucano, ezhvfighter, ezrafale, ezgripen, ezapache, ezkizilelma
+		NavalUnitsTypes: ss, ezs80, dd, ezaegis, ca, lst, ezsea, ezmagura
+		ExcludeFromSquadsTypes: harv, mcv, e6, ezscout, ezpatrol, tran, badr, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby, ezwing, ezb2, ezfpv, ezloiter, ezstrike, eztb2, ezreaper, ezifv, ezpizarro, ezcv90, ezguarani, ezborsuk
+		ConstructionYardTypes: fact
+		AircraftTargetType: AirborneActor
+		IgnoredEnemyTargetTypes: AirborneActor
+		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+	SquadManagerBotModule@turtle:
+		RequiresCondition: enable-turtle-ai
+		AttackForceInterval: 150
+		SquadSize: 28
+		SquadSizeRandomBonus: 10
+		ProtectUnitScanRadius: 24
+		ProtectionScanRadius: 12
+		RushInterval: 3000
+		AirUnitsTypes: heli, ezatak, ezmangusta, eztucano, ezhvfighter, ezrafale, ezgripen, ezapache, ezkizilelma
+		NavalUnitsTypes: ss, ezs80, dd, ezaegis, ca, lst, ezsea, ezmagura
+		ExcludeFromSquadsTypes: harv, mcv, e6, ezscout, ezpatrol, tran, badr, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby, ezwing, ezb2, ezfpv, ezloiter, ezstrike, eztb2, ezreaper
+		ConstructionYardTypes: fact
+		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
 	SquadManagerBotModule@naval:
-		AirUnitsTypes: heli, ezmangusta, ezatak, ezfpv, ezloiter, ezstrike, eztb2, ezhvfighter, ezrafale, ezgripen
-		NavalUnitsTypes: ss, ezs80, dd, ca, lst, ezsea, ezmagura
-		ExcludeFromSquadsTypes: harv, mcv, ezscout, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby
+		RequiresCondition: enable-naval-ai
+		AttackForceInterval: 150
+		SquadSize: 12
+		SquadSizeRandomBonus: 6
+		ProtectUnitScanRadius: 24
+		ProtectionScanRadius: 12
+		AirUnitsTypes: heli, ezatak, ezmangusta, eztucano, ezhvfighter, ezrafale, ezgripen, ezapache, ezkizilelma
+		NavalUnitsTypes: ss, ezs80, dd, ezaegis, ca, lst, ezsea, ezmagura
+		ExcludeFromSquadsTypes: harv, mcv, e6, ezscout, ezpatrol, tran, badr, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby, ezwing, ezb2, ezfpv, ezloiter, ezstrike, eztb2, ezreaper, ezifv, ezpizarro, ezcv90, ezguarani, ezborsuk
+		ConstructionYardTypes: fact
+		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+	SquadManagerBotModule@recruit:
+		RequiresCondition: enable-recruit-ai
+		AttackForceInterval: 150
+		SquadSize: 8
+		SquadSizeRandomBonus: 4
+		MinimumAttackForceDelay: 2500
+		RushInterval: 6000
+		AirUnitsTypes: heli, ezatak, ezmangusta, eztucano, ezhvfighter, ezrafale, ezgripen, ezapache, ezkizilelma
+		NavalUnitsTypes: ss, ezs80, dd, ezaegis, ca, lst, ezsea, ezmagura
+		ExcludeFromSquadsTypes: harv, mcv, e6, ezscout, ezpatrol, tran, badr, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby, ezwing, ezb2, ezfpv, ezloiter, ezstrike, eztb2, ezreaper
+		ConstructionYardTypes: fact
+		AircraftTargetType: AirborneActor
+		IgnoredEnemyTargetTypes: AirborneActor
+		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+	SquadManagerBotModule@raiders:
+		RequiresCondition: enable-rush-ai || (enable-normal-ai && !enable-recruit-ai) || enable-naval-ai
+		AttackForceInterval: 150
+		SquadSize: 4
+		SquadSizeRandomBonus: 3
+		RushInterval: 100000
+		ExcludeFromSquadsTypes: harv, mcv, e6, ezscout, ezpatrol, tran, badr, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby, ezwing, ezb2, ezfpv, ezloiter, ezstrike, eztb2, ezreaper, heli, ezatak, ezmangusta, eztucano, ezhvfighter, ezrafale, ezgripen, ss, ezs80, dd, ezaegis, ca, lst, ezsea, ezmagura, e1, e3, ezsniper, medi, ezmbt, ezleopard, ezabrams, ez99a, ezarjun, eztype10, ezchallenger, ezcentauro, ftrk, ezskyranger, arty, ezcaesar, ezkrab, ezhvmlrs, eztos, ezbrahmos, ezswarm, ezfpvtruck, ezlancet, ezwingswarm, mrj, ezmobilise, ezlanding, ezleclerc, ezpanther, ezariete, ezleo2e, ezk2, ezarmata, ezstrv122, ezneptune, ezapache, ezkizilelma, ezmarine, ezlegion, ezpzgren, ezbersag, ezmortar, ezgrom, ezstugna, ezflamer, ezberet, ezranger
+		ConstructionYardTypes: fact
+		AircraftTargetType: AirborneActor
+		IgnoredEnemyTargetTypes: AirborneActor
+	# A size no squad reaches: this one only flies drones.
+	SquadManagerBotModule@drones:
+		RequiresCondition: enable-rush-ai || enable-normal-ai || enable-turtle-ai || enable-naval-ai
+		SquadSize: 1000
+		SquadSizeRandomBonus: 1
+		RushInterval: 100000
+		DangerScanRadius: 8
+		AirUnitsTypes: ezfpv, ezloiter, ezstrike, eztb2, ezreaper
+		ExcludeFromSquadsTypes: harv, mcv, e6, ezscout, ezpatrol, tran, badr, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby, ezwing, ezb2, heli, ezatak, ezmangusta, eztucano, ezhvfighter, ezrafale, ezgripen, ss, ezs80, dd, ezaegis, ca, lst, ezsea, ezmagura, e1, e3, ezsniper, medi, ezmbt, ezleopard, ezabrams, ez99a, ezarjun, eztype10, ezchallenger, ezcentauro, ezifv, ezpizarro, ezcv90, ezguarani, ezborsuk, ftrk, ezskyranger, arty, ezcaesar, ezkrab, ezhvmlrs, eztos, ezbrahmos, ezswarm, ezfpvtruck, ezlancet, ezwingswarm, mrj, ezmobilise, ezlanding, ezleclerc, ezpanther, ezariete, ezleo2e, ezk2, ezarmata, ezstrv122, ezneptune, ezapache, ezkizilelma, ezmarine, ezlegion, ezpzgren, ezbersag, ezmortar, ezgrom, ezstugna, ezflamer, ezberet, ezranger
+		ConstructionYardTypes: fact
+		AircraftTargetType: AirborneActor
+		IgnoredEnemyTargetTypes: AirborneActor
+
+	# Strikes look for the most valuable cluster of buildings, the surge for the largest group of own vehicles.
 	SupportPowerBotModule:
+		RequiresCondition: (enable-rush-ai || enable-normal-ai || enable-turtle-ai || enable-naval-ai) && !enable-recruit-ai
 		Decisions:
 			ezstormshadow:
 				OrderName: EzStormShadow
 				Consideration@1:
 					Types: Structure
-					CheckRadius: 2c0
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
 			ezfrenchcruise:
 				OrderName: EzFrenchCruise
 				Consideration@1:
 					Types: Structure
-					CheckRadius: 2c0
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
 			ezsurge:
 				OrderName: EzSurge
 				Consideration@1:
 					Against: Ally
-					Types: Structure
-					CheckRadius: 2c0
+					Types: Vehicle
+					CheckRadius: 4c0
 			ezlanding:
 				OrderName: EzLanding
 				Consideration@1:
 					Types: Structure
-					CheckRadius: 2c0
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
 			ezairlift:
 				OrderName: EzAirlift
 				Consideration@1:
 					Types: Structure
-					CheckRadius: 2c0
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
+			ezbomber:
+				OrderName: EzBomber
+				Consideration@1:
+					Types: Structure
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
+			ezballistic:
+				OrderName: EzBallistic
+				Consideration@1:
+					Types: Structure
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
+			ezairdrop:
+				OrderName: EzAirdrop
+				Consideration@1:
+					Types: Structure
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
+			ezambush:
+				OrderName: EzAmbush
+				Consideration@1:
+					Types: Structure
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
+			ezshield:
+				OrderName: EzShield
+				Consideration@1:
+					Against: Ally
+					Types: Structure
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 5c0
 			ezmobilise:
 				OrderName: EzMobilise
 				Consideration@1:
@@ -183,12 +1022,16 @@ Player:
 				OrderName: EzRaid
 				Consideration@1:
 					Types: Structure
-					CheckRadius: 2c0
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
 			ezblackout:
 				OrderName: EzBlackout
 				Consideration@1:
 					Types: Structure
-					CheckRadius: 2c0
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
 			ezpatrol:
 				OrderName: EzPatrol
 				Consideration@1:
@@ -209,44 +1052,84 @@ Player:
 				OrderName: EzPrecision
 				Consideration@1:
 					Types: Structure
-					CheckRadius: 2c0
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
 			ezgunrun:
 				OrderName: EzGunrun
 				Consideration@1:
 					Types: Structure
-					CheckRadius: 2c0
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
 			ezelite:
 				OrderName: EzElite
 				Consideration@1:
 					Types: Structure
-					CheckRadius: 2c0
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
 			ezhvcruisestrike:
 				OrderName: EzhvCruiseStrike
 				Consideration@1:
 					Types: Structure
-					CheckRadius: 2c0
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
 			ezhvbomberraid:
 				OrderName: EzhvBomberRaid
 				Consideration@1:
 					Types: Structure
-					CheckRadius: 2c0
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
 			ezhvhypersonicstrike:
 				OrderName: EzhvHypersonicStrike
 				Consideration@1:
 					Types: Structure
-					CheckRadius: 2c0
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
 			cybergridattack:
 				OrderName: CyberGridAttack
 				Consideration@1:
 					Types: Structure
-					CheckRadius: 2c0
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
 			cyberransomware:
 				OrderName: CyberRansomware
 				Consideration@1:
 					Types: Structure
-					CheckRadius: 2c0
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 4c0
 			cybertakeover:
 				OrderName: CyberTakeover
 				Consideration@1:
 					Types: Drone, Vehicle
 					CheckRadius: 3c0
+
+^Infantry:
+	ProductionTimeMultiplier@brutal:
+		Prerequisites: bot.brutal
+		Multiplier: 65
+	ProductionTimeMultiplier@recruit:
+		Prerequisites: bot.recruit
+		Multiplier: 150
+
+^Vehicle:
+	ProductionTimeMultiplier@brutal:
+		Prerequisites: bot.brutal
+		Multiplier: 65
+	ProductionTimeMultiplier@recruit:
+		Prerequisites: bot.recruit
+		Multiplier: 150
+
+^Plane:
+	ProductionTimeMultiplier@brutal:
+		Prerequisites: bot.brutal
+		Multiplier: 65
+	ProductionTimeMultiplier@recruit:
+		Prerequisites: bot.recruit
+		Multiplier: 150

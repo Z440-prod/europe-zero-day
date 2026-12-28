@@ -14,7 +14,7 @@ spec = importlib.util.spec_from_file_location("duel", ROOT / "tools/duel-test.py
 duel = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(duel)
 
-WIDTH, HEIGHT, COLUMNS = 256, 256, 6
+WIDTH, COLUMNS = 256, 6
 
 actors, weapons = duel.rules("Rules"), duel.rules("Weapons")
 # Map rule overrides must spell actor names as the rule files do.
@@ -41,6 +41,7 @@ for name, data in actors.items():
         target = "ezscout"
     units.append((name, target, water))
 
+HEIGHT = 40 + 34 * -(-len(units) // COLUMNS)
 out = ROOT / "mods/ezd/maps/zz-test-units"
 shutil.rmtree(out, ignore_errors=True)
 text = combat_map(out, "Unit attacks")

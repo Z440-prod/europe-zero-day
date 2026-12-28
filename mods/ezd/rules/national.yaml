@@ -1,0 +1,435 @@
+# National buildings of version 2: the flag on the construction yard and tech centre, and the ten tech centres.
+# Stock engine traits only, so the map edition gets the same.
+
+# On for the maps of Europe. A map with other countries (the world map) switches it off in its own rules:
+#	Player:
+#		LobbyPrerequisiteCheckbox@NATIONS:
+#			Enabled: False
+Player:
+	LobbyPrerequisiteCheckbox@NATIONS:
+		ID: ez-nations
+		Label: checkbox-ez-nations.label
+		Description: checkbox-ez-nations.description
+		Enabled: True
+		Locked: True
+		Visible: False
+		Prerequisites: ez.nations
+
+# The owner's flag, in the world for everyone to see. It asks for the owner's bonus.<country> and not for the lobby
+# faction, because the map edition's countries come from the start spot; a captured building changes its flag.
+^EzNationalFlag:
+	GrantConditionOnPrerequisite@FLAG-ENGLAND:
+		Condition: ez-flag-england
+		Prerequisites: ez.nations, bonus.england
+	WithIdleOverlay@FLAG-ENGLAND:
+		RequiresCondition: ez-flag-england && !build-incomplete
+		Image: ezflags
+		Sequence: england
+		Offset: 900,520,0
+	GrantConditionOnPrerequisite@FLAG-FRANCE:
+		Condition: ez-flag-france
+		Prerequisites: ez.nations, bonus.france
+	WithIdleOverlay@FLAG-FRANCE:
+		RequiresCondition: ez-flag-france && !build-incomplete
+		Image: ezflags
+		Sequence: france
+		Offset: 900,520,0
+	GrantConditionOnPrerequisite@FLAG-GERMANY:
+		Condition: ez-flag-germany
+		Prerequisites: ez.nations, bonus.germany
+	WithIdleOverlay@FLAG-GERMANY:
+		RequiresCondition: ez-flag-germany && !build-incomplete
+		Image: ezflags
+		Sequence: germany
+		Offset: 900,520,0
+	GrantConditionOnPrerequisite@FLAG-ITALY:
+		Condition: ez-flag-italy
+		Prerequisites: ez.nations, bonus.italy
+	WithIdleOverlay@FLAG-ITALY:
+		RequiresCondition: ez-flag-italy && !build-incomplete
+		Image: ezflags
+		Sequence: italy
+		Offset: 900,520,0
+	GrantConditionOnPrerequisite@FLAG-SPAIN:
+		Condition: ez-flag-spain
+		Prerequisites: ez.nations, bonus.spain
+	WithIdleOverlay@FLAG-SPAIN:
+		RequiresCondition: ez-flag-spain && !build-incomplete
+		Image: ezflags
+		Sequence: spain
+		Offset: 900,520,0
+	GrantConditionOnPrerequisite@FLAG-POLAND:
+		Condition: ez-flag-poland
+		Prerequisites: ez.nations, bonus.poland
+	WithIdleOverlay@FLAG-POLAND:
+		RequiresCondition: ez-flag-poland && !build-incomplete
+		Image: ezflags
+		Sequence: poland
+		Offset: 900,520,0
+	GrantConditionOnPrerequisite@FLAG-UKRAINE:
+		Condition: ez-flag-ukraine
+		Prerequisites: ez.nations, bonus.ukraine
+	WithIdleOverlay@FLAG-UKRAINE:
+		RequiresCondition: ez-flag-ukraine && !build-incomplete
+		Image: ezflags
+		Sequence: ukraine
+		Offset: 900,520,0
+	GrantConditionOnPrerequisite@FLAG-RUSSIA:
+		Condition: ez-flag-russia
+		Prerequisites: ez.nations, bonus.russia
+	WithIdleOverlay@FLAG-RUSSIA:
+		RequiresCondition: ez-flag-russia && !build-incomplete
+		Image: ezflags
+		Sequence: russia
+		Offset: 900,520,0
+	GrantConditionOnPrerequisite@FLAG-TURKEY:
+		Condition: ez-flag-turkey
+		Prerequisites: ez.nations, bonus.turkey
+	WithIdleOverlay@FLAG-TURKEY:
+		RequiresCondition: ez-flag-turkey && !build-incomplete
+		Image: ezflags
+		Sequence: turkey
+		Offset: 900,520,0
+	GrantConditionOnPrerequisite@FLAG-SWEDEN:
+		Condition: ez-flag-sweden
+		Prerequisites: ez.nations, bonus.sweden
+	WithIdleOverlay@FLAG-SWEDEN:
+		RequiresCondition: ez-flag-sweden && !build-incomplete
+		Image: ezflags
+		Sequence: sweden
+		Offset: 900,520,0
+
+FACT:
+	Inherits@FLAG: ^EzNationalFlag
+
+# The ten tech centres replace the shared one: a captured one gives its new owner that country's arsenal.
+^EzNationalTech:
+	Inherits: ^Building
+	Inherits@IDISABLE: ^DisableOnLowPower
+	Inherits@shape: ^3x2Shape
+	Inherits@FLAG: ^EzNationalFlag
+	Selectable:
+		Bounds: 3072, 2048
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 140
+	Valued:
+		Cost: 1500
+	Building:
+		Footprint: xxx xxx
+		Dimensions: 3,2
+	Health:
+		HP: 80000
+	Armor:
+		Type: Wood
+	RevealsShroud:
+		Range: 5c0
+	Targetable:
+		TargetTypes: GroundActor, C4, DetonateAttack, Structure, SpyInfiltrate
+	Power:
+		Amount: -200
+	# As stock RA's science buildings.
+	SpawnActorsOnSell:
+		ActorTypes: e1,e1,e1,e1,tecn,tecn2,tecn,tecn2,tecn,tecn2,tecn,tecn2,tecn,tecn2,e6,e6,e6,e6,e6,c10,c10,c10,c10
+	ProvidesPrerequisite@TECHCENTER:
+		Prerequisite: techcenter
+	ProvidesPrerequisite@ATEK:
+		Prerequisite: atek
+	ProvidesPrerequisite@BUILDINGNAME:
+
+ATEK:
+	Buildable:
+		Prerequisites: weap, dome, ~structures.allies, ~techlevel.high, ~!ez.nations
+
+eztekengland:
+	Inherits: ^EzNationalTech
+	Buildable:
+		Prerequisites: weap, dome, ~bonus.england, ~ez.nations, ~techlevel.high
+		Description: actor-eztekengland.description
+	Tooltip:
+		Name: actor-eztekengland.name
+	ProvidesPrerequisite@TEK:
+		Prerequisite: tek.england
+	ProvidesPrerequisite@STRIKE:
+		Prerequisite: ez.strike.gunrun
+
+eztekfrance:
+	Inherits: ^EzNationalTech
+	Buildable:
+		Prerequisites: weap, dome, ~bonus.france, ~ez.nations, ~techlevel.high
+		Description: actor-eztekfrance.description
+	Tooltip:
+		Name: actor-eztekfrance.name
+	ProvidesPrerequisite@TEK:
+		Prerequisite: tek.france
+	ProvidesPrerequisite@STRIKE:
+		Prerequisite: ez.strike.missile
+
+eztekgermany:
+	Inherits: ^EzNationalTech
+	Buildable:
+		Prerequisites: weap, dome, ~bonus.germany, ~ez.nations, ~techlevel.high
+		Description: actor-eztekgermany.description
+	Tooltip:
+		Name: actor-eztekgermany.name
+	ProvidesPrerequisite@TEK:
+		Prerequisite: tek.germany
+	ProvidesPrerequisite@STRIKE:
+		Prerequisite: ez.strike.missile
+
+eztekitaly:
+	Inherits: ^EzNationalTech
+	Buildable:
+		Prerequisites: weap, dome, ~bonus.italy, ~ez.nations, ~techlevel.high
+		Description: actor-eztekitaly.description
+	Tooltip:
+		Name: actor-eztekitaly.name
+	ProvidesPrerequisite@TEK:
+		Prerequisite: tek.italy
+	ProvidesPrerequisite@STRIKE:
+		Prerequisite: ez.strike.gunrun
+
+eztekspain:
+	Inherits: ^EzNationalTech
+	Buildable:
+		Prerequisites: weap, dome, ~bonus.spain, ~ez.nations, ~techlevel.high
+		Description: actor-eztekspain.description
+	Tooltip:
+		Name: actor-eztekspain.name
+	ProvidesPrerequisite@TEK:
+		Prerequisite: tek.spain
+	ProvidesPrerequisite@STRIKE:
+		Prerequisite: ez.strike.drop
+
+eztekpoland:
+	Inherits: ^EzNationalTech
+	Buildable:
+		Prerequisites: weap, dome, ~bonus.poland, ~ez.nations, ~techlevel.high
+		Description: actor-eztekpoland.description
+	Tooltip:
+		Name: actor-eztekpoland.name
+	ProvidesPrerequisite@TEK:
+		Prerequisite: tek.poland
+	ProvidesPrerequisite@STRIKE:
+		Prerequisite: ez.strike.missile
+
+eztekukraine:
+	Inherits: ^EzNationalTech
+	Buildable:
+		Prerequisites: weap, dome, ~bonus.ukraine, ~ez.nations, ~techlevel.high
+		Description: actor-eztekukraine.description
+	Tooltip:
+		Name: actor-eztekukraine.name
+	ProvidesPrerequisite@TEK:
+		Prerequisite: tek.ukraine
+	ProvidesPrerequisite@STRIKE:
+		Prerequisite: ez.strike.drop
+
+eztekrussia:
+	Inherits: ^EzNationalTech
+	Buildable:
+		Prerequisites: weap, dome, ~bonus.russia, ~ez.nations, ~techlevel.high
+		Description: actor-eztekrussia.description
+	Tooltip:
+		Name: actor-eztekrussia.name
+	ProvidesPrerequisite@TEK:
+		Prerequisite: tek.russia
+	ProvidesPrerequisite@STRIKE:
+		Prerequisite: ez.strike.gunrun
+
+eztekturkey:
+	Inherits: ^EzNationalTech
+	Buildable:
+		Prerequisites: weap, dome, ~bonus.turkey, ~ez.nations, ~techlevel.high
+		Description: actor-eztekturkey.description
+	Tooltip:
+		Name: actor-eztekturkey.name
+	ProvidesPrerequisite@TEK:
+		Prerequisite: tek.turkey
+	ProvidesPrerequisite@STRIKE:
+		Prerequisite: ez.strike.gunrun
+
+ezteksweden:
+	Inherits: ^EzNationalTech
+	Buildable:
+		Prerequisites: weap, dome, ~bonus.sweden, ~ez.nations, ~techlevel.high
+		Description: actor-ezteksweden.description
+	Tooltip:
+		Name: actor-ezteksweden.name
+	ProvidesPrerequisite@TEK:
+		Prerequisite: tek.sweden
+	ProvidesPrerequisite@STRIKE:
+		Prerequisite: ez.strike.drop
+
+# Computer players build their own as they would the shared one: same limits, shares and delays as atek in ai.yaml.
+Player:
+	BaseBuilderBotModule@rush:
+		BuildingLimits:
+			eztekengland: 1
+			eztekfrance: 1
+			eztekgermany: 1
+			eztekitaly: 1
+			eztekspain: 1
+			eztekpoland: 1
+			eztekukraine: 1
+			eztekrussia: 1
+			eztekturkey: 1
+			ezteksweden: 1
+		BuildingFractions:
+			eztekengland: 3
+			eztekfrance: 3
+			eztekgermany: 3
+			eztekitaly: 3
+			eztekspain: 3
+			eztekpoland: 3
+			eztekukraine: 3
+			eztekrussia: 3
+			eztekturkey: 3
+			ezteksweden: 3
+		BuildingDelays:
+			eztekengland: 9000
+			eztekfrance: 9000
+			eztekgermany: 9000
+			eztekitaly: 9000
+			eztekspain: 9000
+			eztekpoland: 9000
+			eztekukraine: 9000
+			eztekrussia: 9000
+			eztekturkey: 9000
+			ezteksweden: 9000
+	BaseBuilderBotModule@recruit:
+		BuildingLimits:
+			eztekengland: 1
+			eztekfrance: 1
+			eztekgermany: 1
+			eztekitaly: 1
+			eztekspain: 1
+			eztekpoland: 1
+			eztekukraine: 1
+			eztekrussia: 1
+			eztekturkey: 1
+			ezteksweden: 1
+		BuildingFractions:
+			eztekengland: 3
+			eztekfrance: 3
+			eztekgermany: 3
+			eztekitaly: 3
+			eztekspain: 3
+			eztekpoland: 3
+			eztekukraine: 3
+			eztekrussia: 3
+			eztekturkey: 3
+			ezteksweden: 3
+		BuildingDelays:
+			eztekengland: 14000
+			eztekfrance: 14000
+			eztekgermany: 14000
+			eztekitaly: 14000
+			eztekspain: 14000
+			eztekpoland: 14000
+			eztekukraine: 14000
+			eztekrussia: 14000
+			eztekturkey: 14000
+			ezteksweden: 14000
+	BaseBuilderBotModule@normal:
+		BuildingLimits:
+			eztekengland: 1
+			eztekfrance: 1
+			eztekgermany: 1
+			eztekitaly: 1
+			eztekspain: 1
+			eztekpoland: 1
+			eztekukraine: 1
+			eztekrussia: 1
+			eztekturkey: 1
+			ezteksweden: 1
+		BuildingFractions:
+			eztekengland: 6
+			eztekfrance: 6
+			eztekgermany: 6
+			eztekitaly: 6
+			eztekspain: 6
+			eztekpoland: 6
+			eztekukraine: 6
+			eztekrussia: 6
+			eztekturkey: 6
+			ezteksweden: 6
+		BuildingDelays:
+			eztekengland: 7000
+			eztekfrance: 7000
+			eztekgermany: 7000
+			eztekitaly: 7000
+			eztekspain: 7000
+			eztekpoland: 7000
+			eztekukraine: 7000
+			eztekrussia: 7000
+			eztekturkey: 7000
+			ezteksweden: 7000
+	BaseBuilderBotModule@turtle:
+		BuildingLimits:
+			eztekengland: 1
+			eztekfrance: 1
+			eztekgermany: 1
+			eztekitaly: 1
+			eztekspain: 1
+			eztekpoland: 1
+			eztekukraine: 1
+			eztekrussia: 1
+			eztekturkey: 1
+			ezteksweden: 1
+		BuildingFractions:
+			eztekengland: 6
+			eztekfrance: 6
+			eztekgermany: 6
+			eztekitaly: 6
+			eztekspain: 6
+			eztekpoland: 6
+			eztekukraine: 6
+			eztekrussia: 6
+			eztekturkey: 6
+			ezteksweden: 6
+		BuildingDelays:
+			eztekengland: 5500
+			eztekfrance: 5500
+			eztekgermany: 5500
+			eztekitaly: 5500
+			eztekspain: 5500
+			eztekpoland: 5500
+			eztekukraine: 5500
+			eztekrussia: 5500
+			eztekturkey: 5500
+			ezteksweden: 5500
+	BaseBuilderBotModule@naval:
+		BuildingLimits:
+			eztekengland: 1
+			eztekfrance: 1
+			eztekgermany: 1
+			eztekitaly: 1
+			eztekspain: 1
+			eztekpoland: 1
+			eztekukraine: 1
+			eztekrussia: 1
+			eztekturkey: 1
+			ezteksweden: 1
+		BuildingFractions:
+			eztekengland: 9
+			eztekfrance: 9
+			eztekgermany: 9
+			eztekitaly: 9
+			eztekspain: 9
+			eztekpoland: 9
+			eztekukraine: 9
+			eztekrussia: 9
+			eztekturkey: 9
+			ezteksweden: 9
+		BuildingDelays:
+			eztekengland: 5500
+			eztekfrance: 5500
+			eztekgermany: 5500
+			eztekitaly: 5500
+			eztekspain: 5500
+			eztekpoland: 5500
+			eztekukraine: 5500
+			eztekrussia: 5500
+			eztekturkey: 5500
+			ezteksweden: 5500

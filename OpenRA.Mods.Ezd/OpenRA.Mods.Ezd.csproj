@@ -20,6 +20,7 @@
 		<PackageReference Remove="StyleCop.Analyzers;Roslynator.Analyzers;Roslynator.Formatting.Analyzers" />
 		<Reference Include="OpenRA.Game" HintPath="$(EngineRootPath)/bin/OpenRA.Game.dll" Private="false" />
 		<Reference Include="OpenRA.Mods.Common" HintPath="$(EngineRootPath)/bin/OpenRA.Mods.Common.dll" Private="false" />
+		<Reference Include="Eluant" HintPath="$(EngineRootPath)/bin/Eluant.dll" Private="false" />
 		<Compile Remove="obj/**/*.cs" />
 	</ItemGroup>
 

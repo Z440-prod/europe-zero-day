@@ -5,6 +5,12 @@ Metrics:
 	FactionSuffix-poland: allies
 	FactionSuffix-turkey: allies
 	FactionSuffix-sweden: allies
+	FactionSuffix-usa: allies
+	FactionSuffix-china: allies
+	FactionSuffix-eu: allies
+	FactionSuffix-india: allies
+	FactionSuffix-japan: allies
+	FactionSuffix-brazil: allies
 	FactionSuffix-russia: allies
 	FactionSuffix-ukraine: allies
 	FactionSuffix-soviet: allies

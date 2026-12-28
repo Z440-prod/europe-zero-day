@@ -42,6 +42,7 @@ FileSystem: ContentInstallerFileSystem
 		ra|bits
 		ra|bits/desert
 		ezd|bits
+		ezd|audio
 	RequiredContentFiles:
 		content|expand/chrotnk1.aud
 		content|expand/fixit1.aud
@@ -99,7 +100,16 @@ Rules:
 	ezd|rules/cyber.yaml
 	ezd|rules/modern.yaml
 	ezd|rules/progression.yaml
+	ezd|rules/world.yaml
 	ezd|rules/ai.yaml
+	ezd|rules/animations.yaml
+	ezd|rules/stock-art.yaml
+	ezd|rules/sounds.yaml
+	ezd|rules/performance.yaml
+	ezd|rules/transport.yaml
+	ezd|rules/elite.yaml
+	ezd|rules/national.yaml
+	ezd|rules/elite-sounds.yaml
 
 Sequences:
 	ra|sequences/ships.yaml
@@ -114,6 +124,14 @@ Sequences:
 	ezd|sequences/heavy.yaml
 	ezd|sequences/modern.yaml
 	ezd|sequences/progression.yaml
+	ezd|sequences/icons.yaml
+	ezd|sequences/infantry.yaml
+	ezd|sequences/animations.yaml
+	ezd|sequences/stock.yaml
+	ezd|sequences/landmarks.yaml
+	ezd|sequences/world.yaml
+	ezd|sequences/elite.yaml
+	ezd|sequences/national.yaml
 
 TileSets:
 	ra|tilesets/snow.yaml
@@ -195,12 +213,17 @@ FluentMessages:
 	ra|fluent/hotkeys.ftl
 	ra|fluent/rules.ftl
 	ezd|fluent/europe.ftl
+	ezd|fluent/garrison.ftl
 	ezd|fluent/countries.ftl
 	ezd|fluent/drones.ftl
 	ezd|fluent/cyber.ftl
 	ezd|fluent/heavy.ftl
 	ezd|fluent/modern.ftl
 	ezd|fluent/progression.ftl
+	ezd|fluent/transport.ftl
+	ezd|fluent/world.ftl
+	ezd|fluent/elite.ftl
+	ezd|fluent/national.ftl
 	ezd|fluent/ezchrome.ftl
 
 AllowUnusedFluentMessagesInExternalPackages: false
@@ -214,8 +237,13 @@ Weapons:
 	ezd|weapons/heavy.yaml
 	ezd|weapons/modern.yaml
 	ezd|weapons/progression.yaml
+	ezd|weapons/world.yaml
+	ezd|weapons/elite.yaml
+	ezd|weapons/animations.yaml
+	ezd|weapons/performance.yaml
 	ra|weapons/smallcaliber.yaml
 	ra|weapons/superweapons.yaml
+	ezd|weapons/sounds.yaml
 
 Voices:
 	ra|audio/voices.yaml

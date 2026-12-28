@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Render models with Blender and turn the passes into game sprites. Usage: build.py NAME... | all
+"""Render models with Blender and turn the passes into game sprites. Usage: build.py NAME... | all | icons [NAME...]
 
 "all" builds the generic battle tank, FPV drone and data centre; production.py builds everything else.
-Options: --cameos renders only the icons, --jobs N sets the number of Blender processes.
+Options: --cameos renders only the icons, --sprites (or --no-cameos) leaves them alone, --jobs N sets the number of
+Blender processes.
 
 Sprites are indexed PNG sheets using the game's palette indices (80-95 take the player's colour, 4 is shadow).
 Cameos are game-palette 64x48 RGBA PNGs with a name strip in the style of the classic ones.
 The palette is only read at build time from the installed content; it is not stored in the repository.
 """
+import math
 import os
 import random
 import shutil
@@ -16,16 +18,19 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps, ImageStat
 from PIL.PngImagePlugin import PngInfo
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
 BITS = ROOT / "mods" / "ezd" / "bits"
 WORK = HERE / "out" / "render"
+# Painted cameo artwork, one JPEG per label; it replaces the render when present.
+ICONS = HERE / "icons"
 BLENDER = Path(os.environ.get("BLENDER", Path.home() / ".local/opt/blender-5.2.6-linux-x64/blender"))
 PALETTE = ROOT / "tools" / "mapgen" / "out" / "art" / "temperat.pal"
 sys.path.insert(0, str(HERE))
+import buildanim  # noqa: E402
 import font  # noqa: E402
 
 BASE = ["ezmbt", "ezfpv", "cydc"]
@@ -59,6 +64,48 @@ LABELS = {
     "cy_worm": "Worm",
     # Stock buildings the mod renames.
     "afld": "Air Base", "atek": "Tech Centre",
+    # Stock units and buildings the mod keeps, and the country choices: painted cameos only.
+    "brik": "Concrete Wall",
+    "ca": "Cruiser",
+    "dd": "Destroyer",
+    "dome": "Radar Dome",
+    "fix": "Service Depot",
+    "gun": "Turret",
+    "harvhalf": "Ore Truck",
+    "harvempty": "Ore Truck",
+    "caturret": "Cruiser",
+    "ddturret": "Destroyer",
+    "harv": "Ore Truck",
+    "lst": "Transport",
+    "mcv": "MCV",
+    "medi": "Medic",
+    "pbox": "Pillbox",
+    "powr": "Power Plant",
+    "proc": "Ore Refinery",
+    "sam": "SAM Site",
+    "sbag": "Sandbags",
+    "ss": "Submarine",
+    "syrd": "Naval Yard",
+    "tent": "Barracks",
+    "weap": "War Factory",
+    "country_england": "Britain",
+    "country_france": "France",
+    "country_germany": "Germany",
+    "country_italy": "Italy",
+    "country_spain": "Spain",
+    "country_poland": "Poland",
+    "country_ukraine": "Ukraine",
+    "country_russia": "Russia",
+    "country_turkey": "Turkey",
+    "country_sweden": "Sweden",
+    # The world map: own units and powers of its six new countries, and the heavy transport helicopter.
+    "abrams": "M1A2 Abrams", "reaper": "MQ-9 Reaper", "99a": "Type 99A", "wingswarm": "Wing Swarm",
+    "arjun": "Arjun Mk1A", "brahmos": "BrahMos", "type10": "Type 10", "aegis": "Aegis Destroyer",
+    "aegisturret": "Aegis Destroyer", "guarani": "Guarani", "tucano": "Super Tucano", "chinook": "Chinook",
+    "bomber": "Bomber Strike", "ballistic": "Missile Strike", "airdrop": "Armour Airdrop", "shield": "Missile Shield",
+    "ambush": "Jungle Ambush",
+    "country_usa": "USA", "country_china": "China", "country_eu": "European Union", "country_india": "India",
+    "country_japan": "Japan", "country_brazil": "Brazil",
 }
 
 
@@ -88,7 +135,7 @@ COLOURS = game_palette()
 TABLE, USABLE = quantise_table(COLOURS)
 
 
-def sprite_frame(work, stem, size, infantry=False):
+def sprite_frame(work, stem, size):
     colour = Image.open(work / f"{stem}.png").convert("RGBA")
     mask_path = work / f"{stem}-mask.png"
     team = Image.new("L", (size, size))
@@ -109,9 +156,7 @@ def sprite_frame(work, stem, size, infantry=False):
     solid = alpha.point(lambda a: 255 if a > 105 else 0)
     inner = solid.filter(ImageFilter.MinFilter(3))
     rim = ImageChops.subtract(solid, inner)
-    if infantry:
-        rgb = ImageEnhance.Brightness(rgb).enhance(1.42)
-    elif size > 36 or shadow is not None:
+    if size > 36 or shadow is not None:
         rgb = Image.composite(ImageEnhance.Brightness(rgb).enhance(0.72), rgb, rim)
     indexed = rgb.quantize(palette=TABLE, dither=Image.Dither.NONE)
 
@@ -169,25 +214,44 @@ def save_sheet(path, size, frames):
     sheet.save(path, pnginfo=info, transparency=0)
 
 
-def write_icon(name, label, scene):
+def write_icon(name, label, scene, painted=False):
+    """scene: a render or, with painted, finished artwork whose tones are matched to the classic cameos."""
     assert font.width(label) < 63, label
-    scene = ImageOps.autocontrast(scene.convert("RGB"), cutoff=(0.4, 0.4), preserve_tone=True)
+    scene = scene.convert("RGB")
+    if painted:
+        # Centre crop to 4:3, then bring the average brightness to that of the classic set (docs/icon-style.md).
+        width = min(scene.width, scene.height * 4 // 3)
+        height = width * 3 // 4
+        left, top = (scene.width - width) // 2, (scene.height - height) // 2
+        scene = scene.crop((left, top, left + width, top + height))
+        mean = min(250, max(5, ImageStat.Stat(scene.convert("L")).mean[0]))
+        gamma = min(1.0, max(0.55, math.log(122 / 255) / math.log(mean / 255)))
+        scene = scene.point(lambda v: round(255 * (v / 255) ** gamma))
+    else:
+        scene = ImageOps.autocontrast(scene, cutoff=(0.4, 0.4), preserve_tone=True)
     picture = scene.resize((64, 48), Image.LANCZOS)
     picture = ImageEnhance.Contrast(picture).enhance(1.06)
     picture = ImageEnhance.Color(picture).enhance(1.04)
     picture = picture.filter(ImageFilter.UnsharpMask(1.6, 60, 2)).filter(ImageFilter.UnsharpMask(0.6, 55, 2))
-    # Canvas grain, so flat renders break up into painted texture like the classic cameos.
-    rng = random.Random(name)
-    grain = Image.new("L", picture.size)
-    grain.putdata([128 + int(rng.gauss(0, 4)) for _ in range(64 * 48)])
-    picture = ImageChops.add(picture, Image.merge("RGB", [grain] * 3), 1.0, -128)
+    if not painted:
+        # Canvas grain, so flat renders break up into painted texture like the classic cameos.
+        rng = random.Random(name)
+        grain = Image.new("L", picture.size)
+        grain.putdata([128 + int(rng.gauss(0, 4)) for _ in range(64 * 48)])
+        picture = ImageChops.add(picture, Image.merge("RGB", [grain] * 3), 1.0, -128)
 
     strip = picture.crop((0, 39, 64, 48))
-    picture.paste(ImageEnhance.Brightness(strip).enhance(0.28), (0, 39))
+    picture.paste(ImageEnhance.Brightness(strip).enhance(0.45 if painted else 0.28), (0, 39))
     draw = ImageDraw.Draw(picture)
     font.centred(draw, label, 33, 42, (0, 0, 0))
     font.centred(draw, label, 32, 41, (244, 244, 244))
-    draw.rectangle((0, 0, 63, 47), outline=(0, 0, 0))
+    if painted:
+        draw.line((0, 0, 63, 0), fill=(228, 228, 224))
+        draw.line((0, 0, 0, 47), fill=(228, 228, 224))
+        draw.line((63, 1, 63, 47), fill=(0, 0, 0))
+        draw.line((1, 47, 63, 47), fill=(0, 0, 0))
+    else:
+        draw.rectangle((0, 0, 63, 47), outline=(0, 0, 0))
     picture.quantize(palette=TABLE, dither=Image.Dither.FLOYDSTEINBERG).convert("RGBA").save(
         BITS / f"{output_name(name)}icon.png")
 
@@ -195,31 +259,47 @@ def write_icon(name, label, scene):
 def assemble(name, spec):
     """Turn one model's render passes into its sheets and cameo."""
     work, stem = WORK / name, output_name(name)
-    write_icon(name, LABELS[name], Image.open(work / "cameo.png"))
+    painted = ICONS / f"{name}.jpg"
+    if "EZD_NO_CAMEOS" not in os.environ:
+        write_icon(name, LABELS[name], Image.open(painted if painted.exists() else work / "cameo.png"), painted.exists())
     if spec.get("cameo_only") or "EZD_CAMEOS_ONLY" in os.environ:
         return name
     size = spec["frame"]
-    frame = lambda s: sprite_frame(work, s, size, spec.get("infantry", False))
+    frame = lambda s: sprite_frame(work, s, size)
+    if spec.get("infantry"):
+        # Soldiers are too small for renders; infantry.py draws them.
+        import infantry
+        infantry.build(name if name in infantry.SOLDIERS else output_name(name))
+        infantry.sequences()
+        return name
+    if spec.get("anim"):
+        frames = buildanim.frames_of(name, spec, frame, nearest)
+        assert all(f.getbbox() for f in frames), name
+        save_sheet(BITS / f"{stem}.png", size, frames)
+        return name
     if "directions" in spec:
         for direction in spec["directions"]:
             save_sheet(BITS / f"{stem}{direction}.png", size, [frame(f"{direction}-00-00")])
         return name
-    if spec.get("infantry"):
-        groups = ([0], range(1, 7), range(7, 11))
-        frames = [frame(f"body-{facing:02d}-{p:02d}") for group in groups for facing in range(8) for p in group]
-    else:
-        layers = list(spec.get("layers", {"body": None}))
-        facings = lambda layer: [0] if spec.get("building") and layer == "body" else range(32)
-        sheets = {layer: [frame(f"{layer}-{f:02d}-{p:02d}") for f in facings(layer) for p in range(spec.get("phases", 1))]
-                  for layer in layers}
-        frames = sheets.pop("body")
-        if spec.get("building"):
-            frames.append(scorched(frames[0], name))
-        for layer, extra in sheets.items():
-            if spec.get("append"):
-                frames += extra
-            else:
-                save_sheet(BITS / f"{stem}-{layer}.png", size, extra)
+    layers = list(spec.get("layers", {"body": None}))
+    facings = lambda layer: [0] if spec.get("building") and layer == "body" else range(32)
+    def count(layer):
+        if "states" not in spec:
+            return spec.get("phases", 1)
+        return len(spec["states"]) if layer == "body" else spec.get("turret_phases", 1)
+
+    sheets = {layer: [frame(f"{layer}-{f:02d}-{p:02d}") for f in facings(layer) for p in range(count(layer))]
+              for layer in layers}
+    frames = sheets.pop("body")
+    for block, headings, poses in spec.get("extra", ()):
+        frames += [frame(f"{block}-{f:02d}-{p:02d}") for f in headings for p in range(len(poses))]
+    if spec.get("building"):
+        frames.append(scorched(frames[0], name))
+    for layer, extra in sheets.items():
+        if spec.get("append"):
+            frames += extra
+        else:
+            save_sheet(BITS / f"{stem}-{layer}.png", size, extra)
     assert all(f.getbbox() for f in frames), name
     save_sheet(BITS / f"{stem}.png", size, frames)
     return name
@@ -272,6 +352,9 @@ def main(default):
         at = arguments.index("--jobs")
         jobs = int(arguments[at + 1])
         del arguments[at:at + 2]
+    if "--sprites" in arguments or "--no-cameos" in arguments:
+        arguments = [a for a in arguments if a not in ("--sprites", "--no-cameos")]
+        os.environ["EZD_NO_CAMEOS"] = "1"
     if "--cameos" in arguments:
         arguments.remove("--cameos")
         os.environ["EZD_CAMEOS_ONLY"] = "1"
@@ -279,7 +362,21 @@ def main(default):
     build(names or default, jobs)
 
 
+def painted_icons(names=()):
+    """Cameos of every painting in icons/ (or of the named ones), without Blender."""
+    found = sorted(p.stem for p in ICONS.glob("*.jpg") if not names or p.stem in names)
+    unlabelled = [n for n in found if n not in LABELS]
+    if unlabelled:
+        sys.exit(f"no label for: {', '.join(unlabelled)}")
+    for name in found:
+        write_icon(name, LABELS[name], Image.open(ICONS / f"{name}.jpg"), painted=True)
+    print(f"{len(found)} painted cameos")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["icons"]:
+        painted_icons(sys.argv[2:])
+        sys.exit()
     if not sys.argv[1:]:
         sys.exit(__doc__)
     main(BASE)

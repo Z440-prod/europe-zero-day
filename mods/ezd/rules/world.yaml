@@ -1,0 +1,637 @@
+# The six powers added for the world map: United States, China, European Union, India, Japan and Brazil.
+# They are not selectable, so the Europe maps never offer them. A map brings one in with a player whose
+# faction is locked (Faction: usa, LockFaction: True). Their entries in shared lists (starting armies, crates,
+# prerequisites, computer players) are in countries.yaml, crates.yaml, modern.yaml and ai.yaml.
+^BaseWorld:
+	Faction@usa:
+		Name: country-usa-name
+		Description: country-usa-description
+		InternalName: usa
+		Side: World
+		Selectable: false
+	Faction@china:
+		Name: country-china-name
+		Description: country-china-description
+		InternalName: china
+		Side: World
+		Selectable: false
+	Faction@eu:
+		Name: country-eu-name
+		Description: country-eu-description
+		InternalName: eu
+		Side: World
+		Selectable: false
+	Faction@india:
+		Name: country-india-name
+		Description: country-india-description
+		InternalName: india
+		Side: World
+		Selectable: false
+	Faction@japan:
+		Name: country-japan-name
+		Description: country-japan-description
+		InternalName: japan
+		Side: World
+		Selectable: false
+	Faction@brazil:
+		Name: country-brazil-name
+		Description: country-brazil-description
+		InternalName: brazil
+		Side: World
+		Selectable: false
+
+# Heavy starts bring the national tank.
+World:
+	StartingUnits@heavyusa:
+		Class: heavy
+		ClassName: options-starting-units.heavy-support
+		Factions: usa
+		BaseActor: mcv
+		SupportActors: e1,e1,e1,e1,e3,e3,e3,ezabrams,ezabrams
+		InnerSupportRadius: 3
+		OuterSupportRadius: 5
+	StartingUnits@heavychina:
+		Class: heavy
+		ClassName: options-starting-units.heavy-support
+		Factions: china
+		BaseActor: mcv
+		SupportActors: e1,e1,e1,e1,e3,e3,e3,ez99a,ez99a
+		InnerSupportRadius: 3
+		OuterSupportRadius: 5
+	StartingUnits@heavyeu:
+		Class: heavy
+		ClassName: options-starting-units.heavy-support
+		Factions: eu
+		BaseActor: mcv
+		SupportActors: e1,e1,e1,e1,e3,e3,e3,ezleopard,ezleopard
+		InnerSupportRadius: 3
+		OuterSupportRadius: 5
+	StartingUnits@heavyindia:
+		Class: heavy
+		ClassName: options-starting-units.heavy-support
+		Factions: india
+		BaseActor: mcv
+		SupportActors: e1,e1,e1,e1,e3,e3,e3,ezarjun,ezarjun
+		InnerSupportRadius: 3
+		OuterSupportRadius: 5
+	StartingUnits@heavyjapan:
+		Class: heavy
+		ClassName: options-starting-units.heavy-support
+		Factions: japan
+		BaseActor: mcv
+		SupportActors: e1,e1,e1,e1,e3,e3,e3,eztype10,eztype10
+		InnerSupportRadius: 3
+		OuterSupportRadius: 5
+
+Player:
+	ProvidesPrerequisite@bonus-usa:
+		Factions: usa
+		Prerequisite: bonus.usa
+	ProvidesPrerequisite@bonus-china:
+		Factions: china
+		Prerequisite: bonus.china
+	ProvidesPrerequisite@bonus-eu:
+		Factions: eu
+		Prerequisite: bonus.eu
+	ProvidesPrerequisite@bonus-india:
+		Factions: india
+		Prerequisite: bonus.india
+	ProvidesPrerequisite@bonus-japan:
+		Factions: japan
+		Prerequisite: bonus.japan
+	ProvidesPrerequisite@bonus-brazil:
+		Factions: brazil
+		Prerequisite: bonus.brazil
+
+# Passive bonuses.
+^Plane:
+	GrantConditionOnPrerequisite@usa:
+		Condition: bonus-usa
+		Prerequisites: bonus.usa
+	DamageMultiplier@bonus-usa:
+		Modifier: 88
+		RequiresCondition: bonus-usa
+
+^Building:
+	ProductionTimeMultiplier@bonus-china:
+		Multiplier: 80
+		Prerequisites: bonus.china
+
+PROC:
+	GrantConditionOnPrerequisite@eu:
+		Condition: bonus-eu
+		Prerequisites: bonus.eu
+	ResourceValueMultiplier@bonus-eu:
+		Modifier: 110
+		RequiresCondition: bonus-eu
+
+^Infantry:
+	ProductionCostMultiplier@bonus-india:
+		Multiplier: 90
+		Prerequisites: bonus.india
+	ProductionTimeMultiplier@bonus-india:
+		Multiplier: 85
+		Prerequisites: bonus.india
+	GrantConditionOnPrerequisite@brazil:
+		Condition: bonus-brazil
+		Prerequisites: bonus.brazil
+	SpeedMultiplier@bonus-brazil:
+		Modifier: 110
+		RequiresCondition: bonus-brazil
+	ExternalCondition@SHIELD:
+		Condition: ez-shielded
+	DamageMultiplier@SHIELD:
+		Modifier: 50
+		RequiresCondition: ez-shielded
+
+^Vehicle:
+	GrantConditionOnPrerequisite@brazil:
+		Condition: bonus-brazil
+		Prerequisites: bonus.brazil
+	SpeedMultiplier@bonus-brazil:
+		Modifier: 110
+		RequiresCondition: bonus-brazil
+	ExternalCondition@SHIELD:
+		Condition: ez-shielded
+	DamageMultiplier@SHIELD:
+		Modifier: 50
+		RequiresCondition: ez-shielded
+
+^Ship:
+	ExternalCondition@SHIELD:
+		Condition: ez-shielded
+	DamageMultiplier@SHIELD:
+		Modifier: 50
+		RequiresCondition: ez-shielded
+
+^BasicBuilding:
+	ExternalCondition@SHIELD:
+		Condition: ez-shielded
+	DamageMultiplier@SHIELD:
+		Modifier: 50
+		RequiresCondition: ez-shielded
+
+^Defense:
+	GrantConditionOnPrerequisite@japan:
+		Condition: bonus-japan
+		Prerequisites: bonus.japan
+	ReloadDelayMultiplier@bonus-japan:
+		Modifier: 88
+		RequiresCondition: bonus-japan
+
+# United States
+EZABRAMS:
+	Inherits: EZMBT
+	Buildable:
+		Prerequisites: fix, ~techlevel.medium, ~bonus.usa
+		Description: actor-ezabrams.description
+	Tooltip:
+		Name: actor-ezabrams.name
+	Valued:
+		Cost: 1300
+	Health:
+		HP: 63000
+	Mobile:
+		Speed: 83
+	FirepowerMultiplier@ABRAMS:
+		Modifier: 112
+	Armament:
+		LocalOffset: 900,0,240
+
+EZREAPER:
+	Inherits: EZSTRIKE
+	Buildable:
+		Prerequisites: ~ezhub, atek, ~techlevel.high, ~bonus.usa
+		Description: actor-ezreaper.description
+	Tooltip:
+		Name: actor-ezreaper.name
+	Valued:
+		Cost: 1900
+	Health:
+		HP: 15000
+	Aircraft:
+		Speed: 130
+	Armament:
+		Weapon: EzReaperMissile
+	AmmoPool:
+		Ammo: 8
+	RevealsShroud:
+		Range: 13c0
+	SpawnActorOnDeath@CRASH:
+		Actor: ezreaper.husk
+
+EZREAPER.Husk:
+	Inherits: EZSTRIKE.Husk
+	Tooltip:
+		Name: actor-ezreaper.name
+	RenderSprites:
+		Image: ezreaper
+
+# Flown in by the Stealth Bomber Strike.
+EZB2:
+	Inherits: EZHVBOMBER
+	RenderSprites:
+		Image: ezhvbomber
+	Armament:
+		Weapon: EzB2Bomb
+	AmmoPool:
+		Ammo: 4
+
+# China
+EZ99A:
+	Inherits: EZMBT
+	Buildable:
+		Prerequisites: fix, ~techlevel.medium, ~bonus.china
+		Description: actor-ez99a.description
+	Tooltip:
+		Name: actor-ez99a.name
+	Valued:
+		Cost: 1100
+	Health:
+		HP: 46000
+	Mobile:
+		Speed: 88
+	Armament:
+		LocalOffset: 1025,0,240
+
+EZWINGSWARM:
+	Inherits: EZSWARM
+	Buildable:
+		Prerequisites: ezhub, dome, ~techlevel.medium, ~bonus.china
+		Description: actor-ezwingswarm.description
+	Tooltip:
+		Name: actor-ezwingswarm.name
+	RenderSprites:
+		Image: ezwingtruck
+	Valued:
+		Cost: 1700
+	Health:
+		HP: 18000
+	Mobile:
+		Speed: 95
+	Armament:
+		Weapon: EzWingLink
+	LaunchDrone:
+		Drone: ezwing
+
+# One flight of small flying wings: the picture shows six, the game counts one target.
+EZWING:
+	Inherits: EZMICRO
+	RenderSprites:
+		Image: ezwingswarm
+	Tooltip:
+		Name: actor-ezwing.name
+	Valued:
+		Cost: 160
+	Health:
+		HP: 3000
+	Armament:
+		Weapon: EzWingCharge
+	KillsSelf@BATTERY:
+		Delay: 375
+
+# India
+EZARJUN:
+	Inherits: EZMBT
+	Buildable:
+		Prerequisites: fix, ~techlevel.medium, ~bonus.india
+		Description: actor-ezarjun.description
+	Tooltip:
+		Name: actor-ezarjun.name
+	Valued:
+		Cost: 1250
+	Health:
+		HP: 63000
+	Mobile:
+		Speed: 72
+	Armament:
+		LocalOffset: 970,0,265
+		Weapon: EzArjunGun
+
+EZBRAHMOS:
+	Inherits: EZHVMLRS
+	Buildable:
+		Prerequisites: techcenter, ~techlevel.high, ~bonus.india
+		Description: actor-ezbrahmos.description
+	Tooltip:
+		Name: actor-ezbrahmos.name
+	Valued:
+		Cost: 1900
+	Health:
+		HP: 20000
+	Mobile:
+		Speed: 88
+	Armament:
+		LocalOffset: -270,0,700
+		Weapon: EzBrahmosMissile
+	AutoTarget:
+		ScanRadius: 20
+
+# Japan
+EZTYPE10:
+	Inherits: EZMBT
+	Buildable:
+		Prerequisites: fix, ~techlevel.medium, ~bonus.japan
+		Description: actor-eztype10.description
+	Tooltip:
+		Name: actor-eztype10.name
+	Valued:
+		Cost: 1250
+	Health:
+		HP: 53000
+	Mobile:
+		Speed: 102
+		TurnSpeed: 40
+	Turreted:
+		TurnSpeed: 60
+	ReloadDelayMultiplier@TYPE10:
+		Modifier: 88
+	Armament:
+		LocalOffset: 830,0,240
+
+EZAEGIS:
+	Inherits: DD
+	Buildable:
+		Prerequisites: ~syrd, dome, ~techlevel.medium, ~bonus.japan
+		Description: actor-ezaegis.description
+	Tooltip:
+		Name: actor-ezaegis.name
+	Valued:
+		Cost: 1500
+	Health:
+		HP: 90000
+	Mobile:
+		Speed: 88
+	RevealsShroud:
+		Range: 9c0
+	Armament@PRIMARY:
+		Weapon: EzAegisMissile
+		LocalOffset: 725,0,255
+	Armament@SECONDARY:
+		Weapon: EzAegisDepthCharge
+	Armament@TERTIARY:
+		Weapon: EzAegisInterceptor
+		LocalOffset: 725,0,255
+	BodyOrientation:
+		CameraPitch: 165
+	Turreted:
+		Offset: 1254,0,0
+	AutoTarget:
+		ScanRadius: 11
+
+# The missile shield: an invisible projector that covers friends and shoots at missiles and drones.
+EZHVCRUISE:
+	Targetable@MISSILE:
+		TargetTypes: EzMissile
+
+EZSHIELD:
+	Inherits: CAMERA
+	-RevealsShroud:
+	-MapEditorData:
+	ProximityExternalCondition@SHIELD:
+		Condition: ez-shielded
+		Range: 6c0
+		ValidRelationships: Ally
+	WithRangeCircle@SHIELD:
+		Type: ezshield
+		Range: 6c0
+		Color: 60C0FF80
+		Visible: Always
+	Armament:
+		Weapon: EzShieldBeam
+		LocalOffset: 0,0,512
+	AttackOmni:
+	AutoTarget:
+		ScanRadius: 11
+		MinimumScanTimeInterval: 1
+		MaximumScanTimeInterval: 2
+		InitialStance: AttackAnything
+		InitialStanceAI: AttackAnything
+	AutoTargetPriority@MISSILE:
+		ValidTargets: EzMissile, Drone
+	# Not the power's own LifeTime: that keeps the actor busy, and only an idle one looks for targets.
+	KillsSelf:
+		Delay: 500
+		RemoveInstead: true
+
+# Brazil
+EZGUARANI:
+	Inherits: EZIFV
+	Buildable:
+		Prerequisites: ~techlevel.low, ~bonus.brazil
+		Description: actor-ezguarani.description
+	Tooltip:
+		Name: actor-ezguarani.name
+	Valued:
+		Cost: 850
+	Health:
+		HP: 27000
+	Mobile:
+		Speed: 122
+		Locomotor: wheeled
+	Cargo:
+		MaxWeight: 5
+	Armament:
+		LocalOffset: 610,0,310
+
+EZTUCANO:
+	Inherits: EZHVFIGHTER
+	Buildable:
+		Prerequisites: ~afld, atek, ~techlevel.high, ~bonus.brazil
+		Description: actor-eztucano.description
+	Tooltip:
+		Name: actor-eztucano.name
+	Valued:
+		Cost: 1300
+	Health:
+		HP: 9500
+	Aircraft:
+		Speed: 190
+		TurnSpeed: 36
+	-Cloak:
+	-WithIdleOverlay@GLOWL:
+	-WithIdleOverlay@GLOWR:
+	Armament@AIR:
+		Weapon: EzTucanoGun
+	Armament@GROUND:
+		Weapon: EzTucanoRocket
+	AmmoPool:
+		Ammo: 10
+	WithAmmoPipsDecoration:
+		PipCount: 5
+	SpawnActorOnDeath:
+		Actor: eztucano.husk
+	AmbientSound@PROPELLER:
+		RequiresCondition: airborne
+		SoundFiles: ezloiter.wav
+		Interval: 19
+
+EZTUCANO.Husk:
+	Inherits: EZHVFIGHTER.Husk
+	Tooltip:
+		Name: actor-eztucano.name
+	Aircraft:
+		Speed: 150
+	RenderSprites:
+		Image: eztucano
+
+# Ambush troops. They keep the stock soldiers' looks and weapons and hide while they hold fire.
+EZJUNGLE:
+	Inherits: E1
+	Inherits@STEALTH: ^EzhvStealth
+	RenderSprites:
+		Image: e1
+	-Buildable:
+	-MapEditorData:
+	Tooltip:
+		Name: actor-ezjungle.name
+	Cloak:
+		CloakDelay: 150
+	UpdatesPlayerStatistics:
+		OverrideActor: e1
+
+EZJUNGLEAT:
+	Inherits: E3
+	Inherits@STEALTH: ^EzhvStealth
+	RenderSprites:
+		Image: e3
+	-Buildable:
+	-MapEditorData:
+	Tooltip:
+		Name: actor-ezjungleat.name
+	Cloak:
+		CloakDelay: 150
+	UpdatesPlayerStatistics:
+		OverrideActor: e3
+
+# National powers. The EU shares Germany's Industrial Surge, Leopard 2A8 and France's Rafale: see modern.yaml.
+FACT:
+	AirstrikePower@EZBOMBER:
+		OrderName: EzBomber
+		Prerequisites: ~bonus.usa, ~dome
+		PauseOnCondition: build-incomplete || ez-ddos || ez-ransom
+		IconImage: eznational
+		Icon: bomber
+		ChargeInterval: 6600
+		Name: power-ezbomber.name
+		Description: power-ezbomber.description
+		SupportPowerPaletteOrder: 30
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		IncomingTextNotification: power-ezbomber.incoming
+		IncomingSpeechNotification: EnemyUnitsApproaching
+		LaunchSound: ezjet.wav
+		IncomingSound: ezjet.wav
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		DisplayRadarPing: true
+		DisplayBeacon: true
+		BeaconPoster: pbmbicon
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		CameraActor: camera
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: paradirection
+		UnitType: ezb2
+	NukePower@EZBALLISTIC:
+		OrderName: EzBallistic
+		Prerequisites: ~bonus.china, ~dome
+		PauseOnCondition: build-incomplete || ez-ddos || ez-ransom
+		Cursor: nuke
+		IconImage: eznational
+		Icon: ballistic
+		ChargeInterval: 6300
+		Name: power-ezballistic.name
+		Description: power-ezballistic.description
+		SupportPowerPaletteOrder: 30
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		IncomingSpeechNotification: AbombLaunchDetected
+		IncomingTextNotification: power-ezballistic.incoming
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		DisplayRadarPing: true
+		DisplayBeacon: true
+		BeaconPoster: atomicon
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		MissileWeapon: EzBallisticWarhead
+		MissileImage: ezhvhypermissile
+		MissileDelay: 5
+		FlightDelay: 250
+		FlightVelocity: 0c768
+		SpawnOffset: 0,0,512
+		CameraRange: 6c0
+	ParatroopersPower@EZAIRDROP:
+		OrderName: EzAirdrop
+		Prerequisites: ~bonus.india, ~dome
+		PauseOnCondition: build-incomplete || ez-ddos || ez-ransom
+		IconImage: eznational
+		Icon: airdrop
+		ChargeInterval: 6000
+		Name: power-ezairdrop.name
+		Description: power-ezairdrop.description
+		SupportPowerPaletteOrder: 30
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		IncomingTextNotification: power-ezairdrop.incoming
+		IncomingSpeechNotification: EnemyUnitsApproaching
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		DisplayRadarPing: true
+		DisplayBeacon: true
+		BeaconPoster: pinficon
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		CameraActor: camera.paradrop
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: paradirection
+		DropItems: ezifv,e1,e1,e1,e3,e3
+		AllowImpassableCells: false
+		QuantizedFacings: 8
+		ReinforcementsArrivedSpeechNotification: ReinforcementsArrived
+		ReinforcementsArrivedTextNotification: notification-reinforcements-have-arrived
+	SpawnActorPower@EZSHIELD:
+		EffectImage: explosion
+		OrderName: EzShield
+		Prerequisites: ~bonus.japan, ~dome
+		PauseOnCondition: build-incomplete || ez-ddos || ez-ransom
+		IconImage: eznational
+		Icon: shield
+		ChargeInterval: 5700
+		Name: power-ezshield.name
+		Description: power-ezshield.description
+		SupportPowerPaletteOrder: 30
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		Actor: ezshield
+		LifeTime: -1
+	ParatroopersPower@EZAMBUSH:
+		OrderName: EzAmbush
+		Prerequisites: ~bonus.brazil, ~dome
+		PauseOnCondition: build-incomplete || ez-ddos || ez-ransom
+		IconImage: eznational
+		Icon: ambush
+		ChargeInterval: 5700
+		Name: power-ezambush.name
+		Description: power-ezambush.description
+		SupportPowerPaletteOrder: 30
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		IncomingTextNotification: power-ezambush.incoming
+		IncomingSpeechNotification: EnemyUnitsApproaching
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		DisplayRadarPing: true
+		DisplayBeacon: true
+		BeaconPoster: pinficon
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		CameraActor: camera.paradrop
+		UseDirectionalTarget: True
+		DirectionArrowAnimation: paradirection
+		DropItems: ezjungle,ezjungle,ezjungle,ezjungle,ezjungleat,ezjungleat
+		AllowImpassableCells: false
+		QuantizedFacings: 8
+		ReinforcementsArrivedSpeechNotification: ReinforcementsArrived
+		ReinforcementsArrivedTextNotification: notification-reinforcements-have-arrived

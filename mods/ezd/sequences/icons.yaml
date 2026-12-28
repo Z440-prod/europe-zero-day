@@ -1,0 +1,77 @@
+# Painted cameos for the stock units and buildings the mod keeps.
+
+brik:
+	icon:
+		Filename: ezbrikicon.png
+
+ca:
+	icon:
+		Filename: ezcaicon.png
+
+dd:
+	icon:
+		Filename: ezddicon.png
+
+dome:
+	icon:
+		Filename: ezdomeicon.png
+
+fix:
+	icon:
+		Filename: ezfixicon.png
+
+gun:
+	icon:
+		Filename: ezgunicon.png
+
+harv:
+	icon:
+		Filename: ezharvicon.png
+
+lst:
+	icon:
+		Filename: ezlsticon.png
+
+mcv:
+	icon:
+		Filename: ezmcvicon.png
+
+medi:
+	icon:
+		Filename: ezmediicon.png
+
+pbox:
+	icon:
+		Filename: ezpboxicon.png
+
+powr:
+	icon:
+		Filename: ezpowricon.png
+
+proc:
+	icon:
+		Filename: ezprocicon.png
+
+sam:
+	icon:
+		Filename: ezsamicon.png
+
+sbag:
+	icon:
+		Filename: ezsbagicon.png
+
+ss:
+	icon:
+		Filename: ezssicon.png
+
+syrd:
+	icon:
+		Filename: ezsyrdicon.png
+
+tent:
+	icon:
+		Filename: eztenticon.png
+
+weap:
+	icon:
+		Filename: ezweapicon.png

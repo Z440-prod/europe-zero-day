@@ -12,7 +12,7 @@ using OpenRA.Traits;
 namespace OpenRA.Mods.Ezd.Traits
 {
 	[TraitLocation(SystemActors.World)]
-	[Desc("Plays commander powers, research, national powers and economy and prints PASS or FAIL.",
+	[Desc("Plays the scan, strikes, national powers and economy and prints PASS or FAIL.",
 		"Only for the test map of tools/power-test.py.")]
 	public class PowerTestInfo : TraitInfo
 	{
@@ -81,8 +81,6 @@ namespace OpenRA.Mods.Ezd.Traits
 			world.Actors.Where(a => a.Owner == p && a.IsInWorld && !a.IsDead && a.Info.Name == type);
 
 		static int HP(Actor a) { return a.IsDead ? 0 : a.Trait<IHealth>().HP; }
-		static int Cash(Player p) { return p.PlayerActor.Trait<PlayerResources>().GetCashAndResources(); }
-		static Commander Rank(Player p) { return p.PlayerActor.Trait<Commander>(); }
 		static SupportPowerManager Powers(Player p) { return p.PlayerActor.Trait<SupportPowerManager>(); }
 		static SupportPowerInstance Power(Player p, string key)
 		{
@@ -154,25 +152,6 @@ namespace OpenRA.Mods.Ezd.Traits
 			world.CancelInputMode();
 		}
 
-		/// <summary>Destroys enemy equipment in the player's name until they have earned that much combat XP.</summary>
-		void Earn(Player p, int credits)
-		{
-			while (Rank(p).Available < credits)
-			{
-				var victim = Spawn("mcv", foe, 170, 120);
-				victim.Kill(p.PlayerActor);
-			}
-		}
-
-		IEnumerable<int> Buy(Player p, string item)
-		{
-			world.IssueOrder(Order.StartProduction(p.PlayerActor, item, 1));
-			foreach (var t in Until(() => Owned(p, item).Any(), 1500))
-				yield return t;
-
-			yield return 10;
-		}
-
 		IEnumerable<int> Script()
 		{
 			hero = world.Players.First(p => p == world.LocalPlayer);
@@ -183,9 +162,7 @@ namespace OpenRA.Mods.Ezd.Traits
 			hero.PlayerActor.Trait<PlayerResources>().GiveCash(200000);
 			yield return 20;
 
-			foreach (var t in Ranks())
-				yield return t;
-			foreach (var t in Doctrines())
+			foreach (var t in Strikes())
 				yield return t;
 			foreach (var t in Economy())
 				yield return t;
@@ -193,108 +170,30 @@ namespace OpenRA.Mods.Ezd.Traits
 				yield return t;
 			foreach (var t in National())
 				yield return t;
+			foreach (var t in WorldPowers())
+				yield return t;
 		}
 
-		// --- Commander ranks and their five powers ---
-		static readonly string[] RankPowers = { "EzScan", "EzPrecision", "EzGunrun", "EzElite" };
+		// --- The recon sweep and the tech centre's three strikes ---
+		static readonly string[] StrikePowers = { "EzPrecision", "EzGunrun", "EzElite" };
 
-		// The commander strikes share one slot: rank 3 replaces precision, rank 5 replaces the gun run.
-		static readonly string[][] AtRank =
+		IEnumerable<int> Strikes()
 		{
-			new[] { "EzScan" }, new[] { "EzScan", "EzPrecision" }, new[] { "EzScan", "EzGunrun" },
-			new[] { "EzScan", "EzGunrun" }, new[] { "EzScan", "EzElite" }
-		};
+			Section("strikes");
+			Check("a radar station and a tech centre offer everything", Offered(hero, "EzScan") && StrikePowers.All(k => Offered(hero, k)));
 
-		IEnumerable<int> Ranks()
-		{
-			Section("commander");
-			Check("no rank and no power at the start", Rank(hero).Rank == 0 && RankPowers.All(k => !Offered(hero, k)),
-				string.Join(" ", RankPowers.Where(k => Offered(hero, k))));
-
-			// Friendly and neutral losses are worth nothing.
-			Spawn("mcv", hero, 170, 118).Kill(hero.PlayerActor);
-			Spawn("mcv", Country("england"), 170, 118).Kill(hero.PlayerActor);
-			Check("own and neutral losses give no XP", Rank(hero).ToNextCredit == 2000, Rank(hero).ToNextCredit);
-
-			// One real weapon kill, so XP is not only proven through the script.
-			var tank = Spawn("ezmbt", hero, 150, 100);
-			var prey = Spawn("jeep", foe, 153, 100);
-			yield return 5;
-			world.IssueOrder(new Order("Attack", tank, Target.FromActor(prey), false));
-			foreach (var t in Until(() => prey.IsDead, 600))
-				yield return t;
-			var value = world.Map.Rules.Actors["jeep"].TraitInfo<ValuedInfo>().Cost;
-			Check("a tank kill pays the victim's price in XP", prey.IsDead && Rank(hero).ToNextCredit == 2000 - value,
-				$"{2000 - Rank(hero).ToNextCredit} XP");
-			tank.Dispose();
-
-			var scanAt = new CPos(140, 70);
-			var spot = new CPos(30, 40);
-
-			// Each strike is used at the rank that offers it; the weapon checks follow the unlocks.
-			for (var rank = 1; rank <= 5; rank++)
-			{
-				var chargedBefore = rank >= 2 && Offered(hero, AtRank[rank - 2].Last()) && Ready(hero, AtRank[rank - 2].Last());
-				// Earn kills until the rank, not the credit count, is reached: earlier strikes spent some.
-				while (Rank(hero).Rank < rank)
-					Spawn("mcv", foe, 170, 120).Kill(hero.PlayerActor);
-				yield return 3;
-				var offered = RankPowers.Where(k => Offered(hero, k)).ToArray();
-				Check($"rank {rank} offers {string.Join(" and ", AtRank[rank - 1])}",
-					Rank(hero).Rank == rank && offered.SequenceEqual(AtRank[rank - 1]), string.Join(" ", offered));
-				if (rank is 3 or 5)
-					Check($"rank {rank}: the charged strike stays charged when it is replaced", chargedBefore && Ready(hero, AtRank[rank - 1].Last()),
-						Power(hero, AtRank[rank - 1].Last()).RemainingTicks);
-
-				foreach (var t in Until(() => AtRank[rank - 1].All(k => Ready(hero, k)), 300))
-					yield return t;
-
-				if (rank == 2)
-				{
-					var block = Spawn("powr", foe, 90, 70);
-					var full = HP(block);
-					foreach (var t in Use(hero, "EzPrecision", block.Location))
-						yield return t;
-					foreach (var t in Until(() => HP(block) < full, 900))
-						yield return t;
-					Check("precision strike damages the building", HP(block) < full, $"{full} -> {HP(block)}");
-					block.Dispose();
-					foreach (var t in Until(() => Ready(hero, "EzPrecision"), 300))
-						yield return t;
-				}
-
-				if (rank == 3)
-				{
-					var squad = Enumerable.Range(0, 9).Select(i => Spawn("e1", foe, 88 + i % 3, 80 + i / 3)).ToList();
-					yield return 5;
-					var health = squad.Sum(HP);
-					foreach (var t in Use(hero, "EzGunrun", new CPos(89, 81)))
-						yield return t;
-					yield return 600;
-					Check("gun run hits the infantry", squad.Sum(HP) < health, $"{health} -> {squad.Sum(HP)}, {squad.Count(a => a.IsDead)} of 9 killed");
-					foreach (var a in squad.Where(a => !a.IsDead))
-						a.Dispose();
-					foreach (var t in Until(() => Ready(hero, "EzGunrun"), 300))
-						yield return t;
-				}
-			}
-
-			world.RenderPlayer = hero;
-			worldRenderer.Viewport.Center(world.Map.CenterOfCell(new CPos(20, 108)));
-			world.Selection.Combine(world, new[] { Named("h_dome") }, false, false);
+			var atekAt = Named("h_atek").Location;
+			Named("h_atek").Dispose();
 			yield return 20;
-			Game.TakeScreenshot();
-			yield return 10;
-			world.Selection.Clear();
-			world.RenderPlayer = null;
+			Check("without a tech centre only the scan is left", Offered(hero, "EzScan") && !StrikePowers.Any(k => Offered(hero, k)));
+			Spawn("atek", hero, atekAt.X, atekAt.Y);
+			yield return 20;
+			Check("a new tech centre restores the strikes", StrikePowers.All(k => Offered(hero, k)));
 
-			// Radar loss interrupts the uplink but keeps rank and credits.
-			var credit = Rank(hero).Available;
 			var domeAt = Named("h_dome").Location;
 			Named("h_dome").Dispose();
 			yield return 20;
-			Check("without radar no power is offered", RankPowers.All(k => !Ready(hero, k)) && Rank(hero).Rank == 5 && Rank(hero).Available == credit,
-				$"credits {Rank(hero).Available}");
+			Check("without radar nothing is ready", !Ready(hero, "EzScan") && !StrikePowers.Any(k => Ready(hero, k)));
 			var dome = Spawn("dome", hero, domeAt.X, domeAt.Y);
 			foreach (var t in Until(() => Ready(hero, "EzScan"), 300))
 				yield return t;
@@ -304,168 +203,60 @@ namespace OpenRA.Mods.Ezd.Traits
 			Check("a powered down radar stops the powers", !Ready(hero, "EzScan"));
 			world.IssueOrder(new Order("PowerDown", dome, false));
 
-			// Sector scan
+			// Recon sweep
+			var scanAt = new CPos(140, 70);
 			var hidden = hero.Shroud.IsVisible(scanAt);
-			var credits = Rank(hero).Available;
 			foreach (var t in Use(hero, "EzScan", scanAt))
 				yield return t;
-			Check("sector scan reveals the area", !hidden && hero.Shroud.IsVisible(scanAt) && hero.Shroud.IsVisible(scanAt + new CVec(8, 0)));
-			Check("a use costs one credit and keeps the rank", Rank(hero).Available == credits - 1 && Rank(hero).Rank == 5, Rank(hero).Available);
+			Check("the scan reveals the area", !hidden && hero.Shroud.IsVisible(scanAt) && hero.Shroud.IsVisible(scanAt + new CVec(8, 0)));
 			yield return 320;
 			Check("the scan ends", !hero.Shroud.IsVisible(scanAt));
+			Check("it recharges by itself", Ready(hero, "EzScan"));
 
-			// Spend down to the last credit.
-			while (Rank(hero).Available > 1)
-			{
-				foreach (var t in Use(hero, "EzScan", spot))
-					yield return t;
-			}
+			// Precision strike
+			var block = Spawn("powr", foe, 90, 70);
+			var full = HP(block);
+			foreach (var t in Use(hero, "EzPrecision", block.Location))
+				yield return t;
+			foreach (var t in Until(() => HP(block) < full, 900))
+				yield return t;
+			Check("precision strike damages the building", HP(block) < full, $"{full} -> {HP(block)}");
+			block.Dispose();
 
-			// Elite drop: the last credit.
+			// Gun run
+			var squad = Enumerable.Range(0, 9).Select(i => Spawn("e1", foe, 88 + i % 3, 80 + i / 3)).ToList();
+			yield return 5;
+			var health = squad.Sum(HP);
+			foreach (var t in Use(hero, "EzGunrun", new CPos(89, 81)))
+				yield return t;
+			foreach (var t in Until(() => squad.Sum(HP) < health, 1500))
+				yield return t;
+			yield return 100;
+			Check("gun run hits the infantry", squad.Sum(HP) < health, $"{health} -> {squad.Sum(HP)}, {squad.Count(a => a.IsDead)} of 9 killed");
+			foreach (var a in squad.Where(a => !a.IsDead))
+				a.Dispose();
+
+			// Elite drop
 			var drop = new CPos(60, 90);
 			var had = Infantry(hero, drop).Length;
-			Check("one credit is left for the elite drop", Rank(hero).Available == 1, Rank(hero).Available);
-			foreach (var t in Until(() => Ready(hero, "EzElite") && Ready(hero, "EzScan"), 600))
+			foreach (var t in Use(hero, "EzElite", drop))
 				yield return t;
-			Unsynced(() =>
-			{
-				Click(hero, "EzElite", drop);
-				Click(hero, "EzScan", scanAt);
-			});
-			yield return 10;
-			Check("one credit cannot pay for two powers ordered together", Rank(hero).Available == 0 && !hero.Shroud.IsVisible(scanAt),
-				$"credits {Rank(hero).Available}");
-			Check("with no credit left nothing is ready", RankPowers.All(k => !Ready(hero, k)));
-			foreach (var t in Until(() => Infantry(hero, drop).Length >= had + 6, 1200))
+			foreach (var t in Until(() => Infantry(hero, drop).Length >= had + 4, 1200))
 				yield return t;
 			var landed = Infantry(hero, drop);
-			Check("elite drop lands six soldiers", landed.Length == had + 6, string.Join(" ", landed.Select(a => a.Info.Name)));
+			Check("elite drop lands four soldiers", landed.Length == had + 4, string.Join(" ", landed.Select(a => a.Info.Name)));
 			var veterans = landed.Where(a => a.Info.Name is "e1r1" or "e3r1").ToArray();
-			Check("four of them are veterans", veterans.Length == 4 && veterans.All(a => a.Trait<GainsExperience>().Level >= 1),
+			Check("three of them are veterans", veterans.Length == 3 && veterans.All(a => a.Trait<GainsExperience>().Level >= 1),
 				string.Join(" ", veterans.Select(a => a.Info.Name + ":" + a.Trait<GainsExperience>().Level)));
 
-			Earn(hero, 1);
-			foreach (var t in Until(() => Ready(hero, "EzElite"), 300))
+			foreach (var t in Until(() => StrikePowers.All(k => Ready(hero, k)), 300))
 				yield return t;
-			Check("a new credit after rank 5 re-arms the powers", Ready(hero, "EzElite") && Rank(hero).Rank == 5);
+			Check("every strike recharges by itself", StrikePowers.All(k => Ready(hero, k)),
+				string.Join(" ", StrikePowers.Where(k => !Ready(hero, k))));
 		}
 
 		Actor[] Infantry(Player p, CPos at) => world.FindActorsInCircle(world.Map.CenterOfCell(at), WDist.FromCells(9))
 			.Where(a => a.Owner == p && !a.IsDead && a.Info.HasTraitInfo<WithInfantryBodyInfo>()).ToArray();
-
-		static int Firepower(Actor a) => a.TraitsImplementing<IFirepowerModifier>()
-			.Aggregate(100, (v, m) => v * m.GetFirepowerModifier() / 100);
-
-		int Hurt(Actor a)
-		{
-			var hp = HP(a);
-			a.InflictDamage(Named("f_fact"), new Damage(10000));
-			var dealt = hp - HP(a);
-			a.InflictDamage(a, new Damage(-100000000));
-			return dealt;
-		}
-
-		// --- Doctrines ---
-		static readonly string[] AllDoctrines = { "ezarmour", "ezair", "ezcyber" };
-		static bool NoneOffered(Player p) => AllDoctrines.All(d => !Buildable(p, "Defense", d));
-
-		List<int> shots;
-
-		IEnumerable<int> MeasureReload(Actor tank, Actor target)
-		{
-			shots = new List<int>();
-			target.InflictDamage(target, new Damage(-100000000));
-			world.IssueOrder(new Order("Attack", tank, Target.FromActor(target), false));
-			var last = HP(target);
-			for (var i = 0; i < 900 && shots.Count < 7; i++)
-			{
-				yield return 1;
-				if (HP(target) < last)
-					shots.Add(world.WorldTick);
-				last = HP(target);
-			}
-
-			world.IssueOrder(new Order("Stop", tank, false));
-		}
-
-		int Interval() => shots.Count < 2 ? 0 : (shots[^1] - shots[0]) / (shots.Count - 1);
-
-		IEnumerable<int> Doctrines()
-		{
-			Section("doctrine");
-			// A refinery's free harvester would add income while the doctrine price is measured.
-			foreach (var harvester in Owned(hero, "harv").ToArray())
-				harvester.Dispose();
-			yield return 5;
-			var germany = Country("germany");
-			var sweden = Country("sweden");
-			Check("a player below rank 2 is offered no doctrine", NoneOffered(germany));
-			Earn(germany, 1);
-			yield return 20;
-			Check("rank 1 is not enough", NoneOffered(germany) && Rank(germany).Rank == 1);
-			Earn(germany, 2);
-			Earn(sweden, 2);
-			yield return 20;
-			Check("rank 2 offers all three", AllDoctrines.All(d => Buildable(germany, "Defense", d)));
-
-			// Armour: a tank that already exists.
-			var tank = Spawn("ezmbt", hero, 120, 100);
-			var target = Spawn("fact", foe, 124, 99);
-			var damage = Hurt(tank);
-			foreach (var t in MeasureReload(tank, target))
-				yield return t;
-			var slow = Interval();
-
-			// Click all three at once: the first to finish locks the rest.
-			var cash = Cash(hero);
-			foreach (var d in AllDoctrines)
-				world.IssueOrder(Order.StartProduction(hero.PlayerActor, d, 1));
-			foreach (var t in Until(() => Owned(hero, "ezarmour").Any(), 600))
-				yield return t;
-			yield return 100;
-			var owned = AllDoctrines.Where(d => Owned(hero, d).Any()).ToArray();
-			Check("only one doctrine can be completed, for free", owned.SequenceEqual(new[] { "ezarmour" }) && Cash(hero) == cash &&
-				NoneOffered(hero) && !Queue(hero, "Defense").AllQueued().Any(), $"{string.Join(" ", owned)} cost {cash - Cash(hero)}");
-			foreach (var t in MeasureReload(tank, target))
-				yield return t;
-			var fast = Interval();
-			Check("armour doctrine shortens vehicle reload to 88%", slow > 0 && fast > 0 && fast < slow && Math.Abs(fast - slow * 88 / 100) <= 2,
-				$"{slow} -> {fast} ticks between shots");
-			var armoured = Hurt(tank);
-			Check("armour doctrine takes 10% off damage to existing vehicles",
-				damage > 0 && Math.Abs(armoured - damage * 90 / 100) <= 2, $"{damage} -> {armoured}");
-			tank.Dispose();
-			target.Dispose();
-
-			// Air and drones
-			var names = world.Map.Rules.Actors.Values
-				.Where(a => a.HasTraitInfo<AircraftInfo>() && a.HasTraitInfo<BuildableInfo>() && a.TraitInfo<BuildableInfo>().Queue.Count > 0 &&
-					!a.TraitInfo<BuildableInfo>().Prerequisites.Contains("~disabled"))
-				.Select(a => (a.Name, Queue: a.TraitInfo<BuildableInfo>().Queue.First())).ToArray();
-			var times = names.Select(n => BuildTime(germany, n.Queue, n.Name)).ToArray();
-			foreach (var t in Buy(germany, "ezair"))
-				yield return t;
-			var quick = names.Select(n => BuildTime(germany, n.Queue, n.Name)).ToArray();
-			var wrong = Enumerable.Range(0, names.Length).Where(i => Math.Abs(quick[i] - times[i] * 80 / 100) > 1)
-				.Select(i => $"{names[i].Name} {times[i]}->{quick[i]}").ToArray();
-			Check("air doctrine builds every aircraft and drone in 80% of the time",
-				Owned(germany, "ezair").Any() && names.Length > 0 && wrong.Length == 0, $"{names.Length} types; {string.Join(" ", wrong)}");
-			Check("it locks out the other doctrines", NoneOffered(germany));
-
-			// Cyber
-			var state = sweden.PlayerActor.Trait<CyberState>();
-			state.Bandwidth = 0;
-			yield return 250;
-			var gained = state.Bandwidth;
-			foreach (var t in Buy(sweden, "ezcyber"))
-				yield return t;
-			yield return 30;
-			state.Bandwidth = 0;
-			yield return 250;
-			Check("cyber doctrine adds one bandwidth per second to the cyber centre",
-				Owned(sweden, "ezcyber").Any() && state.Bandwidth == gained + 10, $"{gained} -> {state.Bandwidth} in 10 s");
-			Check("it locks out the other doctrines", NoneOffered(sweden));
-		}
 
 		// --- Refinery storage, the air base and the naval yard ---
 		IEnumerable<int> Economy()
@@ -551,7 +342,8 @@ namespace OpenRA.Mods.Ezd.Traits
 		{
 			{ "england", "EzStormShadow" }, { "france", "EzFrenchCruise" }, { "germany", "EzSurge" }, { "italy", "EzLanding" },
 			{ "spain", "EzAirlift" }, { "poland", "EzMobilise" }, { "ukraine", "EzRaid" }, { "russia", "EzBlackout" },
-			{ "turkey", "EzPatrol" }, { "sweden", "CyberLockdown" }
+			{ "turkey", "EzPatrol" }, { "sweden", "CyberLockdown" }, { "usa", "EzBomber" }, { "china", "EzBallistic" },
+			{ "eu", "EzSurge" }, { "india", "EzAirdrop" }, { "japan", "EzShield" }, { "brazil", "EzAmbush" }
 		};
 
 		IEnumerable<int> National()
@@ -576,7 +368,7 @@ namespace OpenRA.Mods.Ezd.Traits
 			foreach (var strike in new[]
 			{
 				(Country: "england", Type: "ezhvcruise", Count: 2), (Country: "france", Type: "ezprecisionmissile", Count: 1),
-				(Country: "ukraine", Type: "ezraid", Count: 7)
+				(Country: "ukraine", Type: "ezraid", Count: 7), (Country: "usa", Type: "ezb2", Count: 1)
 			})
 			{
 				Section(strike.Country);
@@ -693,6 +485,161 @@ namespace OpenRA.Mods.Ezd.Traits
 			foreach (var t in Use(sweden, "CyberLockdown", new CPos(1, 1)))
 				yield return t;
 			Check("lockdown starts", sweden.PlayerActor.Trait<CyberState>().LockdownTicks > 0, sweden.PlayerActor.Trait<CyberState>().LockdownTicks);
+		}
+
+		int Cost(Player p, string queue, string item)
+		{
+			return Queue(p, queue).GetProductionCost(world.Map.Rules.Actors[item]);
+		}
+
+		// --- The powers of the world map ---
+		IEnumerable<int> WorldPowers()
+		{
+			Section("world");
+			var england = Country("england");
+			var own = new Dictionary<string, string[]>
+			{
+				{ "usa", new[] { "ezabrams", "ezreaper" } }, { "china", new[] { "ez99a", "ezwingswarm" } },
+				{ "eu", new[] { "ezleopard", "ezrafale" } }, { "india", new[] { "ezarjun", "ezbrahmos" } },
+				{ "japan", new[] { "eztype10", "ezaegis" } }, { "brazil", new[] { "ezguarani", "eztucano" } },
+				{ "germany", new[] { "ezleopard" } }, { "france", new[] { "ezrafale" } }
+			};
+			var all = own.Values.SelectMany(u => u).Distinct().ToArray();
+			var types = new[] { "Vehicle", "Aircraft", "Ship" };
+			var tech = new Dictionary<string, Actor[]>();
+			var column = 0;
+			foreach (var country in own.Keys)
+			{
+				var p = Country(country);
+				var x = 130 + 14 * (column % 4);
+				var y = 30 + 14 * (column++ / 4);
+				tech[country] = new[] { "weap", "fix", "atek", "afld", "ezhub", "syrd" }
+					.Select((b, i) => Spawn(b, p, x + 4 * (i % 3), y + 5 * (i / 3))).ToArray();
+			}
+
+			yield return 20;
+			foreach (var pair in own)
+			{
+				var p = Country(pair.Key);
+				var offered = types.SelectMany(t => Queue(p, t).BuildableItems()).Select(a => a.Name).Intersect(all).OrderBy(n => n).ToArray();
+				Check($"{pair.Key} builds its own units and no other world unit",
+					offered.SequenceEqual(pair.Value.OrderBy(n => n)), string.Join(" ", offered));
+			}
+
+			Check("China builds buildings in 80% of the time",
+				Math.Abs(BuildTime(Country("china"), "Building", "powr") - BuildTime(england, "Building", "powr") * 80 / 100) <= 1);
+			Check("India pays 90% for infantry", Cost(Country("india"), "Infantry", "e3") == Cost(england, "Infantry", "e3") * 90 / 100,
+				Cost(Country("india"), "Infantry", "e3"));
+			var refinery = Spawn("proc", Country("eu"), 150, 100);
+			var plain = Spawn("proc", england, 156, 100);
+			var guns = new[] { Spawn("gun", Country("japan"), 162, 100), Spawn("gun", england, 164, 100) };
+			var movers = new[] { Spawn("e1", Country("brazil"), 150, 108), Spawn("e1", england, 152, 108) };
+			yield return 10;
+			static int Value(Actor a) => a.TraitsImplementing<IResourceValueModifier>().Aggregate(100, (v, m) => v * m.GetResourceValueModifier() / 100);
+			static int Speed(Actor a) => a.TraitsImplementing<ISpeedModifier>().Aggregate(1000, (v, m) => v * m.GetSpeedModifier() / 100);
+			Check("EU refineries pay 110%", Value(refinery) == 110 && Value(plain) == 100, $"{Value(refinery)} {Value(plain)}");
+			Check("Japanese defences reload in 88%", Reload(guns[0]) == 88 && Reload(guns[1]) == 100, $"{Reload(guns[0])} {Reload(guns[1])}");
+			Check("Brazilian infantry moves at 110%", Speed(movers[0]) == Speed(movers[1]) * 110 / 100, $"{Speed(movers[0])} {Speed(movers[1])}");
+			foreach (var a in tech.Values.SelectMany(t => t).Concat(new[] { refinery, plain }).Concat(guns).Concat(movers))
+				a.Dispose();
+
+			Section("eu");
+			var eu = Country("eu");
+			var normal = BuildTime(eu, "Vehicle", "ezleopard");
+			foreach (var t in Use(eu, "EzSurge", new CPos(60, 25)))
+				yield return t;
+			Check("the EU has the industrial surge", Math.Abs(BuildTime(eu, "Vehicle", "ezleopard") - normal * 65 / 100) <= 1);
+
+			Section("china");
+			var targets = Enumerable.Range(0, 3).Select(i => Spawn("fact", foe, 84 + 4 * i, 70)).ToList();
+			yield return 10;
+			var full = targets.Sum(HP);
+			foreach (var t in Use(Country("china"), "EzBallistic", new CPos(89, 71)))
+				yield return t;
+			yield return 300;
+			Check("the ballistic missile damages the target", targets.Sum(HP) < full, $"{full} -> {targets.Sum(HP)}");
+			foreach (var a in targets)
+				a.Dispose();
+
+			foreach (var drop in new[]
+			{
+				(Country: "india", Units: new[] { "e1", "e1", "e1", "e3", "e3", "ezifv" }, Cell: new CPos(60, 90)),
+				(Country: "brazil", Units: new[] { "ezjungle", "ezjungle", "ezjungle", "ezjungle", "ezjungleat", "ezjungleat" }, Cell: new CPos(100, 90))
+			})
+			{
+				Section(drop.Country);
+				var p = Country(drop.Country);
+				string[] Landed() => world.Actors.Where(a => a.Owner == p && a.IsInWorld && !a.IsDead && drop.Units.Contains(a.Info.Name)
+					&& world.Map.DistanceAboveTerrain(a.CenterPosition).Length == 0).Select(a => a.Info.Name).OrderBy(n => n).ToArray();
+				foreach (var t in Use(p, Signature[drop.Country], drop.Cell))
+					yield return t;
+				foreach (var t in Until(() => Landed().Length >= drop.Units.Length, 1500))
+					yield return t;
+				Check("the whole drop lands", Landed().SequenceEqual(drop.Units), string.Join(" ", Landed()));
+			}
+
+			yield return 200;
+			var hidden = world.Actors.Where(a => a.Owner == Country("brazil") && a.IsInWorld && a.Info.Name.StartsWith("ezjungle", StringComparison.Ordinal)).ToArray();
+			Check("the ambush is hidden from the enemy", hidden.Length == 6 && hidden.All(a => !a.CanBeViewedByPlayer(foe)),
+				hidden.Count(a => a.CanBeViewedByPlayer(foe)));
+			var bait = Spawn("ezifv", foe, 100, 93);
+			yield return 5;
+			foreach (var a in hidden)
+				world.IssueOrder(new Order("Attack", a, Target.FromActor(bait), false));
+			var shown = false;
+			for (var i = 0; i < 60 && !shown; i++)
+			{
+				shown = hidden.Any(a => !a.IsDead && !a.TraitsImplementing<Cloak>().Any(c => c.Cloaked));
+				yield return 5;
+			}
+
+			Check("and shows itself when it fires", shown);
+			if (!bait.IsDead)
+				bait.Dispose();
+
+			Section("japan");
+			var japan = Country("japan");
+			var site = new CPos(130, 90);
+			var radar = Spawn("dome", foe, 160, 60);
+			var plant = Spawn("eznuclear", foe, 160, 66);
+			var home = Spawn("fact", japan, site.X, site.Y);
+			var friend = Spawn("ezmbt", japan, site.X + 4, site.Y);
+			var outside = Spawn("ezmbt", japan, site.X + 14, site.Y);
+			yield return 10;
+			foreach (var t in Until(() => Ready(foe, "EzStormShadow"), 600))
+				yield return t;
+			static int Taken(Actor a) => a.TraitsImplementing<IDamageModifier>().Aggregate(100, (v, m) => v * m.GetDamageModifier(a, new Damage(100)) / 100);
+			foreach (var t in Use(japan, "EzShield", site + new CVec(1, 1)))
+				yield return t;
+			Check("the shield halves damage to units and buildings inside", Taken(home) == 50 && Taken(friend) == 50 && Taken(outside) == 100,
+				$"{Taken(home)} {Taken(friend)} {Taken(outside)}");
+			// Several salvos: one lucky interception proves nothing.
+			for (var round = 1; round <= 4; round++)
+			{
+				if (round > 1)
+				{
+					foreach (var t in Until(() => Ready(foe, "EzStormShadow") && Ready(japan, "EzShield"), 1500))
+						yield return t;
+					foreach (var t in Use(japan, "EzShield", site + new CVec(1, 1)))
+						yield return t;
+				}
+
+				var before = HP(home);
+				foreach (var t in Use(foe, "EzStormShadow", site + new CVec(1, 1)))
+					yield return t;
+				var flew = Owned(foe, "ezhvcruise").Count();
+				foreach (var t in Until(() => !Owned(foe, "ezhvcruise").Any(), 400))
+					yield return t;
+				// Falling debris still scratches the building; one warhead would take 11000 through the shield.
+				Check("it shoots down both Storm Shadow missiles, salvo " + round, flew == 2 && before - HP(home) < 3000, $"{flew} launched, {before} -> {HP(home)}");
+			}
+			yield return 600;
+			Check("and it ends", Taken(home) == 100 && !Owned(japan, "ezshield").Any(), Taken(home));
+			home.Dispose();
+			friend.Dispose();
+			outside.Dispose();
+			radar.Dispose();
+			plant.Dispose();
 		}
 
 		static int Reload(Actor a) => a.TraitsImplementing<IReloadModifier>()

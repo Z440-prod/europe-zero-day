@@ -40,7 +40,7 @@ actor-ezsea =
 
 actor-ezswarm =
     .name = Swarm Carrier
-    .description = Launches three explosive drones per volley. Needs a spotter at maximum range.
+    .description = Launches four explosive drones per volley. Needs a spotter at maximum range.
 
 actor-ezheli =
     .name = Attack Helicopter
@@ -100,7 +100,7 @@ actor-ezborsuk =
 
 actor-ezfpvtruck =
     .name = FPV Swarm Truck
-    .description = Launches four short-range drones. Move up under cover and avoid jammers.
+    .description = Launches five short-range drones. Move up under cover and avoid jammers.
 
 actor-ezmagura =
     .name = Magura

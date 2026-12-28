@@ -16,12 +16,12 @@ def model(name, **spec):
     return add
 
 
-@model("ezmbt", frame=48, shadow=True, layers={"body": ["body"], "turret": ["turret"]},
+@model("ezmbt", frame=48, shadow=True, states=[(0, 0), (1, 0), (2, 0)], layers={"body": ["body"], "turret": ["turret"]},
        turn=140, elevation=10, backdrop="field", fill=(1.06, .82))
 def main_battle_tank(b, m):
     # Low, wide Cold War tank: round cast turret and a plain long gun.
     p = paints(m)
-    p["hull"] = m("mbt-hull", (104, 108, 80), 0.55, 0.2, vary=0.22)
+    p["hull"] = m("mbt-hull", (104, 108, 80), 0.55, 0.2, vary=0.22, coat=.45)
     p["hull2"] = m("mbt-shade", (70, 74, 56), 0.6, 0.2, vary=0.2)
     for side in (-1, 1):
         b.box(p["track"], (0.16, 1.02, 0.17), (side * 0.27, 0, 0.1), bevel=0.06)
@@ -29,6 +29,9 @@ def main_battle_tank(b, m):
             b.cyl(p["iron"], 0.085, 0.175, (side * 0.285, -0.37 + i * 0.185, 0.095), rot=(0, 90, 0))
             b.cyl(p["dark"], 0.032, 0.19, (side * 0.287, -0.37 + i * 0.185, 0.095), rot=(0, 90, 0))
         b.box(p["hull2"], (0.19, 1.04, 0.035), (side * 0.27, 0, 0.205))
+        # Track links travel forwards along the top run.
+        for i in range(11):
+            b.box(p["steel"], (0.07, 0.03, 0.016), (side * 0.345, -0.49 + i * 0.092 + b.step * 0.031, 0.226), bevel=0)
         for i in range(3):
             b.box(p["hull"], (0.17, 0.2, 0.07), (side * 0.27, -0.26 + i * 0.26, 0.25))
     b.box(p["hull"], (0.40, 0.98, 0.15), (0, -0.01, 0.19), taper=(1, 0.82), shift=-0.05)
@@ -60,16 +63,16 @@ def fpv_drone(b, m):
     for sx in (-1, 1):
         for sy in (-1, 1):
             tip = (sx * arm, sy * arm, 0.04)
-            b.rod(p["dark"], (sx * 0.05, sy * 0.06, 0.02), tip, 0.022)
+            b.rod(p["team"], (sx * 0.05, sy * 0.06, 0.02), tip, 0.03)
             b.cyl(p["iron"], 0.04, 0.075, (tip[0], tip[1], 0.055))
             b.cyl(p["team"], 0.043, 0.018, (tip[0], tip[1], 0.098))
             for blade in (0, 90):
-                obj = b.box(p["grey"], (rotor * 2, 0.036, 0.008), (tip[0], tip[1], 0.116 + blade * 0.00004),
+                obj = b.box(p["grey" if blade else "team"], (rotor * 2, 0.036, 0.008), (tip[0], tip[1], 0.116 + blade * 0.00004),
                             rot=(0, 0, blade), group="spin", bevel=0)
                 b.spinners.append((obj, blade, 30 * (sx * sy)))
     b.box(p["dark"], (0.14, 0.30, 0.045), (0, 0, 0.035))
-    b.box(p["team"], (0.12, 0.14, 0.05), (0, -0.04, 0.085), bevel=0.018)
-    b.box(p["rubber"], (0.09, 0.18, 0.02), (0, -0.04, 0.12))
+    b.box(p["team"], (0.15, 0.24, 0.05), (0, -0.05, 0.085), bevel=0.018)
+    b.box(p["rubber"], (0.05, 0.16, 0.02), (0, -0.04, 0.12))
     b.ball(p["glass"], 0.045, (0, 0.17, 0.065))
     b.box(p["dark"], (0.11, 0.07, 0.085), (0, 0.13, 0.06))
     warhead = m("warhead", (100, 110, 62), 0.5, 0.2, vary=0.15)
@@ -83,4 +86,7 @@ def fpv_drone(b, m):
     b.rod(p["dark"], (0.04, -0.14, 0.07), (0.11, -0.27, 0.2), 0.008)
 
 
-import vehicles, aircraft, troops, buildings, scenes  # noqa: E402,F401  (each registers its models)
+import vehicles, aircraft, stockunits, troops, buildings, scenes, world  # noqa: E402,F401  (each registers its models)
+import national  # noqa: E402
+
+national.register()

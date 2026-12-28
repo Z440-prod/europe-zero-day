@@ -1,0 +1,166 @@
+# Sounds of the national content and the garrison houses. The files come from tools/audio/generate.py.
+# This file is loaded last: a BuildSounds set before an actor's Inherits line would lose to the inherited one.
+#
+# actor           weapon sound                          ready or placed
+# ezskysabre      ezsamlaunch                           ezbuildturret
+# ezfortgun       ezfortress                            ezbuildturret
+# ezrailgun       ezrailshot                            ezbuildturret
+# ezrapid76       eznaval76                             ezbuildturret
+# ezmortarbunker  ezmortartube                          ezbuildbunker
+# ezpilica        eztwin23, ezmanpads                   ezbuildturret
+# ezfpvnest       ezdronelaunch                         ezbuildbunker
+# ezpantsir       ezmissile, ezgatling                  ezbuildturret
+# ezkorkut        ezairburst                            ezbuildturret
+# ezrbs15         ezcoast                               ezbuildturret
+# ezleclerc       eztankauto                            ezreadytank
+# ezpanther       eztank130                             ezreadytank
+# ezariete        eztankauto                            ezreadytank
+# ezleo2e         eztanklong                            ezreadytank
+# ezk2            eztanklong, ezmissile                 ezreadytank
+# ezarmata        eztank125                             ezreadytank
+# ezstrv122       eztanklong                            ezreadytank
+# ezapache        ezchain30, ezatgm                     ezreadyair
+# ezneptune       ezcoast                               ezreadymissile
+# ezkizilelma     ezmissile                             ezreadyair
+# ezmarine        ezcarbine                             ezreadysoldier (all soldiers)
+# ezlegion        ezbattlerifle
+# ezpzgren        ezfaust and the rifle
+# ezbersag        the rifle
+# ezmortar        ezmortartube
+# ezgrom          ezmanpads and the rifle
+# ezstugna        ezheavyatgm
+# ezflamer        ezshmel, lands with ezfireball
+# ezberet         ezsilenced
+# ezranger        ezheavysniper
+# eztek<country>                                        ezbuildtech
+
+# Placing: the owner hears the stock thud and the building's own sound.
+^EzNationalTurret:
+	Building:
+		BuildSounds: placbldg.aud, ezbuildturret.wav
+
+EZMORTARBUNKER:
+	Building:
+		BuildSounds: placbldg.aud, ezbuildbunker.wav
+
+# The drone link has no projectile, so the launcher makes the noise.
+EZFPVNEST:
+	Building:
+		BuildSounds: placbldg.aud, ezbuildbunker.wav
+	AttackSounds@LAUNCH:
+		Sounds: ezdronelaunch.wav
+
+^EzNationalTech:
+	Building:
+		BuildSounds: placbldg.aud, ezbuildtech.wav
+
+# Ready: heard once, where the unit leaves the factory. An interval of 100000 ticks is over an hour.
+^EzEliteTank:
+	AmbientSound@READY:
+		SoundFiles: ezreadytank.wav
+		Interval: 100000
+
+EZAPACHE:
+	AmbientSound@READY:
+		SoundFiles: ezreadyair.wav
+		Interval: 100000
+
+EZKIZILELMA:
+	AmbientSound@READY:
+		SoundFiles: ezreadyair.wav
+		Interval: 100000
+
+EZNEPTUNE:
+	AmbientSound@READY:
+		SoundFiles: ezreadymissile.wav
+		Interval: 100000
+
+EZMARINE:
+	AmbientSound@READY:
+		SoundFiles: ezreadysoldier.wav
+		Interval: 100000
+
+EZLEGION:
+	AmbientSound@READY:
+		SoundFiles: ezreadysoldier.wav
+		Interval: 100000
+
+EZPZGREN:
+	AmbientSound@READY:
+		SoundFiles: ezreadysoldier.wav
+		Interval: 100000
+
+EZBERSAG:
+	AmbientSound@READY:
+		SoundFiles: ezreadysoldier.wav
+		Interval: 100000
+
+EZMORTAR:
+	AmbientSound@READY:
+		SoundFiles: ezreadysoldier.wav
+		Interval: 100000
+
+EZGROM:
+	AmbientSound@READY:
+		SoundFiles: ezreadysoldier.wav
+		Interval: 100000
+
+EZSTUGNA:
+	AmbientSound@READY:
+		SoundFiles: ezreadysoldier.wav
+		Interval: 100000
+
+EZFLAMER:
+	AmbientSound@READY:
+		SoundFiles: ezreadysoldier.wav
+		Interval: 100000
+
+EZBERET:
+	AmbientSound@READY:
+		SoundFiles: ezreadysoldier.wav
+		Interval: 100000
+
+EZRANGER:
+	AmbientSound@READY:
+		SoundFiles: ezreadysoldier.wav
+		Interval: 100000
+
+# An Engineer at work. The spoken report of a capture is the stock one.
+^Building:
+	AmbientSound@CAPTURING:
+		RequiresCondition: being-captured
+		SoundFiles: ezcapturing.wav
+		Interval: 25
+
+# Houses: Cargo gives its condition once for each soldier inside, so every one who enters is heard.
+^EzGarrison:
+	CaptureManager:
+		BeingCapturedCondition: being-captured
+	AmbientSound@CAPTURING:
+		RequiresCondition: being-captured
+		SoundFiles: ezcapturing.wav
+		Interval: 25
+	AmbientSound@CAPTURED:
+		RequiresCondition: held
+		SoundFiles: ezcaptured.wav
+		Interval: 100000
+	AmbientSound@ENTER1:
+		RequiresCondition: occupied >= 1
+		SoundFiles: ezgarrison.wav
+		Interval: 100000
+	AmbientSound@ENTER2:
+		RequiresCondition: occupied >= 2
+		SoundFiles: ezgarrison.wav
+		Interval: 100000
+	AmbientSound@ENTER3:
+		RequiresCondition: occupied >= 3
+		SoundFiles: ezgarrison.wav
+		Interval: 100000
+	AmbientSound@ENTER4:
+		RequiresCondition: occupied >= 4
+		SoundFiles: ezgarrison.wav
+		Interval: 100000
+	AmbientSound@ENTER5:
+		RequiresCondition: occupied >= 5
+		SoundFiles: ezgarrison.wav
+		Interval: 100000

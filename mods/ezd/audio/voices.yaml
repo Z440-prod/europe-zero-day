@@ -6,6 +6,12 @@ GenericVoice:
 		poland: .v01,.v03
 		turkey: .v01,.v03
 		sweden: .v01,.v03
+		usa: .v01,.v03
+		china: .v01,.v03
+		eu: .v01,.v03
+		india: .v01,.v03
+		japan: .v01,.v03
+		brazil: .v01,.v03
 VehicleVoice:
 	Variants:
 		italy: .v00,.v02
@@ -13,3 +19,9 @@ VehicleVoice:
 		poland: .v00,.v02
 		turkey: .v00,.v02
 		sweden: .v00,.v02
+		usa: .v00,.v02
+		china: .v00,.v02
+		eu: .v00,.v02
+		india: .v00,.v02
+		japan: .v00,.v02
+		brazil: .v00,.v02

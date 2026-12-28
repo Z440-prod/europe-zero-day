@@ -15,6 +15,17 @@ On a heavy start, the UK, Germany and Italy receive their national vehicles in p
 | Turkey | TB2 for the strike drone, T129 ATAK for the attack helicopter | Drone patrol gives a steerable scout for 45 seconds. Interceptors and anti-air fire remove it early. |
 | Sweden | CV90 for the IFV, Gripen for the Stealth Jet | Network lockdown protects the network. Save bandwidth until protection expires or pressure the Cyber Centre directly. |
 
+Six more powers appear only on the world map, next to the United Kingdom and Russia. On a heavy start, all but Brazil receive their own tank:
+
+| Power | Replacements | Power and response |
+| --- | --- | --- |
+| United States | Abrams for the main battle tank, MQ-9 Reaper for the strike drone | A stealth bomber drops four bombs along its heading. It cannot be seen until it attacks, except near a SAM site or a scout drone. Spread out and place SAM sites on the likely approach. |
+| China | Type 99A for the main battle tank, wing swarm carrier for the swarm carrier | A ballistic missile lands ten seconds after launch and cannot be shot down. Move units out of the marked area. |
+| European Union | Leopard 2A8 for the main battle tank, Rafale for the Stealth Jet | Industrial surge, as for Germany. |
+| India | Arjun for the main battle tank, BrahMos launcher for rocket artillery | Airborne drop lands an IFV and five soldiers. Flak intercepts the transport. A jammer truck deflects BrahMos missiles, which cannot fire inside seven cells. |
+| Japan | Type 10 for the main battle tank, Aegis destroyer for the destroyer | Missile shield halves damage within six cells for 20 seconds and shoots down cruise missiles and drones. Wait it out or strike elsewhere. |
+| Brazil | Guarani for the IFV, Super Tucano for the attack helicopter | Ambush drop lands six hidden soldiers. Scout drones, SAM sites and pillboxes reveal them, and flak intercepts the transport. |
+
 ## Field counters
 
 - Screen tanks and tank destroyers with infantry. Missile teams outrange most tank guns, while snipers and assault squads kill exposed teams. The Centauro is quicker but less durable. Flank slow Challengers.
@@ -23,6 +34,7 @@ On a heavy start, the UK, Germany and Italy receive their national vehicles in p
 - Hunt howitzers after they reveal their position. Bait a double shot from the Krab, then move during its long reload. Keep troops dispersed against TOS-1A salvos.
 - Use sonar and destroyers against submarines. Explosive boats hit surface vessels only. Screen expensive ships with cheaper escorts.
 - Protect transport helicopters from flak. Fighters and long-range missiles counter attack helicopters and armed drones. National fighters lack stealth. Approach their airfields during rearming.
+- Ocean maps add the Heavy Chinook: twelve infantry, or one vehicle of any size on the hook. Alt-click a landing spot to deliver a vehicle. It is slower with a load, so watch the coast with SAM sites, flak and fighters. The landing craft carries five units for a third of the price; meet it at sea with destroyers and submarines.
 - DragonFire only attacks drones. Conventional guns can demolish it from the ground. Against Skyrangers, engage with tanks before sending aircraft.
 
 Keep a clear production exit before calling an Italian or Polish reinforcement. A blocked exit consumes the charge. For Industrial surge, select the power and click any map cell. Only orders placed while it is active receive the discount in build time.

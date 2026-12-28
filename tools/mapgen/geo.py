@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rasterise Natural Earth data (public domain) into the Europe text mask.
+"""Rasterise Natural Earth data (public domain) into a region's text mask.
 
 Mask cells: '~' water, '.' land, 'M' mountain, 'P' mountain without a cliff edge (a pass).
 Also writes geo.json with the projected cell of every place the map builder needs.
@@ -18,11 +18,11 @@ DATA = HERE / "data"
 OUT = HERE / "out"
 
 SS = 3  # supersampling
-LON0, LAT0 = 12.0, 52.0
 
-def laea(lon, lat):
-    p, l = math.radians(lat), math.radians(lon - LON0)
-    p0 = math.radians(LAT0)
+
+def laea(lon, lat, centre):
+    p, l = math.radians(lat), math.radians(lon - centre[0])
+    p0 = math.radians(centre[1])
     k = math.sqrt(2 / (1 + math.sin(p0) * math.sin(p) + math.cos(p0) * math.cos(p) * math.cos(l)))
     x = k * math.cos(p) * math.sin(l)
     y = k * (math.cos(p0) * math.sin(p) - math.sin(p0) * math.cos(p) * math.cos(l))
@@ -30,10 +30,14 @@ def laea(lon, lat):
 
 
 class Frame:
+    """Equal-area projection around the region's centre, scaled to hold its frame points."""
+
     def __init__(self, region):
         width, height = region["size"]
         margin = region["margin"]
-        pts = [laea(*p) for p in region["frame"]]
+        self.centre = region["centre"]
+        self.lon_range, self.lat_range = region["clamp"]
+        pts = [laea(*p, self.centre) for p in region["frame"]]
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
         self.scale = min((width - margin) / (max(xs) - min(xs)), (height - margin) / (max(ys) - min(ys)))
         self.ox = width / 2 - self.scale * (max(xs) + min(xs)) / 2
@@ -41,16 +45,101 @@ class Frame:
         self.width, self.height = width, height
 
     def cell(self, lon, lat):
-        x, y = laea(lon, lat)
+        x, y = laea(lon, lat, self.centre)
         return x * self.scale + self.ox, y * self.scale + self.oy
+
+    def lonlat(self, x, y):
+        px = (x - self.ox) / self.scale
+        py = -(y - self.oy) / self.scale
+        rho = math.hypot(px, py)
+        p0 = math.radians(self.centre[1])
+        if rho == 0:
+            return self.centre
+        c = 2 * math.asin(min(1, rho / 2))
+        lat = math.asin(math.cos(c) * math.sin(p0) + py * math.sin(c) * math.cos(p0) / rho)
+        lon = math.atan2(px * math.sin(c), rho * math.cos(p0) * math.cos(c) - py * math.sin(p0) * math.sin(c))
+        return self.centre[0] + math.degrees(lon), math.degrees(lat)
 
     def pixel(self, coords):
         # Far-away vertices only need to stay on the correct side of the frame.
+        (west, east), (south, north) = self.lon_range, self.lat_range
         out = []
         for lon, lat in (c[:2] for c in coords):
-            x, y = self.cell(max(-60, min(90, lon)), max(5, min(85, lat)))
+            x, y = self.cell(max(west, min(east, lon)), max(south, min(north, lat)))
             out.append((x * SS, y * SS))
         return out
+
+
+def interpolate(knots, v):
+    """Piecewise-linear through (from, to) knots; the end segments run on past the ends."""
+    i = 1
+    while i < len(knots) - 1 and v > knots[i][0]:
+        i += 1
+    (a, fa), (b, fb) = knots[i - 1], knots[i]
+    return fa + (v - a) * (fb - fa) / (b - a)
+
+
+def inside(ring, x, y):
+    odd = False
+    for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]):
+        if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+            odd = not odd
+    return odd
+
+
+class BandFrame(Frame):
+    """Every longitude band and latitude band has its own cells per degree, scaled together to fill the map.
+
+    Island groups can be enlarged on top. Their outline runs through open sea, so no land is torn.
+    """
+
+    def __init__(self, region):
+        self.width, self.height = region["size"]
+        self.scale, self.ox, self.oy = 1, 0, 0
+        self.lons = self.knots(region["lon_bands"], self.width)
+        self.lats = [(-lat, y) for lat, y in self.knots(region["lat_bands"], self.height)]
+        self.islands = []
+        for ring, centre, (sx, sy), (dx, dy) in region["islands"].values():
+            cx, cy = self.band_cell(*centre)
+            self.islands.append((ring, [self.enlarge(self.band_cell(*p), cx, cy, sx, sy, dx, dy) for p in ring],
+                                 (cx, cy, sx, sy, dx, dy)))
+
+    @staticmethod
+    def knots(bands, size):
+        """bands: (edge, cells per degree up to the next edge), the last with None."""
+        out, at = [(bands[0][0], 0)], 0
+        for (a, rate), (b, _) in zip(bands, bands[1:]):
+            at += abs(b - a) * rate
+            out.append((b, at))
+        return [(edge, v * size / at) for edge, v in out]
+
+    @staticmethod
+    def enlarge(p, cx, cy, sx, sy, dx, dy):
+        return cx + (p[0] - cx) * sx + dx, cy + (p[1] - cy) * sy + dy
+
+    def band_cell(self, lon, lat):
+        return interpolate(self.lons, lon), interpolate(self.lats, -lat)
+
+    def cell(self, lon, lat):
+        p = self.band_cell(lon, lat)
+        for ring, _, change in self.islands:
+            if inside(ring, lon, lat):
+                return self.enlarge(p, *change)
+        return p
+
+    def lonlat(self, x, y):
+        for _, cells, (cx, cy, sx, sy, dx, dy) in self.islands:
+            if inside(cells, x, y):
+                x, y = cx + (x - dx - cx) / sx, cy + (y - dy - cy) / sy
+                break
+        return (interpolate([(b, a) for a, b in self.lons], x), -interpolate([(b, a) for a, b in self.lats], y))
+
+    def pixel(self, coords):
+        return [(x * SS, y * SS) for x, y in (self.cell(*c[:2]) for c in coords)]
+
+
+def make_frame(region):
+    return BandFrame(region) if "lon_bands" in region else Frame(region)
 
 
 def features(name):
@@ -115,7 +204,8 @@ def components(grid, value):
 def natural_land(region, frame, size):
     land = fill(frame, size, features("ne_10m_land") + features("ne_10m_minor_islands"))
     water = fill(frame, size, [f for f in features("ne_10m_lakes") + features("ne_10m_lakes_europe")
-                               if (f["properties"].get("scalerank") or 9) <= region["lake_rank"]])
+                               if (f["properties"].get("scalerank") or 9) <= region["lake_rank"]
+                               or f["properties"].get("name") in region.get("lake_names", ())])
     return ImageChops.subtract(land, water)
 
 
@@ -128,7 +218,7 @@ def river_lines(names):
 
 def build(region):
     width, height = region["size"]
-    frame = Frame(region)
+    frame = make_frame(region)
     size = (width * SS, height * SS)
     land = natural_land(region, frame, size)
 
@@ -136,7 +226,7 @@ def build(region):
     before_rivers = land.copy()
 
     for line in region["straits"].values():
-        stroke(frame, land, line, 6, 0)
+        stroke(frame, land, line, region.get("strait_width", 6), 0)
     for line, w in region["crossings"].values():
         stroke(frame, land, line, w, 255)
 

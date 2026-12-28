@@ -1,0 +1,117 @@
+# Weapons of the world map powers. Units and strikes are in rules/world.yaml.
+EzReaperMissile:
+	Inherits: EzPatrolMissile
+	ReloadDelay: 44
+
+EzB2Bomb:
+	Inherits: EzhvStealthBomb
+	Range: 2c512
+	Warhead@1Dam: SpreadDamage
+		Damage: 20000
+
+EzWingLink:
+	Inherits: EzSwarmLink
+	Range: 13c0
+	ReloadDelay: 330
+	Burst: 3
+	BurstDelays: 14
+
+EzWingCharge:
+	Inherits: EzMicroCharge
+	Warhead@1Dam: SpreadDamage
+		Spread: 341
+		Damage: 25000
+
+# The rifled gun fires squash-head shells: better against buildings and soldiers.
+EzArjunGun:
+	Inherits: EzSmoothbore
+	Warhead@1Dam: SpreadDamage
+		Versus:
+			None: 38
+			Wood: 85
+
+# One fast missile instead of a salvo. The jammer truck deflects it.
+EzBrahmosMissile:
+	Inherits: EzhvRocketSalvo
+	ReloadDelay: 340
+	Range: 20c0
+	MinRange: 7c0
+	Burst: 1
+	Projectile: Missile
+		Speed: 520
+		Inaccuracy: 0c384
+		RangeLimit: 28c0
+	Warhead@1Dam: SpreadDamage
+		Spread: 512
+		Damage: 39000
+		Versus:
+			None: 50
+			Wood: 90
+			Light: 80
+			Heavy: 65
+			Concrete: 70
+
+EzAegisMissile:
+	Inherits: Stinger
+	ReloadDelay: 52
+	Range: 9c0
+	Projectile: Missile
+		Speed: 220
+		RangeLimit: 11c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 3000
+
+EzAegisInterceptor:
+	Inherits: StingerAA
+	ReloadDelay: 45
+	Range: 11c0
+	Projectile: Missile
+		Speed: 480
+		RangeLimit: 14c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 3000
+
+EzAegisDepthCharge:
+	Inherits: DepthCharge
+	ReloadDelay: 36
+
+EzShieldBeam:
+	Inherits: EzAntiDroneLaser
+	ReloadDelay: 8
+	Range: 11c0
+	ValidTargets: EzMissile, Drone
+	Projectile: LaserZap
+		Color: 60C0FFC8
+	Warhead@1Dam: SpreadDamage
+		Damage: 12000
+		ValidTargets: EzMissile, Drone
+
+EzTucanoGun:
+	Inherits: ChainGun.Yak
+	Range: 6c0
+	ReloadDelay: 12
+	ValidTargets: AirborneActor
+	Warhead@1Dam: SpreadDamage
+		Damage: 1150
+		ValidTargets: AirborneActor
+		Versus:
+			Light: 100
+
+EzTucanoRocket:
+	Inherits: HellfireAG
+	Range: 6c0
+	ReloadDelay: 30
+	Warhead@1Dam: SpreadDamage
+		Spread: 256
+		Damage: 6000
+		Versus:
+			None: 60
+			Wood: 60
+			Light: 75
+			Heavy: 70
+
+EzBallisticWarhead:
+	Inherits: EzhvHypersonicWarhead
+	Warhead@1Dam: SpreadDamage
+		Spread: 0c768
+		Damage: 50000

@@ -72,26 +72,28 @@ EzSwarmLink:
 	Inherits: EzOperatorLink
 	Range: 11c0
 	MinRange: 3c0
-	ReloadDelay: 320
-	Burst: 3
+	ReloadDelay: 290
+	Burst: 4
 	BurstDelays: 10
 
 EzFpvLink:
 	Inherits: EzSwarmLink
 	Range: 9c0
-	Burst: 4
+	Burst: 5
 	BurstDelays: 7
 
 EzLancetLink:
 	Inherits: EzOperatorLink
 	Range: 15c0
 	MinRange: 5c0
-	ReloadDelay: 310
+	ReloadDelay: 290
 
 EzMicroCharge:
 	Inherits: EzFpvCharge
 	Warhead@1Dam: SpreadDamage
-		Damage: 9000
+		Damage: 12500
+		Versus:
+			None: 35
 
 EzSeaCharge:
 	Inherits: EzFpvCharge
@@ -190,3 +192,15 @@ EzRaidCharge:
 		Versus:
 			Wood: 50
 			Heavy: 100
+
+# The launcher's own round: the same hit on armour as the loiter drone and more, far less against soldiers.
+EzLancetCharge:
+	Inherits: EzLoiterCharge
+	Warhead@1Dam: SpreadDamage
+		Damage: 32000
+		Versus:
+			None: 40
+			Concrete: 60
+
+TorpTube:
+	ReloadDelay: 130

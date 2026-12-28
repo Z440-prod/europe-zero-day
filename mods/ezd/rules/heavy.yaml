@@ -209,7 +209,7 @@ EZHVFIGHTER:
 		OpportunityFire: False
 	Aircraft:
 		CruiseAltitude: 2560
-		TurnSpeed: 24
+		TurnSpeed: 28
 		Speed: 270
 		RepulsionSpeed: 40
 		MaximumPitch: 56
@@ -358,6 +358,8 @@ EZHVSAM:
 	Armament:
 		Weapon: EzhvLongSam
 		LocalOffset: 0,-200,600, 0,200,600
+		MuzzleSequence: muzzle
+	WithMuzzleOverlay:
 	AttackTurreted:
 		PauseOnCondition: disabled || build-incomplete
 	RenderRangeCircle:

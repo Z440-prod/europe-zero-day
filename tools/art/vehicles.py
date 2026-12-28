@@ -20,14 +20,19 @@ SCHEMES = {
 }
 
 
+# Decks, glacis plates and roofs wear the player's colour; skirts and hull sides the scheme.
+HULL_COAT = .5
+
+
 def kit(b, m, scheme):
     p = paints(m)
     base, camo = SCHEMES[scheme]
     lift = lambda c: tuple(min(255, int(v * 1.12)) for v in c)
     base, camo = lift(base), tuple(map(lift, camo))
-    p["hull"] = m(f"hull-{scheme}", base, 0.6, 0.15, vary=0 if camo else 0.18, camo=camo, scale=3.4)
+    p["hull"] = m(f"hull-{scheme}", base, 0.6, 0.15, vary=0 if camo else 0.18, camo=camo, scale=3.4,
+                  coat=HULL_COAT)
     p["shade"] = m(f"shade-{scheme}", tuple(int(v * .68) for v in base), 0.65, 0.15, vary=0.2)
-    p["light"] = m(f"light-{scheme}", tuple(min(255, int(v * 1.22)) for v in base), 0.6, 0.1, vary=0.14)
+    p["light"] = m(f"light-{scheme}", tuple(min(255, int(v * 1.22)) for v in base), 0.6, 0.1, vary=0.14, coat=HULL_COAT)
     return p
 
 
@@ -43,9 +48,11 @@ def tracks(v, p, length, width, wheels, deck=5.6, skirt=0.0, segments=0):
             y = -front + 2.6 + i * (length - 5.2) / (wheels - 1)
             v.rod(p["iron"], (x + side * 1.5, y, 2.1), (x + side * 2.3, y, 2.1), min(2.0, length / wheels / 2 + .1))
             v.rod(p["dark"], (x + side * 2.2, y, 2.1), (x + side * 2.55, y, 2.1), .7)
+        # Track links travel forwards along the top run.
+        travel = v.b.step * 2.2 / 3
         for i in range(int(length / 2.2)):
-            v.box(p["iron"], x, -front + 1.6 + i * 2.2, 4.7, 4.1, .8, .45, bevel=0)
-        v.box(p["shade"], x + side * .1, -.4, deck - .7, 4.6, length - .6, .9)
+            v.box(p["steel"], x + side * .55, -front + 1.0 + i * 2.2 + travel, 4.75, 5.2, .7, .5, bevel=0)
+        v.box(p["shade"], x + side * .1, -.4, deck - .7, 4.6, length - 6, .9)
         v.box(p["team"], x + side * 1.4, -length * .2, deck + .2, 1.7, length * .42, .4, bevel=0)
         if skirt:
             panels = segments or 1
@@ -61,6 +68,13 @@ def wheels_(v, p, ys, half, radius=3.0, deck=5.0):
             v.rod(p["rubber"], (x - 1.6, y, radius), (x + 1.6, y, radius), radius, segments=16)
             v.rod(p["iron"], (x + side * 1.5, y, radius), (x + side * 1.85, y, radius), radius * .56)
             v.rod(p["dark"], (x + side * 1.8, y, radius), (x + side * 2.1, y, radius), radius * .2)
+            # Tread lugs and a hub mark turn with the wheel.
+            for k in range(6):
+                a = (k * 60 - v.b.step * 20 + 8) * pi / 180
+                v.box(p["grey"], x, y + cos(a) * radius, radius + sin(a) * radius - .35, 3.3, .8, .7, bevel=0)
+            a = (90 - v.b.step * 40) * pi / 180
+            v.box(p["white"], x + side * 2.15, y + cos(a) * radius * .36, radius + sin(a) * radius * .36 - .4,
+                  .3, .8, .8, bevel=0)
             v.box(p["team" if y == min(ys) else "shade"], x, y, radius * 2 - .2, 3.8, radius * 2.1, 1.1, taper=(1, .7))
 
 
@@ -78,7 +92,9 @@ def hull(v, p, length, width, z=3.6, top=8.2, nose=6.0, rear=1.0):
 
 
 def gun(t, p, y0, y1, z, r, brake=False, sleeve=True, rise=0.0, x=0.0):
-    at = lambda f: (x, y0 + (y1 - y0) * f, z + rise * f)
+    # A self-propelled gun recoils in its mount; turret guns recoil in the game.
+    kick = (0, 3.2, 1.4)[t.b.fire]
+    at = lambda f: (x, y0 + (y1 - y0) * f - kick, z + rise * f - kick * rise / max(1, y1 - y0))
     t.rod(p["hull"], at(0), at(1), r)
     if sleeve:
         t.rod(p["shade"], at(.12), at(.34), r * 1.35)
@@ -106,14 +122,15 @@ def smoke(t, p, x, y, z):
             t.rod(p["dark"], (side * x, y + i * 1.3, z), (side * (x + 1.6), y + i * 1.3 + .5, z + 1.2), .5)
 
 
-def vehicle(name, scheme, turret=False, rail=False, **spec):
+def vehicle(name, scheme, turret=False, rail=False, fires=False, **spec):
     """Register a ground vehicle drawn in pixel units; turreted ones get their own sheet."""
     def add(build):
         def run(b, m):
             body = Px(b, "body")
             build(body, body.on("turret"), kit(b, m, scheme))
         layers = {"body": ["body"], "turret": ["turret"]} if turret else {"body": ["body"]}
-        defaults = dict(frame=64, shadow=True, layers=layers, turn=140, elevation=9, backdrop="field", append=rail, fill=(1.02, .8))
+        states = [(0, 0), (1, 0), (2, 0)] + ([(0, 1), (0, 2)] if fires else [])
+        defaults = dict(frame=64, shadow=True, states=states, layers=layers, turn=140, elevation=9, backdrop="field", append=rail, fill=(1.02, .8))
         model(name, **dict(defaults, **spec))(run)
         return build
     return add
@@ -260,6 +277,8 @@ def ugv(v, t, p):
     for side in (-1, 1):
         outline = [(-9, 4), (-6, 0), (6, 0), (9, 4), (6, 7), (-6, 7)]
         v.hull(p["track"], [(side * 5.4 + dx, y, z) for dx in (-1.8, 1.8) for y, z in outline], .8)
+        for i in range(6):
+            v.box(p["steel"], side * 5.4, -6 + i * 2.2 + v.b.step * 2.2 / 3, 6.8, 3.9, .7, .5, bevel=0)
         for y in (-5.6, 0, 5.6):
             v.rod(p["iron"], (side * 7, y, 3), (side * 7.6, y, 3), 2.3)
     v.box(p["hull"], 0, 0, 2.6, 8, 15, 4.4, taper=(.9, .85))
@@ -276,7 +295,7 @@ def ugv(v, t, p):
     gun(t, p, 2.5, 13, 9.8, .55, sleeve=False, brake=True)
 
 
-@vehicle("skyranger", "nato", turret=True, elevation=12)
+@vehicle("skyranger", "nato", turret=True, elevation=12, turret_phases=4)
 def skyranger(v, t, p):
     # Skyranger 30: 8x8 carrier, faceted round turret with radar panels and a steeply raised 30 mm.
     wheels_(v, p, (-10.6, -4.4, 3.2, 9.4), 9.2, radius=3.0)
@@ -290,7 +309,10 @@ def skyranger(v, t, p):
             t.box(p["light"], side * 5.4, y, 12.6, 1.0, 3.6, 3.4, rot=(0, -side * 18, side * (y + 1.6) * 7))
     t.box(p["team"], 0, -4.4, 16.2, 4.6, 3.4, .5)
     t.rod(p["dark"], (0, -4.4, 16), (0, -4.4, 19), .5)
-    t.box(p["white"], 0, -4.4, 19, 7, 1.0, 2.6)
+    # The search radar turns: four steps of half a turn.
+    a = t.b.spin * pi / 4
+    t.rod(p["white"], (-cos(a) * 3.5, -4.4 - sin(a) * 3.5, 20.3), (cos(a) * 3.5, -4.4 + sin(a) * 3.5, 20.3), 1.3)
+    t.ball(p["red"] if t.b.spin % 2 else p["iron"], 0, -4.4, 21.8, .8)
     t.box(p["shade"], 0, 2, 12.6, 3.4, 3.8, 3.2)
     gun(t, p, 3, 16, 14.2, .75, rise=8, sleeve=False, brake=True)
 
@@ -307,17 +329,17 @@ def flak_truck(v, t, p):
         v.box(p["lamp"], side * 4.4, 13.4, 5.8, 1.6, .7, 1.2, bevel=0)
         v.box(p["shade"], side * 7, -5.6, 5.6, .9, 15, 2.6)
     v.box(p["team"], 0, 9, 12.8, 9, 4.4, .6)
-    v.box(p["shade"], 0, -5.6, 5.4, 13.6, 15.4, 1)
+    v.box(p["hull"], 0, -5.6, 5.4, 13.6, 15.4, 1)
     t.cyl(p["shade"], 0, -3, 6.4, 3.4, 2.2)
     t.box(p["hull"], 0, -4, 8.6, 6, 5, 3.6)
-    t.box(p["shade"], 0, -1.4, 9.4, 11.4, .7, 4.6)
+    t.box(p["team"], 0, -1.4, 9.4, 11.4, 1.2, 4.6)
     t.box(p["team"], 0, -6, 12.2, 5, 2.6, .5)
     for x in (-4.4, -2.4, 2.4, 4.4):
         t.rod(p["dark"], (x, -2, 11), (x, 9.6, 17), .55)
         t.rod(p["iron"], (x, -2, 11), (x, 2, 13), .9)
 
 
-@vehicle("hv_rail", "stealth", turret=True, rail=True)
+@vehicle("hv_rail", "stealth", turret=True, rail=True, turret_phases=4)
 def rail_tank(v, t, p):
     # Railgun tank: twin double-track pods and two long open rails wrapped in glowing coils.
     for side in (-1, 1):
@@ -325,6 +347,8 @@ def rail_tank(v, t, p):
             outline = [(-6.4, 2.6), (-4, 0), (4, 0), (6.4, 2.6), (4, 5), (-4, 5)]
             v.hull(p["track"], [(side * 8 + dx, y + dy, z) for dx in (-2.2, 2.2) for dy, z in outline], .7)
             v.box(p["hull"], side * 8.4, y, 4.2, 5.6, 11.6, 2.8, taper=(.7, .84))
+            for i in range(5):
+                v.box(p["steel"], side * 8.4, y - 5.2 + i * 2.3 + v.b.step * 2.3 / 3, 4.0, 6.8, .8, .7, bevel=0)
     v.hull(p["hull"], [(x, y, z) for x in (-6.4, 6.4) for y, z in ((-14, 4), (10, 4), (15, 5.6), (6, 9), (-14, 9))])
     for side in (-1, 1):
         v.box(p["lamp"], side * 6.6, -1, 6.4, .5, 14, .9, bevel=0)
@@ -338,6 +362,12 @@ def rail_tank(v, t, p):
     t.box(p["lamp"], 0, 13, 10.8, 1.2, 21, 1.0, bevel=0)
     for y in (7, 13, 19):
         t.box(p["iron"], 0, y, 9.4, 7, 2, 3.8)
+    # A charge runs down the coils towards the muzzle.
+    for k, y in enumerate((7, 13, 19)):
+        lit = (t.b.spin - k) % 4 == 0
+        t.box(p["lamp"] if lit else p["dark"], 0, y, 13.1, 7.4 if lit else 6, 1.2 if lit else .8, .8, bevel=0)
+    spark = 7 + t.b.spin * 4.6
+    t.ball(p["lamp"], 0, spark, 11.6, 1.2)
     fittings(t, p, 13.6, x=2.6, y=-3)
 
 
@@ -359,7 +389,7 @@ def apc(v, t, p):
     v.rod(p["dark"], (0, 0, 14.2), (0, 9, 14.6), .55)
 
 
-@vehicle("arty", "olive", turn=130)
+@vehicle("arty", "olive", turn=130, fires=True)
 def artillery(v, t, p):
     # Self-propelled gun: open-rear casemate with a short fat barrel and a big muzzle brake.
     tracks(v, p, 26, 17, 6, skirt=1.6, segments=2)
@@ -372,7 +402,7 @@ def artillery(v, t, p):
     gun(v, p, 2, 20, 12, 1.25, brake=True, rise=4, sleeve=False)
 
 
-@vehicle("caesar", "nato", turn=115, elevation=11)
+@vehicle("caesar", "nato", turn=115, elevation=11, fires=True)
 def caesar(v, t, p):
     # CAESAR: six-wheeled truck, high cab, bare gun on the rear deck with a long barrel and recoil spade.
     wheels_(v, p, (-9.6, -3, 11), 8.8, radius=3.3)
@@ -394,7 +424,7 @@ def caesar(v, t, p):
     v.rod(p["iron"], (0, -5, 12.6), (0, 7, 15.6), 1.6)
 
 
-@vehicle("krab", "polish", turn=125)
+@vehicle("krab", "polish", turn=125, fires=True)
 def krab(v, t, p):
     # Krab: the huge AS90 turret with a very long 155 mm barrel and muzzle brake.
     tracks(v, p, 28, 18, 7, skirt=2.4, segments=4)
@@ -409,7 +439,7 @@ def krab(v, t, p):
     gun(v, p, 3.4, 27, 12.8, 1.1, brake=True, rise=4)
 
 
-@vehicle("tos", "soviet", turn=128, elevation=13)
+@vehicle("tos", "soviet", turn=128, elevation=13, fires=True)
 def tos(v, t, p):
     # TOS-1A: tank chassis carrying a huge raised box of 24 open rocket tubes.
     tracks(v, p, 28, 18, 6, skirt=2.6, segments=4)
@@ -425,11 +455,13 @@ def tos(v, t, p):
             x, z = -5.3 + i * 2.12, -2.9 + j * 2.9
             v.rod(p["dark"], at(x, 9.5, z), at(x, 10.5, z), 1.02)
             v.rod(p["iron"], at(x, -10.6, z), at(x, -9.8, z), .8)
+            if v.b.fire == 0 or (v.b.fire == 2 and i < 3):
+                v.rod(p["white"], at(x, 10.4, z), at(x, 11.4, z), .75, r2=.2)
     for y in (-7, 5):
         v.hull(p["team"], [at(x, y + dy, z) for x in (-7, 7) for dy in (0, 2) for z in (4.6, 5.2)], .1)
 
 
-@vehicle("hv_mlrs", "desert", turn=125, elevation=13)
+@vehicle("hv_mlrs", "desert", turn=125, elevation=13, fires=True)
 def rocket_battery(v, t, p):
     # HIMARS-style: armoured cab-over truck with a six-tube pod raised on the back.
     wheels_(v, p, (-9.4, -3, 9.6), 8.8, radius=3.4)
@@ -445,6 +477,8 @@ def rocket_battery(v, t, p):
     for x in (-3.9, 0, 3.9):
         for z in (-1.7, 1.8):
             v.rod(p["dark"], at(x, 8.6, z), at(x, 9.5, z), 1.45)
+            if v.b.fire == 0 or (v.b.fire == 2 and x < 0):
+                v.rod(p["white"], at(x, 9.3, z), at(x, 10.8, z), 1.0, r2=.25)
     v.hull(p["team"], [at(x, y, z) for x in (-6.4, 6.4) for y in (-5, -2) for z in (3.8, 4.4)], .1)
 
 
@@ -468,7 +502,7 @@ def mini_drone(v, p, x, y, z, size=3.0, body="dark"):
             v.cyl(p["iron"], x + sx * size * .6, y + sy * size * .6, z + .9, size * .34, .25, segments=10)
 
 
-@vehicle("swarm", "grey", turn=130, elevation=20)
+@vehicle("swarm", "grey", turn=130, elevation=20, fires=True)
 def swarm_carrier(v, t, p):
     # Swarm carrier: long 8x8 with an open honeycomb of launch cells and drones lifting off.
     wheels_(v, p, (-10.8, -4.6, 2.8, 10), 9.2, radius=2.9)
@@ -479,14 +513,16 @@ def swarm_carrier(v, t, p):
         for j in range(5):
             x, y = -4.4 + i * 4.4, -13 + j * 4.2
             v.box(p["dark"], x, y, 10.2, 3.6, 3.4, .35, bevel=0)
-            v.box(p["amber"], x, y, 10.5, 1.0, 1.0, .4, bevel=0)
+            if v.b.fire == 0 or (v.b.fire == 2 and j > 2):
+                v.box(p["amber"], x, y, 10.5, 1.4, 1.4, .6, bevel=0)
     for side in (-1, 1):
         v.box(p["team"], side * 7.4, -4.6, 8.4, .6, 19, 1.8, bevel=0)
-    for x, y, z in ((-4, -9, 17), (3.6, -3, 20), (-1, 2, 24)):
-        mini_drone(v, p, x, y, z, 3.4, "white")
+    hovering = ((-4, -9, 17), (3.6, -3, 20), (-1, 2, 24))[:(3, 0, 1)[v.b.fire]]
+    for i, (x, y, z) in enumerate(hovering):
+        mini_drone(v, p, x, y, z + ((v.b.step + i) % 3) * .7, 3.4, "white")
 
 
-@vehicle("fpvtruck", "desert", turn=128, elevation=15)
+@vehicle("fpvtruck", "desert", turn=128, elevation=15, fires=True)
 def fpv_truck(v, t, p):
     # FPV truck: light 4x4 pickup with a tubular rack of ready FPV drones and a video mast.
     wheels_(v, p, (-8, 8.4), 8.6, radius=3.3)
@@ -500,15 +536,15 @@ def fpv_truck(v, t, p):
         for y in (-13, -1.6):
             v.rod(p["dark"], (side * 6, y, 8), (side * 6, y, 15), .45)
         v.rod(p["dark"], (side * 6, -13, 15), (side * 6, -1.6, 15), .45)
-    for y in (-10.4, -4.4):
-        mini_drone(v, p, -2.8, y, 14.6, 4.0)
-        mini_drone(v, p, 3.2, y, 14.6, 4.0)
+    rack = [(x, y) for y in (-10.4, -4.4) for x in (-2.8, 3.2)]
+    for x, y in rack[:(4, 0, 2)[v.b.fire]]:
+        mini_drone(v, p, x, y, 14.6, 4.0)
     v.box(p["team"], 0, -13.4, 8.6, 12, .8, 2)
     v.rod(p["steel"], (-4.6, -1, 8), (-4.6, -1, 25), .35)
     v.box(p["white"], -4.6, -1, 23, 2.6, .8, 2.6)
 
 
-@vehicle("lancet", "olive", turn=122, elevation=14)
+@vehicle("lancet", "olive", turn=122, elevation=14, fires=True)
 def lancet_truck(v, t, p):
     # Lancet launcher: truck with a long inclined catapult rail and the X-winged munition sitting on it.
     wheels_(v, p, (-9.6, -3.4, 9.6), 8.6, radius=3.1)
@@ -520,13 +556,15 @@ def lancet_truck(v, t, p):
         v.rod(p["iron"], (side * 2, -15, at(-15)), (side * 2, 8, at(8)), .7)
     for y in (-8, 2):
         v.rod(p["dark"], (0, y, 8), (0, y, at(y)), .9)
-    body = lambda y, dz=2.2: (0, y, at(y) + dz)
-    v.rod(p["white"], body(-10), body(3), 1.5)
-    v.ball(p["glass"], 0, 3.6, at(3.6) + 2.2, 1.5)
-    for y, span in ((-8.6, 6.4), (-.6, 6.4)):
-        for sx in (-1, 1):
-            for sz in (-.6, 1):
-                v.rod(p["light"], body(y), (sx * span, y - 1.6, at(y) + 2.2 + sz * span * .55), .55, segments=4)
+    if v.b.fire != 1:
+        slide = -5 if v.b.fire == 2 else 0
+        body = lambda y, dz=2.2: (0, y + slide, at(y + slide) + dz)
+        v.rod(p["white"], body(-10), body(3), 1.5)
+        v.ball(p["glass"], 0, 3.6 + slide, at(3.6 + slide) + 2.2, 1.5)
+        for y, span in ((-8.6, 6.4), (-.6, 6.4)):
+            for sx in (-1, 1):
+                for sz in (-.6, 1):
+                    v.rod(p["light"], body(y), (sx * span, y + slide - 1.6, at(y + slide) + 2.2 + sz * span * .55), .55, segments=4)
     v.box(p["team"], 0, -14.6, 6.4, 13.2, 1.2, 2)
 
 
@@ -545,10 +583,11 @@ def auto_harvester(v, t, p):
     v.box(p["glass"], 0, 12, 9, 7, .6, 1.8, bevel=0)
     v.cyl(p["iron"], -3, 9, 12, 1.0, 1.4)
     v.cyl(p["amber"], -3, 9, 13.4, .9, 1.0)
-    v.rod(p["iron"], (-10, 16.4, 4), (10, 16.4, 4), 3.0, segments=14)
+    v.rod(p["team"], (-10, 16.4, 4), (10, 16.4, 4), 3.0, segments=14)
     for x in range(-9, 10, 3):
         for a in range(0, 360, 60):
-            dy, dz = cos(a * pi / 180 + x) * 4.1, sin(a * pi / 180 + x) * 4.1
+            turn = (a - v.b.step * 20) * pi / 180 + x
+            dy, dz = cos(turn) * 4.1, sin(turn) * 4.1
             v.rod(p["steel"], (x, 16.4, 4), (x, 16.4 + dy, 4 + dz), .55, r2=.15, segments=6)
     for side in (-1, 1):
         v.box(p["hull"], side * 10.8, 14, 2.6, 1.4, 8, 5.4)
@@ -568,9 +607,11 @@ def jammer_truck(v, t, p):
             v.box(p["dark"], side * 6.9, y, 8, .4, 3.4, 4.4, bevel=0)
             v.box(p["lamp"], side * 7.1, y, 11, .3, 1, .6, bevel=0)
     v.rod(p["steel"], (0, -4, 14), (0, -4, 29), .8)
-    for x in (-5.4, 0, 5.4):
-        v.box(p["white"], x, -3.6, 23 if x == 0 else 21, 3.6, 1.2, 7.4)
-    v.rod(p["steel"], (-5.4, -4, 24), (5.4, -4, 24), .4)
+    # The turning antenna array on the mast is a game overlay (motion.py); the cameo has fixed panels.
+    if v.b.portrait:
+        for x in (-5.4, 0, 5.4):
+            v.box(p["white"], x, -3.6, 23 if x == 0 else 21, 3.6, 1.2, 7.4)
+        v.rod(p["steel"], (-5.4, -4, 24), (5.4, -4, 24), .4)
     v.ball(p["red"], 0, -4, 31.4, .9)
     for x in (-5.6, 5.6):
         v.rod(p["dark"], (x, -13.4, 14), (x * 1.2, -15.4, 27), .25, segments=6)

@@ -29,4 +29,3 @@ dotnet build OpenRA.Mods.Ezd/OpenRA.Mods.Ezd.csproj -c Release --source "$cache/
 	-p:EzdUseBuiltEngine=true -p:BaseIntermediateOutputPath=obj/ezd-offline/ \
 	-p:UseSharedCompilation=false --nologo
 ./utility.sh --test-homelands
-./utility.sh --test-commander

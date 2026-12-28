@@ -9,8 +9,8 @@ from pathlib import Path
 
 maps = Path(__file__).parent.parent / "mods" / "ezd" / "maps"
 name = sys.argv[1] if len(sys.argv) > 1 else "europe"
-if name not in ("europe", "central-europe"):
-    sys.exit("Choose europe or central-europe")
+if name not in ("europe", "central-europe", "world"):
+    sys.exit("Choose europe, central-europe or world")
 ticks = int(sys.argv[2]) if len(sys.argv) > 2 else 3000
 out = maps / f"zz-test-{name}"
 shutil.rmtree(out, ignore_errors=True)
@@ -31,10 +31,11 @@ for i, bot in zip(chosen, bots):
     enemies = ", ".join(b for b in bots if b != bot) + ", Creeps, Multi0"
     players.append(f"\tPlayerReference@{bot}:\n\t\tName: {bot}\n\t\tBot: normal\n\t\tFaction: {faction}\n\t\tEnemies: {enemies}\n")
     actors.append(f"\tBotMcv{i}: mcv\n\t\tOwner: {bot}\n\t\tLocation: {at}\n")
-if len(starts) not in (4, 10):
+if len(starts) not in (4, 8, 10):
     sys.exit("Unexpected spawn count")
 text = text.replace("Name: Multi0\n", "Name: Multi0\n\t\tLockSpawn: True\n\t\tSpawn: 1\n", 1)
-text = text.replace("Faction: Random\n\t\tEnemies: Creeps", f"Faction: {homelands[0]}\n\t\tLockFaction: True\n\t\tEnemies: Creeps, {', '.join(bots)}", 1)
+text = re.sub(r"Faction: \w+\n(?:\t\tLockFaction: True\n)?\t\tEnemies: Creeps\n",
+              f"Faction: {homelands[0]}\n\t\tLockFaction: True\n\t\tEnemies: Creeps, {', '.join(bots)}\n", text, count=1)
 text = text.replace("Title: ", "Title: TEST ").replace("Actors:\n", "".join(players) + "\nActors:\n" + "".join(actors))
 if "Rules: rules.yaml" not in text:
     text += "\nRules: rules.yaml\n"

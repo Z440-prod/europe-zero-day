@@ -1,4 +1,4 @@
-"""Jointed soldiers. One skeleton drives the small sprites (stockier, to read at 15 pixels) and the cameo portraits."""
+"""Jointed soldiers for the cameo portraits."""
 from math import cos, pi, sin
 
 from mathutils import Vector
@@ -156,19 +156,8 @@ def soldier(b, m, kind, at=(0, 0), pose="stand", phase=0.0, chunk=1.0, height=1.
         b.torus(p["steel"], .04, .016, w(-.13, lean + .245, hip + .41), rot=(90, 0, 0), arc=280)
 
 
-def muzzle_flash(b, m, at):
-    glow = m("flash", (255, 190, 70), glow=4.0)
-    b.ball(glow, .05, at, scale=(.8, 2.2, .8), rough=.6, seed=2)
-
-
 def troop(name, spots, **spec):
-    def build(b, m, pose="stand", phase=0.0, chunk=1.42, height=1.2, fire=0):
-        for i, (x, y) in enumerate(spots):
-            stance = "aim" if pose == "shoot" else pose
-            soldier(b, m, name, (x, y), stance, phase + i * 2.1, chunk, height)
-            if pose == "shoot" and fire % 2 == i % 2 and name not in ("e6", "operator"):
-                muzzle_flash(b, m, (x + .02 * chunk, y + (.66 if name != "e3" else .5), (.72 if name != "e3" else .80) * height))
-
+    """Register a soldier's portrait; the game sprites are drawn by infantry.py."""
     def portrait(b, m):
         if name == "e1":
             soldier(b, m, "e1", (0, 0), "aim", chunk=1.05, tag=False)
@@ -180,9 +169,9 @@ def troop(name, spots, **spec):
         else:
             soldier(b, m, name, (0, 0), "stand", chunk=1.08, tag=False)
 
-    defaults = dict(frame=40, shadow=True, infantry=True, layers={"body": ["body"]}, turn=108, elevation=2, lens=85,
-                    backdrop="forest", crop=(.38, 1.0), portrait=portrait)
-    model(name, **dict(defaults, **spec))(build)
+    defaults = dict(frame=40, shadow=True, infantry=True, turn=108, elevation=2, lens=85,
+                    backdrop="forest", crop=(.38, 1.0))
+    model(name, **dict(defaults, **spec))(portrait)
 
 
 troop("e1", ((.01, .19), (-.25, -.13), (.25, -.1)))

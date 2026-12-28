@@ -1,0 +1,386 @@
+# Written by tools/art/sequences.py and landmarks.py.
+
+ezabrams:
+	idle:
+		Filename: ezabrams.png
+		Start: 0
+		Length: 1
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ezabrams.png
+		Start: 0
+		Length: 3
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	turret:
+		Filename: ezabrams-turret.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	die:
+		Filename: ezwreck.png
+		Frames: 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+		Length: 40
+		Tick: 140
+		Facings: 1
+		ZOffset: -511
+	icon:
+		Filename: ezabramsicon.png
+
+ez99a:
+	idle:
+		Filename: ez99a.png
+		Start: 0
+		Length: 1
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ez99a.png
+		Start: 0
+		Length: 3
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	turret:
+		Filename: ez99a-turret.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	die:
+		Filename: ezwreck.png
+		Frames: 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+		Length: 40
+		Tick: 140
+		Facings: 1
+		ZOffset: -511
+	icon:
+		Filename: ez99aicon.png
+
+ezarjun:
+	idle:
+		Filename: ezarjun.png
+		Start: 0
+		Length: 1
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ezarjun.png
+		Start: 0
+		Length: 3
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	turret:
+		Filename: ezarjun-turret.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	die:
+		Filename: ezwreck.png
+		Frames: 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+		Length: 40
+		Tick: 140
+		Facings: 1
+		ZOffset: -511
+	icon:
+		Filename: ezarjunicon.png
+
+eztype10:
+	idle:
+		Filename: eztype10.png
+		Start: 0
+		Length: 1
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: eztype10.png
+		Start: 0
+		Length: 3
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	turret:
+		Filename: eztype10-turret.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	die:
+		Filename: ezwreck.png
+		Frames: 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+		Length: 40
+		Tick: 140
+		Facings: 1
+		ZOffset: -511
+	icon:
+		Filename: eztype10icon.png
+
+ezguarani:
+	idle:
+		Filename: ezguarani.png
+		Start: 0
+		Length: 1
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ezguarani.png
+		Start: 0
+		Length: 3
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	turret:
+		Filename: ezguarani-turret.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: minigun.shp
+		Length: 6
+		Facings: 8
+	die:
+		Filename: ezwreck.png
+		Frames: 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+		Length: 40
+		Tick: 140
+		Facings: 1
+		ZOffset: -511
+	icon:
+		Filename: ezguaraniicon.png
+
+ezbrahmos:
+	idle:
+		Filename: ezbrahmos.png
+		Start: 0
+		Length: 1
+		Stride: 5
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ezbrahmos.png
+		Start: 0
+		Length: 3
+		Stride: 5
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	fire:
+		Filename: ezbrahmos.png
+		Start: 3
+		Length: 2
+		Stride: 5
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 4000
+	die:
+		Filename: ezwreck.png
+		Frames: 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+		Length: 40
+		Tick: 140
+		Facings: 1
+		ZOffset: -511
+	icon:
+		Filename: ezbrahmosicon.png
+
+ezreaper:
+	idle:
+		Filename: ezreaper.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 50
+	icon:
+		Filename: ezreapericon.png
+
+ezwingswarm:
+	idle:
+		Filename: ezwingswarm.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 120
+	icon:
+		Filename: ezwingswarmicon.png
+
+eztucano:
+	idle:
+		Filename: eztucano.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 50
+	icon:
+		Filename: eztucanoicon.png
+
+ezchinook:
+	idle:
+		Filename: ezchinook.png
+		Start: 0
+		Length: 2
+		Stride: 2
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 160
+	rotor:
+		Filename: ezrotorl.png
+		Start: 0
+		Length: 4
+	slow-rotor:
+		Filename: ezrotorl.png
+		Start: 4
+		Length: 8
+	rotor2:
+		Filename: ezrotorl.png
+		Start: 0
+		Length: 4
+	slow-rotor2:
+		Filename: ezrotorl.png
+		Start: 4
+		Length: 8
+	icon:
+		Filename: ezchinookicon.png
+
+ezaegis:
+	idle:
+		Filename: ezaegis.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 220
+	turret:
+		Filename: ezaegisturret.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	icon:
+		Filename: ezaegisicon.png
+
+eznational:
+	bomber:
+		Filename: ezbombericon.png
+	ballistic:
+		Filename: ezballisticicon.png
+	airdrop:
+		Filename: ezairdropicon.png
+	shield:
+		Filename: ezshieldicon.png
+	ambush:
+		Filename: ezambushicon.png
+
+ezlm_liberty:
+	Defaults:
+		Filename: ezlm_liberty.png
+		Length: 8
+		Tick: 140
+		Offset: 28,-36,0
+	idle:
+		Start: 0
+	damaged-idle:
+		Start: 8
+
+ezlm_forbiddencity:
+	Defaults:
+		Filename: ezlm_forbiddencity.png
+		Length: 8
+		Tick: 140
+		Offset: 8,3,0
+		ZOffset: 600
+	idle:
+		Start: 0
+	damaged-idle:
+		Start: 8
+
+ezlm_berlaymont:
+	Defaults:
+		Filename: ezlm_berlaymont.png
+		Length: 8
+		Tick: 140
+		Offset: 19,-21,0
+		ZOffset: 600
+	idle:
+		Start: 0
+	damaged-idle:
+		Start: 8
+
+ezlm_tajmahal:
+	Defaults:
+		Filename: ezlm_tajmahal.png
+		Length: 8
+		Tick: 140
+		Offset: 25,-20,0
+		ZOffset: 1100
+	idle:
+		Start: 0
+	damaged-idle:
+		Start: 8
+
+ezlm_tokyotower:
+	Defaults:
+		Filename: ezlm_tokyotower.png
+		Length: 8
+		Tick: 140
+		Offset: 34,-54,0
+	idle:
+		Start: 0
+	damaged-idle:
+		Start: 8
+
+ezlm_redeemer:
+	Defaults:
+		Filename: ezlm_redeemer.png
+		Length: 8
+		Tick: 140
+		Offset: 20,-24,0
+	idle:
+		Start: 0
+	damaged-idle:
+		Start: 8

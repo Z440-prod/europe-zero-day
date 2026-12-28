@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Commander powers, doctrines, research, national powers and economy in a running game. Exits non-zero on failure.
+"""The scan, strikes, national powers and economy in a running game. Exits non-zero on failure.
 
 The script itself is OpenRA.Mods.Ezd/Traits/PowerTest.cs; this builds its test map and runs it.
 """
@@ -10,8 +10,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WIDTH, HEIGHT = 176, 128
-COUNTRIES = ["england", "france", "germany", "italy", "spain", "poland", "ukraine", "russia", "turkey", "sweden"]
+COUNTRIES = ["england", "france", "germany", "italy", "spain", "poland", "ukraine", "russia", "turkey", "sweden",
+             "usa", "china", "eu", "india", "japan", "brazil"]
+WIDTH, HEIGHT = 6 + 17 * len(COUNTRIES), 128
 # The hero's ore field, and the harbour under Italy's base.
 ORE = (range(4, 16), range(82, 92))
 out = ROOT / "mods/ezd/maps/zz-test-power"
@@ -49,7 +50,7 @@ for j in range(12):
 place("f_fact", "fact", "Foe", 168, 50)
 
 shutil.rmtree(out, ignore_errors=True)
-text = combat_map(out, "Powers")
+text = combat_map(out, "Powers").replace("MapSize: 176,", f"MapSize: {WIDTH},").replace("Bounds: 1,1,174,", f"Bounds: 1,1,{WIDTH - 2},")
 terrain(out, WIDTH, HEIGHT)
 data = bytearray((out / "map.bin").read_bytes())
 for x in range(harbour - 1, harbour + 14):
@@ -77,7 +78,8 @@ overrides = {
                "ParatroopersPower@EZELITE"],
     "FACT": ["AirstrikePower@EZSTORMSHADOW", "AirstrikePower@EZFRENCHCRUISE", "SpawnActorPower@EZSURGE",
              "ProduceActorPower@EZLANDING", "ParatroopersPower@EZAIRLIFT", "ProduceActorPower@EZMOBILISE",
-             "AirstrikePower@EZRAID", "SpawnActorPower@EZPATROL"],
+             "AirstrikePower@EZRAID", "SpawnActorPower@EZPATROL", "AirstrikePower@EZBOMBER", "NukePower@EZBALLISTIC",
+             "ParatroopersPower@EZAIRDROP", "SpawnActorPower@EZSHIELD", "ParatroopersPower@EZAMBUSH"],
     "ezcycmd": ["SpawnActorPower@EZBLACKOUT", "CyberPower@LOCKDOWN"],
 }
 fast = "".join(f"{actor}:\n" + "".join(f"\t{trait}:\n\t\tChargeInterval: 25\n" for trait in traits)

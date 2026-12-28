@@ -1,0 +1,53 @@
+# Animation only, for the stock units the mod keeps and the cyber overlay. Sprites come from tools/art.
+
+# Wheels turn and dust follows; the wreck is the burning husk that the game already leaves.
+^EzStockWheels:
+	WithMoveAnimation:
+	LeavesTrails@DUST:
+		Image: ezdust
+		Type: CenterPosition
+		TerrainTypes: Clear, Rough, Beach, Ore, Gems
+		Offsets: -520,0,0
+		MovingInterval: 5
+		SpawnAtLastPosition: false
+
+HARV:
+	Inherits@WHEELS: ^EzStockWheels
+
+MCV:
+	Inherits@WHEELS: ^EzStockWheels
+
+# Flooded with traffic: packets stream into the building while it is out of service.
+^EzDdosOverlay:
+	WithIdleOverlay@DDOSFX:
+		RequiresCondition: ez-ddos
+		Image: ezfx
+		Sequence: ddos
+		Palette: effect
+
+DOME:
+	Inherits@DDOSFX: ^EzDdosOverlay
+
+FACT:
+	Inherits@DDOSFX: ^EzDdosOverlay
+
+IRON:
+	Inherits@DDOSFX: ^EzDdosOverlay
+
+MSLO:
+	Inherits@DDOSFX: ^EzDdosOverlay
+
+PDOX:
+	Inherits@DDOSFX: ^EzDdosOverlay
+
+EZHVBMB:
+	Inherits@DDOSFX: ^EzDdosOverlay
+
+EZHVCMS:
+	Inherits@DDOSFX: ^EzDdosOverlay
+
+EZHVHSM:
+	Inherits@DDOSFX: ^EzDdosOverlay
+
+ezcycmd:
+	Inherits@DDOSFX: ^EzDdosOverlay

@@ -32,7 +32,6 @@ if [[ "$engine_cached" == true && -f "$ENGINE_DIRECTORY/VERSION" &&
 else
 	make
 	./utility.sh --test-homelands
-	./utility.sh --test-commander
 fi
 
 if [[ -f ra-quickinstall.zip ]]; then

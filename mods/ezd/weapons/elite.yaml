@@ -1,0 +1,369 @@
+# Weapons of the national defences, elite units and soldiers in rules/elite.yaml.
+
+# Defences
+EzSkySabreMissile:
+	Inherits: EzhvLongSam
+	ReloadDelay: 65
+	Range: 14c0
+	MinRange: 2c0
+	Report: ezmissile.wav
+	Projectile: Missile
+		RangeLimit: 19c0
+
+EzFortressShell:
+	Inherits: 155mm
+	Range: 15c0
+	MinRange: 5c0
+	ReloadDelay: 95
+	Projectile: Bullet
+		Speed: 230
+		Inaccuracy: 0c768
+	Warhead@1Dam: SpreadDamage
+		Damage: 25000
+		Versus:
+			Light: 70
+			Heavy: 60
+
+EzRailTurretShot:
+	Inherits: EzhvRailShot
+	Range: 8c512
+	ReloadDelay: 75
+	Report: ezlaser.wav
+
+EzRapid76Ground:
+	Inherits: EzSmoothbore
+	Range: 8c0
+	ReloadDelay: 26
+	Warhead@1Dam: SpreadDamage
+		Spread: 192
+		Damage: 5800
+		Versus:
+			None: 60
+			Light: 110
+			Heavy: 90
+
+EzRapid76Air:
+	Inherits: ^AACannon
+	Range: 9c0
+	ReloadDelay: 26
+	Report: eztank1.wav, eztank2.wav
+	Warhead@1Dam: SpreadDamage
+		Damage: 4200
+
+EzBunkerMortar:
+	Inherits: ^Artillery
+	Range: 10c0
+	MinRange: 2c512
+	ReloadDelay: 110
+	Burst: 3
+	BurstDelays: 12
+	Report: ezhowitzer.wav
+	Projectile: Bullet
+		LaunchAngle: 110
+		Inaccuracy: 0c900
+	Warhead@1Dam: SpreadDamage
+		Damage: 9000
+		Versus:
+			None: 100
+			Heavy: 35
+	Warhead@3Eff: CreateEffect
+		ImpactSounds: ezboommed.wav
+
+EzPilicaGun:
+	Inherits: ^AACannon
+	Range: 8c512
+	ReloadDelay: 8
+	Burst: 2
+	BurstDelays: 2
+	Report: ezautocannon.wav
+	Warhead@1Dam: SpreadDamage
+		Damage: 750
+
+EzPilicaMissile:
+	Inherits: Nike
+	Range: 9c512
+	ReloadDelay: 70
+	Warhead@1Dam: SpreadDamage
+		Damage: 5000
+
+EzPantsirMissile:
+	Inherits: Nike
+	Range: 11c0
+	ReloadDelay: 60
+	Burst: 2
+	BurstDelays: 8
+	Projectile: Missile
+		Speed: 480
+		RangeLimit: 15c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 5500
+
+EzPantsirGun:
+	Inherits: EzAutocannon
+	Range: 6c512
+	ReloadDelay: 30
+	Burst: 4
+	BurstDelays: 3
+
+# Programmable shells burst in front of the target: the best answer to drones.
+EzKorkutAir:
+	Inherits: ^AACannon
+	Range: 9c512
+	ReloadDelay: 8
+	Report: ezautocannon.wav
+	Warhead@1Dam: SpreadDamage
+		Spread: 512
+		Damage: 1300
+	Warhead@3Drone: SpreadDamage
+		Spread: 512
+		Damage: 1500
+		ValidTargets: Drone
+
+EzKorkutGround:
+	Inherits: EzAutocannon
+	Range: 7c0
+	Warhead@1Dam: SpreadDamage
+		Spread: 341
+		Damage: 1900
+		Versus:
+			None: 150
+			Light: 80
+			Heavy: 15
+
+# Jammable, like every missile. The second warhead is for hulls.
+EzCoastMissile:
+	Inherits: ^AntiGroundMissile
+	ValidTargets: Water, WaterActor, GroundActor
+	ReloadDelay: 160
+	Range: 18c0
+	MinRange: 4c0
+	Burst: 2
+	BurstDelays: 20
+	Report: ezmissile.wav
+	Projectile: Missile
+		Speed: 340
+		CruiseAltitude: 1c0
+		HorizontalRateOfTurn: 40
+		RangeLimit: 26c0
+		Image: MISSILE
+		TrailImage: smokey
+	Warhead@1Dam: SpreadDamage
+		Spread: 341
+		Damage: 15000
+		Versus:
+			None: 20
+			Light: 80
+			Heavy: 60
+	Warhead@5Hull: SpreadDamage
+		Spread: 256
+		Damage: 14000
+		ValidTargets: Ship
+		DamageTypes: ExplosionDeath
+	Warhead@3Eff: CreateEffect
+		Explosions: artillery_explosion
+		ImpactSounds: ezboommed.wav
+
+# Elite units
+EzLongbowGun:
+	Inherits: EzAutocannon
+	Range: 6c0
+	ReloadDelay: 30
+	Burst: 4
+
+EzLongbowMissile:
+	Inherits: HellfireAG
+	Range: 7c512
+	ReloadDelay: 36
+	Projectile: Missile
+		RangeLimit: 11c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 8000
+
+EzLeclercGun:
+	Inherits: EzSmoothbore
+	ReloadDelay: 30
+	Warhead@1Dam: SpreadDamage
+		Damage: 9000
+
+Ez130mm:
+	Inherits: EzSmoothbore
+	Range: 6c0
+	ReloadDelay: 78
+	Warhead@1Dam: SpreadDamage
+		Spread: 213
+		Damage: 27000
+		Versus:
+			Light: 100
+
+EzArieteGun:
+	Inherits: EzSmoothbore
+	ReloadDelay: 37
+	Warhead@1Dam: SpreadDamage
+		Damage: 9750
+
+EzLongGun:
+	Inherits: EzSmoothbore
+	Range: 7c512
+	ReloadDelay: 46
+	Warhead@1Dam: SpreadDamage
+		Damage: 13000
+
+EzK2Gun:
+	Inherits: EzSmoothbore
+	ReloadDelay: 42
+	Warhead@1Dam: SpreadDamage
+		Damage: 12000
+
+EzK2AirShell:
+	Inherits: StingerAA
+	Range: 8c0
+	ReloadDelay: 60
+	Report: ezmissile.wav
+	Projectile: Missile
+		Speed: 480
+		RangeLimit: 11c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 4500
+
+EzArmataGun:
+	Inherits: EzSmoothbore
+	ReloadDelay: 44
+	Warhead@1Dam: SpreadDamage
+		Damage: 12500
+
+EzStrvGun:
+	Inherits: EzSmoothbore
+	ReloadDelay: 50
+	Warhead@1Dam: SpreadDamage
+		Damage: 11000
+
+EzNeptuneMissile:
+	Inherits: EzhvRocketSalvo
+	ReloadDelay: 330
+	Range: 22c0
+	MinRange: 8c0
+	Burst: 1
+	Report: ezmissile.wav
+	Projectile: Missile
+		Speed: 400
+		Inaccuracy: 0c256
+		CruiseAltitude: 2c0
+		RangeLimit: 32c0
+	Warhead@1Dam: SpreadDamage
+		Spread: 512
+		Damage: 62000
+		Versus:
+			None: 40
+			Wood: 80
+			Light: 80
+			Heavy: 60
+			Concrete: 70
+	Warhead@5Hull: SpreadDamage
+		Spread: 256
+		Damage: 55000
+		ValidTargets: Ship
+		DamageTypes: ExplosionDeath
+	Warhead@3Eff: CreateEffect
+		Explosions: building
+		ImpactSounds: ezboombig.wav
+
+EzKizilelmaAir:
+	Inherits: EzhvAirMissile
+	Range: 9c0
+
+EzKizilelmaGround:
+	Inherits: EzhvStandoffMissile
+	Warhead@1Dam: SpreadDamage
+		Damage: 7500
+
+# Soldiers
+EzMarineRifle:
+	Inherits: EzRifleBurst
+	ReloadDelay: 24
+	Warhead@1Dam: SpreadDamage
+		Damage: 1500
+
+EzLegionRifle:
+	Inherits: EzRifleBurst
+	Warhead@1Dam: SpreadDamage
+		Damage: 1150
+
+EzPanzerfaust:
+	Inherits: EzATGM
+	Range: 5c0
+	ReloadDelay: 90
+	InvalidTargets: Infantry
+
+EzTeamMortar:
+	Inherits: ^Artillery
+	Range: 9c0
+	MinRange: 2c512
+	ReloadDelay: 80
+	Report: ezhowitzer.wav
+	Projectile: Bullet
+		LaunchAngle: 110
+		Inaccuracy: 0c800
+	Warhead@1Dam: SpreadDamage
+		Damage: 9000
+		Versus:
+			None: 100
+			Wood: 60
+			Heavy: 30
+	Warhead@3Eff: CreateEffect
+		ImpactSounds: ezboomsmall.wav
+
+EzGromMissile:
+	Inherits: RedEye
+	Range: 9c512
+	Report: ezatgm.wav
+	Projectile: Missile
+		Speed: 440
+		RangeLimit: 13c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 5000
+
+EzStugnaMissile:
+	Inherits: EzATGM
+	Range: 9c0
+	ReloadDelay: 95
+	Projectile: Missile
+		RangeLimit: 13c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 14000
+
+EzShmelRocket:
+	Inherits: ^FireWeapon
+	Range: 5c512
+	MinRange: 1c0
+	ReloadDelay: 115
+	Report: ezatgm.wav
+	Projectile: Bullet
+		Speed: 340
+		Image: DRAGON
+		TrailImage: smokey
+		Blockable: false
+	Warhead@1Dam: SpreadDamage
+		Spread: 426
+		Damage: 15000
+		Versus:
+			None: 90
+			Wood: 90
+			Concrete: 60
+			Heavy: 12
+	Warhead@3Eff: CreateEffect
+		ImpactSounds: ezboomsmall.wav
+
+EzSilencedSmg:
+	Inherits: EzRifleBurst
+	Range: 4c512
+	Report: silppk.aud
+	Warhead@1Dam: SpreadDamage
+		Damage: 1900
+
+EzRangerRifle:
+	Inherits: EzMarksman
+	Range: 9c512
+	ReloadDelay: 75
+	Report: ezsniper.wav
+	Warhead@1Dam: SpreadDamage
+		Damage: 12000

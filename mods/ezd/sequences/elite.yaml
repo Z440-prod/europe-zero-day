@@ -1,0 +1,1847 @@
+# Written by tools/art/elite.py.
+
+ezmarine:
+	Inherits: e1
+	stand:
+		Filename: ezmarine.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	run:
+		Filename: ezmarine.png
+		Start: 8
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 80
+	shoot:
+		Filename: ezmarine.png
+		Start: 56
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 70
+	prone-stand:
+		Filename: ezmarine.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-run:
+		Filename: ezmarine.png
+		Start: 112
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 130
+	prone-shoot:
+		Filename: ezmarine.png
+		Start: 144
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 80
+	liedown:
+		Filename: ezmarine.png
+		Start: 176
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	standup:
+		Filename: ezmarine.png
+		Start: 192
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	parachute:
+		Filename: ezmarine.png
+		Start: 208
+		Length: 1
+		Stride: 1
+		Facings: 1
+	idle1:
+		Filename: ezmarine.png
+		Start: 209
+		Length: 10
+		Stride: 10
+		Facings: 1
+		Tick: 160
+	idle2:
+		Filename: ezmarine.png
+		Start: 219
+		Length: 12
+		Stride: 12
+		Facings: 1
+		Tick: 140
+	die1:
+		Filename: ezmarine.png
+		Start: 231
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die2:
+		Filename: ezmarine.png
+		Start: 240
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die3:
+		Filename: ezmarine.png
+		Start: 249
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die4:
+		Filename: ezmarine.png
+		Start: 258
+		Length: 11
+		Stride: 11
+		Facings: 1
+		Tick: 80
+	die5:
+		Filename: ezmarine.png
+		Start: 269
+		Length: 14
+		Stride: 14
+		Facings: 1
+		Tick: 90
+	stand2:
+		Filename: ezmarine.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-stand2:
+		Filename: ezmarine.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	icon:
+		Filename: ezmarineicon.png
+
+ezlegion:
+	Inherits: e1
+	stand:
+		Filename: ezlegion.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	run:
+		Filename: ezlegion.png
+		Start: 8
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 80
+	shoot:
+		Filename: ezlegion.png
+		Start: 56
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 70
+	prone-stand:
+		Filename: ezlegion.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-run:
+		Filename: ezlegion.png
+		Start: 112
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 130
+	prone-shoot:
+		Filename: ezlegion.png
+		Start: 144
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 80
+	liedown:
+		Filename: ezlegion.png
+		Start: 176
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	standup:
+		Filename: ezlegion.png
+		Start: 192
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	parachute:
+		Filename: ezlegion.png
+		Start: 208
+		Length: 1
+		Stride: 1
+		Facings: 1
+	idle1:
+		Filename: ezlegion.png
+		Start: 209
+		Length: 10
+		Stride: 10
+		Facings: 1
+		Tick: 160
+	idle2:
+		Filename: ezlegion.png
+		Start: 219
+		Length: 12
+		Stride: 12
+		Facings: 1
+		Tick: 140
+	die1:
+		Filename: ezlegion.png
+		Start: 231
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die2:
+		Filename: ezlegion.png
+		Start: 240
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die3:
+		Filename: ezlegion.png
+		Start: 249
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die4:
+		Filename: ezlegion.png
+		Start: 258
+		Length: 11
+		Stride: 11
+		Facings: 1
+		Tick: 80
+	die5:
+		Filename: ezlegion.png
+		Start: 269
+		Length: 14
+		Stride: 14
+		Facings: 1
+		Tick: 90
+	stand2:
+		Filename: ezlegion.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-stand2:
+		Filename: ezlegion.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	icon:
+		Filename: ezlegionicon.png
+
+ezpzgren:
+	Inherits: e1
+	stand:
+		Filename: ezpzgren.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	run:
+		Filename: ezpzgren.png
+		Start: 8
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 80
+	shoot:
+		Filename: ezpzgren.png
+		Start: 56
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 70
+	prone-stand:
+		Filename: ezpzgren.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-run:
+		Filename: ezpzgren.png
+		Start: 112
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 130
+	prone-shoot:
+		Filename: ezpzgren.png
+		Start: 144
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 80
+	liedown:
+		Filename: ezpzgren.png
+		Start: 176
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	standup:
+		Filename: ezpzgren.png
+		Start: 192
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	parachute:
+		Filename: ezpzgren.png
+		Start: 208
+		Length: 1
+		Stride: 1
+		Facings: 1
+	idle1:
+		Filename: ezpzgren.png
+		Start: 209
+		Length: 10
+		Stride: 10
+		Facings: 1
+		Tick: 160
+	idle2:
+		Filename: ezpzgren.png
+		Start: 219
+		Length: 12
+		Stride: 12
+		Facings: 1
+		Tick: 140
+	die1:
+		Filename: ezpzgren.png
+		Start: 231
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die2:
+		Filename: ezpzgren.png
+		Start: 240
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die3:
+		Filename: ezpzgren.png
+		Start: 249
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die4:
+		Filename: ezpzgren.png
+		Start: 258
+		Length: 11
+		Stride: 11
+		Facings: 1
+		Tick: 80
+	die5:
+		Filename: ezpzgren.png
+		Start: 269
+		Length: 14
+		Stride: 14
+		Facings: 1
+		Tick: 90
+	stand2:
+		Filename: ezpzgren.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-stand2:
+		Filename: ezpzgren.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	icon:
+		Filename: ezpzgrenicon.png
+
+ezbersag:
+	Inherits: e1
+	stand:
+		Filename: ezbersag.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	run:
+		Filename: ezbersag.png
+		Start: 8
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 80
+	shoot:
+		Filename: ezbersag.png
+		Start: 56
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 70
+	prone-stand:
+		Filename: ezbersag.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-run:
+		Filename: ezbersag.png
+		Start: 112
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 130
+	prone-shoot:
+		Filename: ezbersag.png
+		Start: 144
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 80
+	liedown:
+		Filename: ezbersag.png
+		Start: 176
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	standup:
+		Filename: ezbersag.png
+		Start: 192
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	parachute:
+		Filename: ezbersag.png
+		Start: 208
+		Length: 1
+		Stride: 1
+		Facings: 1
+	idle1:
+		Filename: ezbersag.png
+		Start: 209
+		Length: 10
+		Stride: 10
+		Facings: 1
+		Tick: 160
+	idle2:
+		Filename: ezbersag.png
+		Start: 219
+		Length: 12
+		Stride: 12
+		Facings: 1
+		Tick: 140
+	die1:
+		Filename: ezbersag.png
+		Start: 231
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die2:
+		Filename: ezbersag.png
+		Start: 240
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die3:
+		Filename: ezbersag.png
+		Start: 249
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die4:
+		Filename: ezbersag.png
+		Start: 258
+		Length: 11
+		Stride: 11
+		Facings: 1
+		Tick: 80
+	die5:
+		Filename: ezbersag.png
+		Start: 269
+		Length: 14
+		Stride: 14
+		Facings: 1
+		Tick: 90
+	stand2:
+		Filename: ezbersag.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-stand2:
+		Filename: ezbersag.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	icon:
+		Filename: ezbersagicon.png
+
+ezmortar:
+	Inherits: e1
+	stand:
+		Filename: ezmortar.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	run:
+		Filename: ezmortar.png
+		Start: 8
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 80
+	shoot:
+		Filename: ezmortar.png
+		Start: 56
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 70
+	prone-stand:
+		Filename: ezmortar.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-run:
+		Filename: ezmortar.png
+		Start: 112
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 130
+	prone-shoot:
+		Filename: ezmortar.png
+		Start: 144
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 80
+	liedown:
+		Filename: ezmortar.png
+		Start: 176
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	standup:
+		Filename: ezmortar.png
+		Start: 192
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	parachute:
+		Filename: ezmortar.png
+		Start: 208
+		Length: 1
+		Stride: 1
+		Facings: 1
+	idle1:
+		Filename: ezmortar.png
+		Start: 209
+		Length: 10
+		Stride: 10
+		Facings: 1
+		Tick: 160
+	idle2:
+		Filename: ezmortar.png
+		Start: 219
+		Length: 12
+		Stride: 12
+		Facings: 1
+		Tick: 140
+	die1:
+		Filename: ezmortar.png
+		Start: 231
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die2:
+		Filename: ezmortar.png
+		Start: 240
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die3:
+		Filename: ezmortar.png
+		Start: 249
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die4:
+		Filename: ezmortar.png
+		Start: 258
+		Length: 11
+		Stride: 11
+		Facings: 1
+		Tick: 80
+	die5:
+		Filename: ezmortar.png
+		Start: 269
+		Length: 14
+		Stride: 14
+		Facings: 1
+		Tick: 90
+	stand2:
+		Filename: ezmortar.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-stand2:
+		Filename: ezmortar.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	icon:
+		Filename: ezmortaricon.png
+
+ezgrom:
+	Inherits: e1
+	stand:
+		Filename: ezgrom.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	run:
+		Filename: ezgrom.png
+		Start: 8
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 80
+	shoot:
+		Filename: ezgrom.png
+		Start: 56
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 70
+	prone-stand:
+		Filename: ezgrom.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-run:
+		Filename: ezgrom.png
+		Start: 112
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 130
+	prone-shoot:
+		Filename: ezgrom.png
+		Start: 144
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 80
+	liedown:
+		Filename: ezgrom.png
+		Start: 176
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	standup:
+		Filename: ezgrom.png
+		Start: 192
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	parachute:
+		Filename: ezgrom.png
+		Start: 208
+		Length: 1
+		Stride: 1
+		Facings: 1
+	idle1:
+		Filename: ezgrom.png
+		Start: 209
+		Length: 10
+		Stride: 10
+		Facings: 1
+		Tick: 160
+	idle2:
+		Filename: ezgrom.png
+		Start: 219
+		Length: 12
+		Stride: 12
+		Facings: 1
+		Tick: 140
+	die1:
+		Filename: ezgrom.png
+		Start: 231
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die2:
+		Filename: ezgrom.png
+		Start: 240
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die3:
+		Filename: ezgrom.png
+		Start: 249
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die4:
+		Filename: ezgrom.png
+		Start: 258
+		Length: 11
+		Stride: 11
+		Facings: 1
+		Tick: 80
+	die5:
+		Filename: ezgrom.png
+		Start: 269
+		Length: 14
+		Stride: 14
+		Facings: 1
+		Tick: 90
+	stand2:
+		Filename: ezgrom.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-stand2:
+		Filename: ezgrom.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	icon:
+		Filename: ezgromicon.png
+
+ezstugna:
+	Inherits: e1
+	stand:
+		Filename: ezstugna.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	run:
+		Filename: ezstugna.png
+		Start: 8
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 80
+	shoot:
+		Filename: ezstugna.png
+		Start: 56
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 70
+	prone-stand:
+		Filename: ezstugna.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-run:
+		Filename: ezstugna.png
+		Start: 112
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 130
+	prone-shoot:
+		Filename: ezstugna.png
+		Start: 144
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 80
+	liedown:
+		Filename: ezstugna.png
+		Start: 176
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	standup:
+		Filename: ezstugna.png
+		Start: 192
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	parachute:
+		Filename: ezstugna.png
+		Start: 208
+		Length: 1
+		Stride: 1
+		Facings: 1
+	idle1:
+		Filename: ezstugna.png
+		Start: 209
+		Length: 10
+		Stride: 10
+		Facings: 1
+		Tick: 160
+	idle2:
+		Filename: ezstugna.png
+		Start: 219
+		Length: 12
+		Stride: 12
+		Facings: 1
+		Tick: 140
+	die1:
+		Filename: ezstugna.png
+		Start: 231
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die2:
+		Filename: ezstugna.png
+		Start: 240
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die3:
+		Filename: ezstugna.png
+		Start: 249
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die4:
+		Filename: ezstugna.png
+		Start: 258
+		Length: 11
+		Stride: 11
+		Facings: 1
+		Tick: 80
+	die5:
+		Filename: ezstugna.png
+		Start: 269
+		Length: 14
+		Stride: 14
+		Facings: 1
+		Tick: 90
+	stand2:
+		Filename: ezstugna.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-stand2:
+		Filename: ezstugna.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	icon:
+		Filename: ezstugnaicon.png
+
+ezflamer:
+	Inherits: e1
+	stand:
+		Filename: ezflamer.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	run:
+		Filename: ezflamer.png
+		Start: 8
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 80
+	shoot:
+		Filename: ezflamer.png
+		Start: 56
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 70
+	prone-stand:
+		Filename: ezflamer.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-run:
+		Filename: ezflamer.png
+		Start: 112
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 130
+	prone-shoot:
+		Filename: ezflamer.png
+		Start: 144
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 80
+	liedown:
+		Filename: ezflamer.png
+		Start: 176
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	standup:
+		Filename: ezflamer.png
+		Start: 192
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	parachute:
+		Filename: ezflamer.png
+		Start: 208
+		Length: 1
+		Stride: 1
+		Facings: 1
+	idle1:
+		Filename: ezflamer.png
+		Start: 209
+		Length: 10
+		Stride: 10
+		Facings: 1
+		Tick: 160
+	idle2:
+		Filename: ezflamer.png
+		Start: 219
+		Length: 12
+		Stride: 12
+		Facings: 1
+		Tick: 140
+	die1:
+		Filename: ezflamer.png
+		Start: 231
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die2:
+		Filename: ezflamer.png
+		Start: 240
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die3:
+		Filename: ezflamer.png
+		Start: 249
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die4:
+		Filename: ezflamer.png
+		Start: 258
+		Length: 11
+		Stride: 11
+		Facings: 1
+		Tick: 80
+	die5:
+		Filename: ezflamer.png
+		Start: 269
+		Length: 14
+		Stride: 14
+		Facings: 1
+		Tick: 90
+	stand2:
+		Filename: ezflamer.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-stand2:
+		Filename: ezflamer.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	icon:
+		Filename: ezflamericon.png
+
+ezberet:
+	Inherits: e1
+	stand:
+		Filename: ezberet.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	run:
+		Filename: ezberet.png
+		Start: 8
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 80
+	shoot:
+		Filename: ezberet.png
+		Start: 56
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 70
+	prone-stand:
+		Filename: ezberet.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-run:
+		Filename: ezberet.png
+		Start: 112
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 130
+	prone-shoot:
+		Filename: ezberet.png
+		Start: 144
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 80
+	liedown:
+		Filename: ezberet.png
+		Start: 176
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	standup:
+		Filename: ezberet.png
+		Start: 192
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	parachute:
+		Filename: ezberet.png
+		Start: 208
+		Length: 1
+		Stride: 1
+		Facings: 1
+	idle1:
+		Filename: ezberet.png
+		Start: 209
+		Length: 10
+		Stride: 10
+		Facings: 1
+		Tick: 160
+	idle2:
+		Filename: ezberet.png
+		Start: 219
+		Length: 12
+		Stride: 12
+		Facings: 1
+		Tick: 140
+	die1:
+		Filename: ezberet.png
+		Start: 231
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die2:
+		Filename: ezberet.png
+		Start: 240
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die3:
+		Filename: ezberet.png
+		Start: 249
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die4:
+		Filename: ezberet.png
+		Start: 258
+		Length: 11
+		Stride: 11
+		Facings: 1
+		Tick: 80
+	die5:
+		Filename: ezberet.png
+		Start: 269
+		Length: 14
+		Stride: 14
+		Facings: 1
+		Tick: 90
+	stand2:
+		Filename: ezberet.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-stand2:
+		Filename: ezberet.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	icon:
+		Filename: ezbereticon.png
+
+ezranger:
+	Inherits: e1
+	stand:
+		Filename: ezranger.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	run:
+		Filename: ezranger.png
+		Start: 8
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 80
+	shoot:
+		Filename: ezranger.png
+		Start: 56
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 70
+	prone-stand:
+		Filename: ezranger.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-run:
+		Filename: ezranger.png
+		Start: 112
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 130
+	prone-shoot:
+		Filename: ezranger.png
+		Start: 144
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 80
+	liedown:
+		Filename: ezranger.png
+		Start: 176
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	standup:
+		Filename: ezranger.png
+		Start: 192
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	parachute:
+		Filename: ezranger.png
+		Start: 208
+		Length: 1
+		Stride: 1
+		Facings: 1
+	idle1:
+		Filename: ezranger.png
+		Start: 209
+		Length: 10
+		Stride: 10
+		Facings: 1
+		Tick: 160
+	idle2:
+		Filename: ezranger.png
+		Start: 219
+		Length: 12
+		Stride: 12
+		Facings: 1
+		Tick: 140
+	die1:
+		Filename: ezranger.png
+		Start: 231
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die2:
+		Filename: ezranger.png
+		Start: 240
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die3:
+		Filename: ezranger.png
+		Start: 249
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die4:
+		Filename: ezranger.png
+		Start: 258
+		Length: 11
+		Stride: 11
+		Facings: 1
+		Tick: 80
+	die5:
+		Filename: ezranger.png
+		Start: 269
+		Length: 14
+		Stride: 14
+		Facings: 1
+		Tick: 90
+	stand2:
+		Filename: ezranger.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-stand2:
+		Filename: ezranger.png
+		Start: 104
+		Length: 1
+		Stride: 1
+		Facings: 8
+	icon:
+		Filename: ezrangericon.png
+
+ezskysabre:
+	make:
+		Filename: ezskysabre.png
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Filename: ezskysabre.png
+		Length: 8
+		Tick: 120
+	damaged-idle:
+		Filename: ezskysabre.png
+		Start: 8
+		Length: 8
+		Tick: 120
+	turret:
+		Filename: ezskysabre.png
+		Start: 28
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: ezfx_launch.png
+		Length: 6
+		Facings: 8
+		Tick: 80
+	icon:
+		Filename: ezskysabreicon.png
+
+ezfortgun:
+	make:
+		Filename: ezfortgun.png
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Filename: ezfortgun.png
+		Length: 8
+		Tick: 120
+	damaged-idle:
+		Filename: ezfortgun.png
+		Start: 8
+		Length: 8
+		Tick: 120
+	turret:
+		Filename: ezfortgun.png
+		Start: 28
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	icon:
+		Filename: ezfortgunicon.png
+
+ezrailgun:
+	make:
+		Filename: ezrailgun.png
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Filename: ezrailgun.png
+		Length: 8
+		Tick: 120
+	damaged-idle:
+		Filename: ezrailgun.png
+		Start: 8
+		Length: 8
+		Tick: 120
+	turret:
+		Filename: ezrailgun.png
+		Start: 28
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: ezfx_laserglow.png
+		Length: 4
+	icon:
+		Filename: ezrailgunicon.png
+
+ezrapid76:
+	make:
+		Filename: ezrapid76.png
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Filename: ezrapid76.png
+		Length: 8
+		Tick: 120
+	damaged-idle:
+		Filename: ezrapid76.png
+		Start: 8
+		Length: 8
+		Tick: 120
+	turret:
+		Filename: ezrapid76.png
+		Start: 28
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	icon:
+		Filename: ezrapid76icon.png
+
+ezmortarbunker:
+	make:
+		Filename: ezmortarbunker.png
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Filename: ezmortarbunker.png
+		Length: 8
+		Tick: 120
+	damaged-idle:
+		Filename: ezmortarbunker.png
+		Start: 8
+		Length: 8
+		Tick: 120
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	icon:
+		Filename: ezmortarbunkericon.png
+
+ezpilica:
+	make:
+		Filename: ezpilica.png
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Filename: ezpilica.png
+		Length: 8
+		Tick: 120
+	damaged-idle:
+		Filename: ezpilica.png
+		Start: 8
+		Length: 8
+		Tick: 120
+	turret:
+		Filename: ezpilica.png
+		Start: 28
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: minigun.shp
+		Length: 6
+		Facings: 8
+	icon:
+		Filename: ezpilicaicon.png
+
+ezfpvnest:
+	make:
+		Filename: ezfpvnest.png
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Filename: ezfpvnest.png
+		Length: 8
+		Tick: 120
+	damaged-idle:
+		Filename: ezfpvnest.png
+		Start: 8
+		Length: 8
+		Tick: 120
+	icon:
+		Filename: ezfpvnesticon.png
+
+ezpantsir:
+	make:
+		Filename: ezpantsir.png
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Filename: ezpantsir.png
+		Length: 8
+		Tick: 120
+	damaged-idle:
+		Filename: ezpantsir.png
+		Start: 8
+		Length: 8
+		Tick: 120
+	turret:
+		Filename: ezpantsir.png
+		Start: 28
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: ezfx_launch.png
+		Length: 6
+		Facings: 8
+		Tick: 80
+	icon:
+		Filename: ezpantsiricon.png
+
+ezkorkut:
+	make:
+		Filename: ezkorkut.png
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Filename: ezkorkut.png
+		Length: 8
+		Tick: 120
+	damaged-idle:
+		Filename: ezkorkut.png
+		Start: 8
+		Length: 8
+		Tick: 120
+	turret:
+		Filename: ezkorkut.png
+		Start: 28
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: minigun.shp
+		Length: 6
+		Facings: 8
+	icon:
+		Filename: ezkorkuticon.png
+
+ezrbs15:
+	make:
+		Filename: ezrbs15.png
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Filename: ezrbs15.png
+		Length: 8
+		Tick: 120
+	damaged-idle:
+		Filename: ezrbs15.png
+		Start: 8
+		Length: 8
+		Tick: 120
+	turret:
+		Filename: ezrbs15.png
+		Start: 28
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: ezfx_launch.png
+		Length: 6
+		Facings: 8
+		Tick: 80
+	icon:
+		Filename: ezrbs15icon.png
+
+ezapache:
+	idle:
+		Filename: ezapache.png
+		Start: 0
+		Length: 2
+		Stride: 2
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 40
+	rotor:
+		Filename: ezrotor.png
+		Start: 0
+		Length: 4
+	slow-rotor:
+		Filename: ezrotor.png
+		Start: 4
+		Length: 8
+	muzzle:
+		Filename: minigun.shp
+		Length: 6
+		Facings: 8
+	icon:
+		Filename: ezapacheicon.png
+
+ezleclerc:
+	idle:
+		Filename: ezleclerc.png
+		Start: 0
+		Length: 1
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ezleclerc.png
+		Start: 0
+		Length: 3
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	turret:
+		Filename: ezleclerc-turret.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	die:
+		Filename: ezwreck.png
+		Frames: 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+		Length: 40
+		Tick: 140
+		Facings: 1
+		ZOffset: -511
+	icon:
+		Filename: ezleclercicon.png
+
+ezpanther:
+	idle:
+		Filename: ezpanther.png
+		Start: 0
+		Length: 1
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ezpanther.png
+		Start: 0
+		Length: 3
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	turret:
+		Filename: ezpanther-turret.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	die:
+		Filename: ezwreck.png
+		Frames: 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+		Length: 40
+		Tick: 140
+		Facings: 1
+		ZOffset: -511
+	icon:
+		Filename: ezpanthericon.png
+
+ezariete:
+	idle:
+		Filename: ezariete.png
+		Start: 0
+		Length: 1
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ezariete.png
+		Start: 0
+		Length: 3
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	turret:
+		Filename: ezariete-turret.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	die:
+		Filename: ezwreck.png
+		Frames: 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+		Length: 40
+		Tick: 140
+		Facings: 1
+		ZOffset: -511
+	icon:
+		Filename: ezarieteicon.png
+
+ezleo2e:
+	idle:
+		Filename: ezleo2e.png
+		Start: 0
+		Length: 1
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ezleo2e.png
+		Start: 0
+		Length: 3
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	turret:
+		Filename: ezleo2e-turret.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	die:
+		Filename: ezwreck.png
+		Frames: 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+		Length: 40
+		Tick: 140
+		Facings: 1
+		ZOffset: -511
+	icon:
+		Filename: ezleo2eicon.png
+
+ezk2:
+	idle:
+		Filename: ezk2.png
+		Start: 0
+		Length: 1
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ezk2.png
+		Start: 0
+		Length: 3
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	turret:
+		Filename: ezk2-turret.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	die:
+		Filename: ezwreck.png
+		Frames: 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+		Length: 40
+		Tick: 140
+		Facings: 1
+		ZOffset: -511
+	icon:
+		Filename: ezk2icon.png
+
+ezneptune:
+	idle:
+		Filename: ezneptune.png
+		Start: 0
+		Length: 1
+		Stride: 5
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ezneptune.png
+		Start: 0
+		Length: 3
+		Stride: 5
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	fire:
+		Filename: ezneptune.png
+		Start: 3
+		Length: 2
+		Stride: 5
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 4000
+	muzzle:
+		Filename: ezfx_launch.png
+		Length: 6
+		Facings: 8
+		Tick: 80
+	die:
+		Filename: ezwreck.png
+		Frames: 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+		Length: 40
+		Tick: 140
+		Facings: 1
+		ZOffset: -511
+	icon:
+		Filename: ezneptuneicon.png
+
+ezarmata:
+	idle:
+		Filename: ezarmata.png
+		Start: 0
+		Length: 1
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ezarmata.png
+		Start: 0
+		Length: 3
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	turret:
+		Filename: ezarmata-turret.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	die:
+		Filename: ezwreck.png
+		Frames: 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+		Length: 40
+		Tick: 140
+		Facings: 1
+		ZOffset: -511
+	icon:
+		Filename: ezarmataicon.png
+
+ezkizilelma:
+	idle:
+		Filename: ezkizilelma.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 90
+	muzzle:
+		Filename: minigun.shp
+		Length: 6
+		Facings: 8
+	icon:
+		Filename: ezkizilelmaicon.png
+
+ezstrv122:
+	idle:
+		Filename: ezstrv122.png
+		Start: 0
+		Length: 1
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ezstrv122.png
+		Start: 0
+		Length: 3
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	turret:
+		Filename: ezstrv122-turret.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 32
+		UseClassicFacings: False
+	muzzle:
+		Filename: gunfire2.shp
+		Length: 5
+	die:
+		Filename: ezwreck.png
+		Frames: 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+		Length: 40
+		Tick: 140
+		Facings: 1
+		ZOffset: -511
+	icon:
+		Filename: ezstrv122icon.png

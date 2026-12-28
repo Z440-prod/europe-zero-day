@@ -47,6 +47,8 @@ EzAntiDroneLaser:
 		Width: 43
 		Duration: 4
 		Color: FF2020C8
+		HitAnim: ezfx
+		HitAnimSequence: laserhit
 	Warhead@1Dam: SpreadDamage
 		Spread: 64
 		Damage: 2500

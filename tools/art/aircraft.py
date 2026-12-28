@@ -5,6 +5,23 @@ from kit import Px, mirrored, paints
 from models import model
 
 
+SPIN = [(0, 0), (1, 0)]
+# One loop of a jet's lights and nozzles, or of a swell under a boat.
+FOUR = [(0, 0), (1, 0), (2, 0), (3, 0)]
+
+
+def jet_life(v, p, span, y, z, tail, engines=(0,), r=1.4):
+    """Blinking navigation lights and tail beacon, and an exhaust that pulses."""
+    step = v.b.step
+    for x, colour in ((-span, "red"), (span, "green")):
+        v.box(p[colour] if step < 2 else p["dark"], x, y, z, 1.6, 1.8, 1.0, bevel=0)
+    if step == 2:
+        v.ball(p["white"], 0, tail + 3, z + 3, 1.1)
+    for x in engines:
+        reach = (1.6, 2.8, 2.0, 3.4)[step]
+        v.rod(p["amber"], (x, tail, z), (x, tail - reach, z), r * .8, r2=.2)
+
+
 def craft(name, **spec):
     def add(build):
         def run(b, m):
@@ -16,12 +33,18 @@ def craft(name, **spec):
     return add
 
 
-def skin(m, name, rgb):
-    return m(f"skin-{name}", rgb, 0.45, 0.25, vary=0.1, scale=3)
+def skin(m, name, rgb, coat=.45):
+    """Paint of aircraft and ships: whatever faces up wears the player's colour, coat=None keeps rgb all over."""
+    paint = m(f"skin-{name}", rgb, 0.45, 0.25, vary=0.1, scale=3, coat=coat)
+    if coat is not None:
+        paint["bare"] = m(f"skin-{name}-bare", rgb, 0.45, 0.25, vary=0.1, scale=3)
+    return paint
 
 
-def fuselage(v, mat, stations, squash=1.0, z=0.0, x=0.0):
-    """Smooth body through (y, radius) stations."""
+def fuselage(v, mat, stations, squash=1.0, z=0.0, x=0.0, coated=False):
+    """Smooth body through (y, radius) stations, in the service paint of mat unless coated."""
+    if not coated:
+        mat = mat.get("bare") or mat
     for (y0, r0), (y1, r1) in zip(stations, stations[1:]):
         obj = v.rod(mat, (x, y0, z), (x, y1, z), r0, r2=r1, segments=16)
     for y, r in stations[1:-1]:
@@ -55,7 +78,7 @@ def store(v, p, x, y, z=-1.6, length=9, r=.8, body="white"):
     v.plate(p[body], [(x - r * 2, y), (x + r * 2, y), (x + r, y + 2), (x - r, y + 2)], z, .4)
 
 
-@craft("rafale")
+@craft("rafale", states=FOUR)
 def rafale(v, p, m):
     # Rafale: cranked delta, close-coupled canards, twin engines, single tall fin.
     paint = skin(m, "rafale", (128, 134, 140))
@@ -71,9 +94,10 @@ def rafale(v, p, m):
     fin(v, paint, 0, [(-6, 2), (-14, 13), (-18, 13), (-17, 2)])
     fin(v, p["team"], 0, [(-13.4, 10), (-15.2, 13.2), (-17.8, 13.2), (-17.4, 10)], thick=1.0)
     canopy(v, p, 9, 2.4, 2.0)
+    jet_life(v, p, 17.6, -12, .2, -18, (-1.8, 1.8))
 
 
-@craft("gripen")
+@craft("gripen", states=FOUR)
 def gripen(v, p, m):
     # Gripen: compact single-engine delta with large canards set high on the intakes.
     paint = skin(m, "gripen", (112, 136, 152))
@@ -90,9 +114,10 @@ def gripen(v, p, m):
     fin(v, paint, 0, [(-4, 2), (-13, 12), (-16.4, 12), (-15, 2)])
     fin(v, p["team"], 0, [(-12, 9.4), (-13.6, 12.2), (-16.2, 12.2), (-15.8, 9.4)], thick=1.0)
     canopy(v, p, 8.4, 2.2, 1.9)
+    jet_life(v, p, 15.6, -11, .2, -17.4, (0,), 1.9)
 
 
-@craft("hv_fighter")
+@craft("hv_fighter", states=FOUR)
 def stealth_fighter(v, p, m):
     # Fifth generation jet: flat faceted body, trapezoid wings, twin canted fins.
     paint = skin(m, "stealth", (84, 100, 118))
@@ -106,9 +131,10 @@ def stealth_fighter(v, p, m):
         v.box(p["team"], side * 8.8, -15.6, 8.6, .9, 3, 1.6, rot=(0, side * 23, 0))
         nozzle(v, p, side * 2.2, -15, .4, 1.6)
     canopy(v, p, 11, 2.2, 2.0, 2.9)
+    jet_life(v, p, 18.6, -8, .3, -17, (-2.2, 2.2))
 
 
-@craft("hv_bomber", turn=152, elevation=30, bank=(0, -14))
+@craft("hv_bomber", states=FOUR, turn=152, elevation=30, bank=(0, -14))
 def stealth_bomber(v, p, m):
     # Flying wing with the sawtooth trailing edge.
     paint = skin(m, "bomber", (72, 78, 92))
@@ -119,9 +145,10 @@ def stealth_bomber(v, p, m):
         v.box(p["dark"], side * 6.4, 0, .9, 3, 3.4, 1.4, taper=(.7, .7))
         v.box(p["glass"], side * 1.2, 7.4, 2.4, 1.8, 2.6, .9, rot=(14, 0, side * 14))
         v.plate(p["team"], [(side * 22, -.2), (side * 29.4, -4.8), (side * 29.4, -6.4), (side * 22, -3.4)], 1.0, .3)
+    jet_life(v, p, 29.5, -6.5, .8, -12, ())
 
 
-@craft("tb2")
+@craft("tb2", states=SPIN)
 def tb2(v, p, m):
     # TB2: straight high wing, twin tail booms joined by an inverted V, pusher propeller.
     paint = skin(m, "tb2", (170, 168, 156))
@@ -137,10 +164,11 @@ def tb2(v, p, m):
     v.box(p["team"], 0, -18, 6.8, 2.4, 2.6, .8)
     v.ball(p["iron"], 0, 11, -2.6, 2.0)
     v.ball(p["glass"], 0, 12.4, -2.8, 1.1)
-    v.box(p["dark"], 0, -8, -.3, 11, .7, .9)
+    swing = v.b.step * pi / 2
+    v.rod(p["dark"], (-cos(swing) * 5.5, -8, -sin(swing) * 5.5), (cos(swing) * 5.5, -8, sin(swing) * 5.5), .45)
 
 
-@craft("strike")
+@craft("strike", states=SPIN)
 def reaper(v, p, m):
     # MQ-9: bulbous nose, very long slim wing, upright V tail plus a ventral fin, heavy stores.
     paint = skin(m, "reaper", (128, 138, 148))
@@ -155,11 +183,12 @@ def reaper(v, p, m):
     fin(v, paint, 0, [(-12, -1), (-15, -5.4), (-17, -5.4), (-16.4, -1)])
     nozzle(v, p, 0, -16.6, 0, .8)
     for a in (0, 120, 240):
+        a += v.b.step * 60
         v.rod(p["dark"], (0, -18.6, 0), (cos(a * pi / 180) * 5.6, -18.6, sin(a * pi / 180) * 5.6), .4)
     v.ball(p["glass"], 0, 12, -3, 1.5)
 
 
-@craft("loiter")
+@craft("loiter", states=SPIN)
 def loiter(v, p, m):
     # One-way attack delta: triangular wing with end plates, blunt warhead nose, pusher prop.
     paint = skin(m, "loiter", (84, 92, 80))
@@ -170,10 +199,11 @@ def loiter(v, p, m):
         fin(v, paint, side * 14.6, [(-7.4, -3), (-9.4, 4), (-12.4, 4), (-12.4, -3)])
         v.plate(p["team"], [(side * 7, -.6), (side * 12, -7.6), (side * 12, -9.6), (side * 7, -8.6)], 1, .3)
     v.rod(p["iron"], (0, -12, 0), (0, -13.6, 0), .8)
-    v.rod(p["dark"], (-4.4, -13.6, 0), (4.4, -13.6, 0), .45)
+    swing = v.b.step * pi / 2
+    v.rod(p["dark"], (-cos(swing) * 4.4, -13.6, -sin(swing) * 4.4), (cos(swing) * 4.4, -13.6, sin(swing) * 4.4), .45)
 
 
-@craft("intercept")
+@craft("intercept", states=SPIN)
 def interceptor(v, p, m):
     # Interceptor drone: a finned bullet standing on four small motors in an X.
     paint = skin(m, "interceptor", (188, 190, 184))
@@ -184,11 +214,12 @@ def interceptor(v, p, m):
         for sz in (-1, 1):
             v.hull(paint, [(sx, -5, sz), (sx, -10, sz), (sx * 8, -10, sz * 5.6), (sx * 8, -12.4, sz * 5.6)], .15)
             v.rod(p["iron"], (sx * 8, -13, sz * 5.6), (sx * 8, -8, sz * 5.6), 1.2)
-            v.rod(p["dark"], (sx * 8, -13.4, sz * 5.6 - 3.4), (sx * 8, -13.4, sz * 5.6 + 3.4), .3)
+            dx, dz = v.b.step * 3.4, (1 - v.b.step) * 3.4
+            v.rod(p["dark"], (sx * 8 - dx, -13.4, sz * 5.6 - dz), (sx * 8 + dx, -13.4, sz * 5.6 + dz), .3)
     nozzle(v, p, 0, -9.6, 0, 1.6)
 
 
-@craft("hv_cruise", turn=118, elevation=12)
+@craft("hv_cruise", states=FOUR, turn=118, elevation=12)
 def cruise_missile(v, p, m):
     # Stealth cruise missile: angular box body, pop-out wings, tail surfaces.
     paint = skin(m, "cruise", (132, 140, 126))
@@ -201,6 +232,7 @@ def cruise_missile(v, p, m):
     v.box(p["dark"], 0, -1, -3.4, 3, 6, 1.6, taper=(.8, .8))
     v.rod(p["red"], (0, 9, 0), (0, 10.4, 0), 2.9)
     nozzle(v, p, 0, -15, 0, 1.6)
+    jet_life(v, p, 14, -4.4, .4, -17, (0,), 1.5)
 
 
 def hyper(v, p, m, up):
@@ -218,17 +250,15 @@ model("hv_hyper", frame=40, directions=("up", "down"), layers={"body": ["body"]}
       backdrop="space")(lambda b, m: hyper(Px(b), paints(m), m, True))
 
 
-def rotor(v, p, y, z, radius, angle=28, blades=4):
+def rotor(v, p, y, z):
+    """The mast and hub; the turning blades are a game overlay (motion.py)."""
     v.cyl(p["iron"], 0, y, z - 2.4, 1.0, 2.8)
-    for i in range(blades):
-        a = (angle + i * 360 / blades) * pi / 180
-        v.hull(p["iron"], [(cos(a) * r + -sin(a) * w, y + sin(a) * r + cos(a) * w, z + dz) for r, w in
-                           ((1, -.45), (1, .45), (radius, -.65), (radius, .65)) for dz in (0, .35)], 0)
     v.cyl(p["steel"], 0, y, z + .2, 1.3, .9)
 
 
 def tail_rotor(v, p, x, y, z, r=4.4):
     for a in (20, 110, 200, 290):
+        a += v.b.step * 45
         v.rod(p["dark"], (x, y, z), (x, y + cos(a * pi / 180) * r, z + sin(a * pi / 180) * r), .45, segments=6)
 
 
@@ -238,7 +268,7 @@ def pods(v, p, x, y, z, r=1.5, length=6):
 
 
 def attack_heli(v, p, m, paint, nose_gun=True, mast=False, width=2.6, span=10.5):
-    fuselage(v, paint, [(-23, .8), (-9, 1.5), (-5, width + .6), (3, width + .4), (11, width * .7), (16, .7)])
+    fuselage(v, paint, [(-23, .8), (-9, 1.5), (-5, width + .6), (3, width + .4), (11, width * .7), (16, .7)], coated=True)
     for y, z in ((3.4, 3.0), (9, 1.8)):
         v.ball(p["glass"], 0, y, z, width * .82, scale=(.9, 1.45, .9))
     fin(v, paint, 0, [(-18, 0), (-23, 9), (-25.4, 9), (-23.4, -.5)])
@@ -261,16 +291,16 @@ def attack_heli(v, p, m, paint, nose_gun=True, mast=False, width=2.6, span=10.5)
         v.rod(p["dark"], (0, 11.6, -2.8), (0, 19, -3.2), .5)
     if mast:
         v.ball(p["shade"] if "shade" in p else paint, 0, -1, 10.4, 2.3, scale=(1, 1, .6))
-    rotor(v, p, -1, 7.6, 24)
+    rotor(v, p, -1, 7.6)
 
 
-@craft("heli", elevation=6)
+@craft("heli", elevation=6, states=SPIN)
 def heli(v, p, m):
     # AH-64: broad tandem cockpit, heavy weapon wings and the mast radar dome.
     attack_heli(v, p, m, skin(m, "apache", (84, 96, 68)), mast=True, width=2.8, span=11.6)
 
 
-@craft("mangusta", elevation=6)
+@craft("mangusta", elevation=6, states=SPIN)
 def mangusta(v, p, m):
     # A129: very slim body, pointed sensor nose, mast sight, narrow stub wings.
     paint = skin(m, "mangusta", (128, 118, 80))
@@ -281,7 +311,7 @@ def mangusta(v, p, m):
     v.box(p["iron"], 0, -1, 11, 2.4, 2.4, 2)
 
 
-@craft("atak", elevation=6)
+@craft("atak", elevation=6, states=SPIN)
 def atak(v, p, m):
     # T129: the Mangusta layout enlarged, long upturned nose, chin turret, desert paint.
     paint = skin(m, "atak", (164, 142, 98))
@@ -290,11 +320,11 @@ def atak(v, p, m):
     v.rod(p["dark"], (0, 20, .2), (0, 24, .4), .3)
 
 
-@craft("hv_gunship", elevation=6)
+@craft("hv_gunship", elevation=6, states=SPIN)
 def gunship(v, p, m):
     # Hind-style flying tank: fat troop body, two bubble canopies, drooped wings, five-blade rotor.
     paint = skin(m, "hind", (86, 100, 78))
-    fuselage(v, paint, [(-23, 1.0), (-10, 2.2), (-6, 4.6), (5, 4.6), (12, 3.2), (17, 1.0)])
+    fuselage(v, paint, [(-23, 1.0), (-10, 2.2), (-6, 4.6), (5, 4.6), (12, 3.2), (17, 1.0)], coated=True)
     for y, z, r in ((9.4, 3.8, 2.7), (14.6, 1.6, 2.5)):
         v.ball(p["glass"], 0, y, z, r, scale=(1, 1.15, 1))
     fin(v, paint, 0, [(-17, 0), (-23, 11), (-26, 11), (-23.6, -1)])
@@ -312,7 +342,7 @@ def gunship(v, p, m):
         v.rod(p["dark"], (side * 4.6, 2, -7.6), (side * 3, 1, -3), .5)
         v.rod(p["rubber"], (side * 3.8, 2.4, -7.8), (side * 5.6, 2.4, -7.8), 1.7)
     v.rod(p["dark"], (0, 17, -2), (0, 22, -2.6), .9)
-    rotor(v, p, 0, 10.4, 26, angle=14, blades=5)
+    rotor(v, p, 0, 10.4)
 
 
 @craft("tran", elevation=6)
@@ -332,8 +362,8 @@ def transport(v, p, m):
     v.hull(paint, [(x, y, z) for x in (-2, 2) for y, z in ((-19, 3), (-17, 13), (-13, 13), (-9, 4))])
     v.hull(paint, [(x, y, z) for x in (-2, 2) for y, z in ((15, 4), (13, 8), (10, 8), (8, 4))])
     v.box(p["team"], 0, 0, 5, 6, 8, .5)
-    rotor(v, p, 11.5, 9.8, 17.5, angle=20, blades=3)
-    rotor(v, p, -15, 15, 17.5, angle=80, blades=3)
+    rotor(v, p, 11.5, 9.8)
+    rotor(v, p, -15, 15)
 
 
 @craft("scout", frame=40, phases=3, elevation=24, turn=150, backdrop="field", lift=.5)
@@ -367,7 +397,7 @@ def boat(name, **spec):
     return craft(name, **dict(dict(backdrop="sea", elevation=17, turn=125), **spec))
 
 
-@boat("sea")
+@boat("sea", states=FOUR, rock=(3.0, 5.0))
 def sea_drone(v, p, m):
     # Small one-way boat: short wide planing hull loaded with explosives and contact fuses.
     paint = skin(m, "usv", (108, 116, 122))
@@ -384,7 +414,7 @@ def sea_drone(v, p, m):
         v.box(p["rubber"], side * 5.8, -5, 2.6, .9, 14, 1.2)
 
 
-@boat("magura")
+@boat("magura", states=FOUR, rock=(2.0, 4.5))
 def magura(v, p, m):
     # Magura: long low dagger hull, satellite dome, camera mast and two missile tubes.
     paint = skin(m, "magura", (66, 74, 82))
@@ -401,10 +431,10 @@ def magura(v, p, m):
     v.box(p["team"], 0, 4, 4.4, 3, 4, .5)
 
 
-@boat("s80", turn=118, elevation=10)
+@boat("s80", states=FOUR, rock=(1.0, 3.0), turn=118, elevation=10)
 def submarine(v, p, m):
     # S-80: smooth teardrop hull, tall fin with dive planes, periscopes and X rudder.
-    paint = m("skin-sub", (58, 66, 76), 0.35, 0.45, vary=0.12)
+    paint = m("skin-sub", (58, 66, 76), 0.35, 0.45, vary=0.12, coat=.45)
     fuselage(v, paint, [(-28, .6), (-20, 3), (-8, 5.2), (14, 5.2), (21, 4.2), (24.6, 1.6)], z=2)
     v.box(p["dark"], 0, 1, 6.6, 6, 30, .8, taper=(.6, .96))
     v.hull(paint, [(x, y, z) for x, y, z in ((-1.8, 0, 6), (1.8, 0, 6), (0, 11.6, 6), (-1.6, -.4, 14), (1.6, -.4, 14), (0, 9.6, 14))])

@@ -67,7 +67,8 @@ SCENARIOS = {
     "fpv": ("ezfpv", [("2tnk", 0, 0)], lambda hp: hp < 75),
     "loiter": ("ezloiter", [("2tnk", 0, 0)], lambda hp: hp < 50),
     "strike": ("ezstrike", [("2tnk", 0, 0)], lambda hp: hp < 50),
-    "jammer": ("ezfpv", [("2tnk", 0, 0), ("mrj", 1, 0)], lambda hp: hp == 100),
+    # The jammer weakens a drone to half strength but does not stop it.
+    "jammer": ("ezfpv", [("2tnk", 0, 0), ("mrj", 1, 0)], lambda hp: 75 <= hp < 100),
     "laser": ("ezloiter", [("2tnk", 0, 0), ("ezlaser", 1, 0), ("powr", 3, 2)], lambda hp: hp == 100),
     "flak": ("ezloiter", [("2tnk", 0, 0), ("ftrk", 1, 0), ("ftrk", 0, 1)], lambda hp: hp >= 95),
     "building": ("ezloiter", [("powr", 0, 0)], lambda hp: hp < 50),

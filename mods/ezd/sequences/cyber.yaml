@@ -1,22 +1,36 @@
 ezcydc:
 	make:
 		Filename: ezcydc.png
+		Start: 16
+		Length: 12
+		Tick: 70
 	idle:
 		Filename: ezcydc.png
+		Length: 8
+		Tick: 120
 	damaged-idle:
 		Filename: ezcydc.png
-		Start: 1
+		Start: 8
+		Length: 8
+		Tick: 120
 	icon:
 		Filename: ezcydcicon.png
 
 ezcycmd:
 	make:
 		Filename: ezcy_cmd.png
+		Start: 16
+		Length: 12
+		Tick: 70
 	idle:
 		Filename: ezcy_cmd.png
+		Length: 8
+		Tick: 120
 	damaged-idle:
 		Filename: ezcy_cmd.png
-		Start: 1
+		Start: 8
+		Length: 8
+		Tick: 120
 	icon:
 		Filename: ezcy_cmdicon.png
 

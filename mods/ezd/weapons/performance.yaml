@@ -1,0 +1,17 @@
+# Scorch marks and craters are only drawn, never felt. The engine rechecks every mark that the local player
+# has not seen yet on every tick, so a long war far away slowly eats the PC. Common shots leave one in four.
+^Cannon:
+	Warhead@2Smu: LeaveSmudge
+		Chance: 25
+
+^AntiGroundMissile:
+	Warhead@2Smu: LeaveSmudge
+		Chance: 25
+
+^Explosion:
+	Warhead@Smu: LeaveSmudge
+		Chance: 25
+
+^FireWeapon:
+	Warhead@2Smu: LeaveSmudge
+		Chance: 25

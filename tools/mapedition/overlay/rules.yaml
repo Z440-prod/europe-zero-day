@@ -1,8 +1,27 @@
 # Map-only rules, written by hand. Everything else is derived from mods/ezd by build.py.
 World:
 	LuaScript:
-		Scripts: ezd-intro.lua
+		Scripts: ezd-data.lua, ezd.lua
+	MapOptions:
+		GameSpeed: faster
 
 EXCHANGE:
 	Tooltip:
 		Name: actor-exchange-name
+
+^CivBuilding:
+	-AppearsOnRadar:
+
+^Tree:
+	-AppearsOnRadar:
+
+# Remove replaced starting tanks even if their activity queue is busy.
+^EzRemovable:
+	ExternalCondition@EZREMOVE:
+		Condition: ez-remove
+	KillsSelf@EZREMOVE:
+		RequiresCondition: ez-remove
+		RemoveInstead: true
+
+EZMBT:
+	Inherits@EZREMOVE: ^EzRemovable

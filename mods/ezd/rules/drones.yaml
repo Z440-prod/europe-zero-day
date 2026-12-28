@@ -34,6 +34,9 @@
 		Condition: ez-jammed
 	ExternalCondition@NETTED:
 		Condition: ez-netted
+	FirepowerMultiplier@JAMMED:
+		RequiresCondition: ez-jammed
+		Modifier: 50
 	SpeedMultiplier@JAMMED:
 		RequiresCondition: ez-jammed
 		Modifier: 40
@@ -63,7 +66,6 @@
 	AttackAircraft:
 		FacingTolerance: 80
 		AttackType: Hover
-		PauseOnCondition: ez-jammed
 
 EZSCOUT:
 	Inherits: ^Drone
@@ -90,7 +92,7 @@ EZFPV:
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Buildable:
 		BuildPaletteOrder: 101
-		Prerequisites: ~ezhub, ~techlevel.medium
+		Prerequisites: ~ezhub, dome, ~techlevel.medium
 		Description: actor-ezfpv.description
 	Valued:
 		Cost: 300
@@ -124,7 +126,7 @@ EZLOITER:
 		HP: 5000
 	Aircraft:
 		Speed: 120
-		TurnSpeed: 40
+		TurnSpeed: 52
 	RevealsShroud:
 		Range: 10c0
 		Type: GroundPosition
@@ -149,13 +151,13 @@ EZSTRIKE:
 		HP: 12000
 	Aircraft:
 		Speed: 110
-		TurnSpeed: 20
+		TurnSpeed: 28
 	RevealsShroud:
 		Range: 12c0
 		Type: GroundPosition
 	Armament:
 		Weapon: HellfireAG
-		PauseOnCondition: !ammo || ez-jammed
+		PauseOnCondition: !ammo
 	AttackAircraft:
 		FacingTolerance: 80
 		AttackType: Hover
@@ -252,6 +254,8 @@ EZLASER:
 	Armament:
 		Weapon: EzAntiDroneLaser
 		LocalOffset: 0,0,256
+		MuzzleSequence: muzzle
+	WithMuzzleOverlay:
 	AttackOmni:
 		PauseOnCondition: disabled
 	AutoTarget:

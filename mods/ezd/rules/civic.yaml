@@ -15,6 +15,10 @@ CAPITAL:
 		RequiresCondition: enabled
 	GrantConditionOnCombatantOwner:
 		Condition: enabled
+	WithIdleOverlay@FLAG:
+		Image: ezfx
+		Sequence: flag
+		Offset: -1150,600,0
 
 EXCHANGE:
 	Inherits: BIO
@@ -36,6 +40,10 @@ EXCHANGE:
 		RequiresCondition: enabled
 	GrantConditionOnCombatantOwner:
 		Condition: enabled
+	WithIdleOverlay@FLAG:
+		Image: ezfx
+		Sequence: flag
+		Offset: -800,700,0
 
 AIRPORT:
 	Inherits: FCOM
@@ -47,6 +55,10 @@ AIRPORT:
 	-TooltipDescription@other:
 	TooltipDescription:
 		Description: actor-airport-description
+	WithIdleOverlay@FLAG:
+		Image: ezfx
+		Sequence: flag
+		Offset: -800,700,0
 
 EZBANK:
 	Inherits: MISS
@@ -66,6 +78,10 @@ EZBANK:
 		RequiresCondition: enabled
 	GrantConditionOnCombatantOwner:
 		Condition: enabled
+	WithIdleOverlay@FLAG:
+		Image: ezfx
+		Sequence: flag
+		Offset: -1150,600,0
 
 EZPORT:
 	Inherits: FCOM
@@ -83,3 +99,222 @@ EZPORT:
 		RequiresCondition: enabled
 	GrantConditionOnCombatantOwner:
 		Condition: enabled
+	WithIdleOverlay@FLAG:
+		Image: ezfx
+		Sequence: flag
+		Offset: -800,700,0
+
+# Garrison houses. An Engineer takes one, five soldiers shoot out of it. Below half health the house is a wreck:
+# the soldiers are thrown out, nobody owns it, and it is usable again after a while. Left empty it turns neutral.
+# Stock traits have no change of owner back to neutral, so the house removes itself and leaves a neutral one behind.
+# Soldiers are thrown out onto the top left cell. It is outside the walls, or most of them would be crushed.
+^EzGarrisonBase:
+	Inherits: ^CivBuilding
+	-ShakeOnDeath:
+	-CommandBarBlacklist:
+	-FireWarheadsOnDeath@CIVPANIC:
+	FireWarheadsOnDeath:
+		RequiresCondition: !quiet
+	SoundOnDamageTransition:
+		DestroyedSounds:
+	MapEditorData:
+		Categories: Garrison
+
+^EzGarrison:
+	Inherits: ^EzGarrisonBase
+	Inherits@AUTOTARGET: ^AutoTargetAll
+	Inherits@CARGOPIPS: ^CargoPips
+	-QuantizeFacingsFromSequence:
+	BodyOrientation:
+		QuantizedFacings: 8
+	Health:
+		HP: 60000
+	TooltipDescription:
+		Description: actor-ezgarrison-description
+	WithIdleOverlay@FLAG:
+		Image: ezfx
+		Sequence: flag
+		Offset: -800,700,0
+	GrantConditionOnCombatantOwner:
+		Condition: held
+	GrantConditionOnDamageState@WRECKED:
+		Condition: wrecked
+		ValidDamageStates: Heavy, Critical
+	CaptureManager:
+	Capturable:
+		Types: building
+		RequiresCondition: !occupied && !wrecked
+	CapturableProgressBar:
+	CapturableProgressBlink:
+	Cargo:
+		Types: Infantry
+		MaxWeight: 5
+		LoadingCondition: loading
+		LoadedCondition: occupied
+		EjectOnDeath: true
+	AutoTarget:
+		RequiresCondition: occupied
+	AttackGarrisoned:
+		RequiresCondition: occupied
+		Armaments: garrisoned
+		PortOffsets: 512,0,256, 300,-455,256, -300,-455,256, -512,0,256, -300,455,256, 300,455,256
+		PortYaws: 0, 176, 341, 512, 682, 853
+		PortCones: 88, 88, 88, 88, 88, 88
+	RenderRangeCircle:
+		FallbackRange: 5c0
+	Targetable@OCCUPIED:
+		TargetTypes: Defense
+		RequiresCondition: occupied
+	RevealsShroud:
+		Range: 7c0
+		RequiresCondition: held
+	KillsSelf@WRECKED:
+		RequiresCondition: wrecked
+		DamageTypes: EzWrecked
+	KillsSelf@LEFT:
+		RequiresCondition: held && !occupied && !loading && !wrecked
+		Delay: 750
+		DamageTypes: EzLeft
+		GrantsCondition: quiet
+	OwnerLostAction:
+		Action: Kill
+		DeathTypes: EzLeft
+
+^EzGarrisonWreck:
+	Inherits: ^EzGarrisonBase
+	Health:
+		HP: 30000
+	Tooltip:
+		Name: actor-ezgarrison-wreck-name
+	TooltipDescription:
+		Description: actor-ezgarrison-wreck-description
+	WithSpriteBody:
+		Sequence: damaged-idle
+	KillsSelf:
+		Delay: 1500
+		DamageTypes: EzRebuilt
+		GrantsCondition: quiet
+
+EZCHURCH:
+	Inherits: ^EzGarrison
+	RenderSprites:
+		Image: v01
+	Building:
+		Footprint: __ xx xx
+		Dimensions: 2,3
+		LocalCenterOffset: 0,512,0
+	HitShape:
+		UseTargetableCellsOffsets: false
+		TargetableOffsets: -490,-384,0, 0,0,0, 0,470,0
+		Type: Rectangle
+			TopLeft: -768, -597
+			BottomRight: 896, 683
+	Tooltip:
+		Name: actor-ezchurch-name
+	SpawnActorOnDeath@WRECKED:
+		Actor: ezchurch.wreck
+		DeathType: EzWrecked
+		OwnerType: InternalName
+	SpawnActorOnDeath@LEFT:
+		Actor: ezchurch
+		DeathType: EzLeft
+		OwnerType: InternalName
+
+EZCHURCH.WRECK:
+	Inherits: ^EzGarrisonWreck
+	RenderSprites:
+		Image: v01
+	Building:
+		Footprint: __ xx xx
+		Dimensions: 2,3
+		LocalCenterOffset: 0,512,0
+	HitShape:
+		UseTargetableCellsOffsets: false
+		TargetableOffsets: -490,-384,0, 0,0,0, 0,470,0
+		Type: Rectangle
+			TopLeft: -768, -597
+			BottomRight: 896, 683
+	SpawnActorOnDeath@REBUILT:
+		Actor: ezchurch
+		DeathType: EzRebuilt
+		OwnerType: InternalName
+
+EZHOUSE:
+	Inherits: ^EzGarrison
+	RenderSprites:
+		Image: v02
+	Building:
+		Footprint: __ xx xx
+		Dimensions: 2,3
+		LocalCenterOffset: 0,512,0
+	HitShape:
+		UseTargetableCellsOffsets: false
+		TargetableOffsets: -490,-512,0, 0,0,0, 0,512,0
+		Type: Rectangle
+			TopLeft: -1024, -512
+			BottomRight: 1024, 597
+	Tooltip:
+		Name: actor-ezhouse-name
+	SpawnActorOnDeath@WRECKED:
+		Actor: ezhouse.wreck
+		DeathType: EzWrecked
+		OwnerType: InternalName
+	SpawnActorOnDeath@LEFT:
+		Actor: ezhouse
+		DeathType: EzLeft
+		OwnerType: InternalName
+
+EZHOUSE.WRECK:
+	Inherits: ^EzGarrisonWreck
+	RenderSprites:
+		Image: v02
+	Building:
+		Footprint: __ xx xx
+		Dimensions: 2,3
+		LocalCenterOffset: 0,512,0
+	HitShape:
+		UseTargetableCellsOffsets: false
+		TargetableOffsets: -490,-512,0, 0,0,0, 0,512,0
+		Type: Rectangle
+			TopLeft: -1024, -512
+			BottomRight: 1024, 597
+	SpawnActorOnDeath@REBUILT:
+		Actor: ezhouse
+		DeathType: EzRebuilt
+		OwnerType: InternalName
+
+EZLIGHTHOUSE:
+	Inherits: ^EzGarrison
+	RenderSprites:
+		Image: lhus
+	Building:
+		Footprint: _ x
+		Dimensions: 1,2
+		LocalCenterOffset: 0,512,0
+	Selectable:
+		Bounds: 1024, 2048, 0, -682
+	Tooltip:
+		Name: actor-ezlighthouse-name
+	SpawnActorOnDeath@WRECKED:
+		Actor: ezlighthouse.wreck
+		DeathType: EzWrecked
+		OwnerType: InternalName
+	SpawnActorOnDeath@LEFT:
+		Actor: ezlighthouse
+		DeathType: EzLeft
+		OwnerType: InternalName
+
+EZLIGHTHOUSE.WRECK:
+	Inherits: ^EzGarrisonWreck
+	RenderSprites:
+		Image: lhus
+	Building:
+		Footprint: _ x
+		Dimensions: 1,2
+		LocalCenterOffset: 0,512,0
+	Selectable:
+		Bounds: 1024, 2048, 0, -682
+	SpawnActorOnDeath@REBUILT:
+		Actor: ezlighthouse
+		DeathType: EzRebuilt
+		OwnerType: InternalName

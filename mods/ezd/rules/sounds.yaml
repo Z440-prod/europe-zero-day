@@ -1,0 +1,267 @@
+# Sound overrides only. The files come from tools/audio/generate.py; everything else is set elsewhere.
+# Drone and rotor loops are 0.84 s with 40 ms fades; an interval of 19 ticks overlaps them at normal speed.
+EZSCOUT:
+	AmbientSound@BUZZ:
+		RequiresCondition: airborne
+		SoundFiles: ezfpv.wav
+		Interval: 19
+
+EZFPV:
+	AmbientSound@BUZZ:
+		RequiresCondition: airborne
+		SoundFiles: ezfpv.wav
+		Interval: 19
+
+EZINTERCEPT:
+	AmbientSound@BUZZ:
+		RequiresCondition: airborne
+		SoundFiles: ezfpv.wav
+		Interval: 19
+
+EZLOITER:
+	AmbientSound@BUZZ:
+		RequiresCondition: airborne
+		SoundFiles: ezloiter.wav
+		Interval: 19
+
+EZSTRIKE:
+	AmbientSound@BUZZ:
+		RequiresCondition: airborne
+		SoundFiles: ezloiter.wav
+		Interval: 19
+
+HELI:
+	AmbientSound@ROTOR:
+		RequiresCondition: airborne
+		SoundFiles: ezrotor.wav
+		Interval: 19
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+TRAN:
+	AmbientSound@ROTOR:
+		RequiresCondition: airborne
+		SoundFiles: ezrotor.wav
+		Interval: 19
+
+HIND:
+	AmbientSound@ROTOR:
+		RequiresCondition: airborne
+		SoundFiles: ezrotor.wav
+		Interval: 19
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+MH60:
+	AmbientSound@ROTOR:
+		RequiresCondition: airborne
+		SoundFiles: ezrotor.wav
+		Interval: 19
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+EZHVGUNSHIP:
+	AmbientSound@ROTOR:
+		RequiresCondition: airborne
+		SoundFiles: ezrotor.wav
+		Interval: 19
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+MIG:
+	AmbientSound@JET:
+		RequiresCondition: airborne
+		SoundFiles: ezjet.wav
+		Interval: 75
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+YAK:
+	AmbientSound@JET:
+		RequiresCondition: airborne
+		SoundFiles: ezjet.wav
+		Interval: 75
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+EZRAFALE:
+	AmbientSound@JET:
+		RequiresCondition: airborne
+		SoundFiles: ezjet.wav
+		Interval: 75
+
+EZGRIPEN:
+	AmbientSound@JET:
+		RequiresCondition: airborne
+		SoundFiles: ezjet.wav
+		Interval: 75
+
+EZHVCRUISE:
+	AmbientSound@JET:
+		RequiresCondition: airborne
+		SoundFiles: ezjet.wav
+		Interval: 75
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+^Building:
+	AmbientSound@CYBERRANSOM:
+		RequiresCondition: ez-ransom
+		SoundFiles: ezcyransom.wav
+		Interval: 100000
+
+FACT:
+	AmbientSound@CYBERGRID:
+		RequiresCondition: ez-ddos
+		SoundFiles: ezcygrid.wav
+		Interval: 100000
+	AirstrikePower@EZSTORMSHADOW:
+		LaunchSound: ezjet.wav
+		IncomingSound: ezjet.wav
+	AirstrikePower@EZFRENCHCRUISE:
+		LaunchSound: ezjet.wav
+		IncomingSound: ezjet.wav
+	AirstrikePower@EZRAID:
+		LaunchSound: ezjet.wav
+		IncomingSound: ezjet.wav
+
+POWR:
+	AmbientSound@CYBERBLACKOUT:
+		RequiresCondition: ez-blackout
+		SoundFiles: ezblackout.wav
+		Interval: 100000
+
+APWR:
+	AmbientSound@CYBERBLACKOUT:
+		RequiresCondition: ez-blackout
+		SoundFiles: ezblackout.wav
+		Interval: 100000
+
+SAM:
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+V2RL:
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+4TNK:
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+ARTY:
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+SS:
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+MSUB:
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+DD:
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+CA:
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+PT:
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+E3:
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+EZHVMLRS:
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+EZHVFIGHTER:
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+EZHVSAM:
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+^Drone:
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+^EzRadioControlled:
+	AmbientSound@CYBERTAKEOVER:
+		RequiresCondition: ez-spoofed
+		SoundFiles: ezcytakeover.wav
+		Interval: 100000
+
+ezcycmd:
+	CyberPower@GRID:
+		SelectTargetSound: ezcyarm.wav
+	CyberPower@RANSOM:
+		SelectTargetSound: ezcyarm.wav
+	CyberPower@TAKEOVER:
+		SelectTargetSound: ezcyarm.wav
+
+# The drone links have no projectile, so a weapon Report would never play: the launcher makes the noise.
+EZOPERATOR:
+	AttackSounds@LAUNCH:
+		Sounds: ezdronelaunch.wav
+
+EZSWARM:
+	AttackSounds@LAUNCH:
+		Sounds: ezdronelaunch.wav
+
+EZFPVTRUCK:
+	AttackSounds@LAUNCH:
+		Sounds: ezdronelaunch.wav
+
+EZLANCET:
+	AttackSounds@LAUNCH:
+		Sounds: ezdronelaunch.wav

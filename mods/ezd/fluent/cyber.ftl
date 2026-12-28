@@ -8,7 +8,7 @@ actor-ezcycmd =
     .name = Cyber Centre
     .description = The only cyber building. Links buildings within ten cells, which then
       work faster, and generates bandwidth for Grid Attack, Ransomware and Drone Takeover.
-      Unlocks the Cyber Shield in the Defence tab. One per commander.
+      Unlocks the Cyber Shield in the Defence tab. One per player.
       Each attack raises the trace meter; when full, the enemy sees this building.
 
 actor-ezcyfw =

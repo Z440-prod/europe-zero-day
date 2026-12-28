@@ -19,6 +19,7 @@ SHEET = ROOT / "docs/unit-stats.md"
 PEERS = (("ezchallenger", "ezleopard"), ("ezpizarro", "ezcv90"),
          ("ezmbt", "ezmbt"), ("ezifv", "ezifv"))
 RESULT_TICK = 1000
+COUNTRIES = "england france germany italy spain poland ukraine russia turkey sweden usa china eu india japan brazil".split()
 
 
 def parse(path):
@@ -159,11 +160,12 @@ def sheet(actors, weapons):
             continue
         speed = field(unit, "Mobile", "Speed") or field(unit, "Aircraft", "Speed", default="—")
         power = field(unit, "Power", "Amount", default="—")
-        country = re.search(r"~(?:bonus|infantry|vehicles|ships|aircraft|structures)\."
-                            r"(england|france|germany|italy|spain|poland|ukraine|russia|turkey|sweden)\b", prereqs)
+        # A country's own unit asks for its bonus; one that two countries share rules out all the others.
+        country = re.findall(r"~(?:bonus|tek)\.(\w+)", prereqs) or \
+            [c for c in COUNTRIES if f"~!bonus.{c}" not in prereqs]
         key = field(unit, "Tooltip", "Name") or field(unit, "DisguiseTooltip", "Name")
         title = f"{titles[key]} (`{name}`)"
-        rows.append((queue, title, country[1] if country else "—", price(unit), field(unit, "Health", "HP"),
+        rows.append((queue, title, ", ".join(country) if len(country) < 3 else "—", price(unit), field(unit, "Health", "HP"),
                      field(unit, "Armor", "Type", default="None"), speed, power, combat_stats(unit, weapons)))
     text = [
         "# Unit and structure reference", "",
@@ -171,7 +173,7 @@ def sheet(actors, weapons):
         "active mod manifest and its pinned engine rules. Each row represents one queue entry",
         "with hit points, including scenario-only unlocks. Scripted payloads, disabled legacy",
         "units and research purchases are excluded.", "",
-        "Speed is the base movement value before the shared 135% pace modifier. Prices, armour",
+        "Speed is the base movement value before the shared 155% pace modifier. Prices, armour",
         "and weapons omit bonuses, upgrades, veterancy, terrain, and conditional modifiers.",
         "Range uses cells with 1,024 subunits per cell. Weapon entries give range, burst × raw",
         "damage per shot and reload in ticks at 25 ticks per second. Armour, splash, projectile",

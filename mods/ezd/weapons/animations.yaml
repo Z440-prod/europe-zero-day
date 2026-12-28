@@ -1,0 +1,17 @@
+# Smoke behind missiles, and a crash that looks like one without hurting anything.
+EzPatrolMissile:
+	Projectile: Missile
+		TrailImage: smokey
+
+EzhvAirMissile:
+	Projectile: Missile
+		TrailImage: smokey
+
+EzhvStandoffMissile:
+	Projectile: Missile
+		TrailImage: smokey
+
+EzCrash:
+	Warhead@1Eff: CreateEffect
+		Explosions: artillery_explosion
+		ImpactSounds: kaboom22.aud

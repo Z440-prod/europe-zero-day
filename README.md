@@ -10,11 +10,14 @@ tried by a player yet, and nothing has been tested on Windows or macOS.
 ## What is in it
 
 - Ten countries: United Kingdom, France, Germany, Italy, Spain, Poland, Ukraine, Russia,
-  Turkey and Sweden, each with some units and a support power of its own.
-- Two maps: **Europe** (up to ten players) and **Central Europe** (up to four).
-- Drones and anti-drone defences, heavy weapons, cyber warfare and commander powers.
-- A short build menu: one building per job, one Strategic Command, one Cyber Centre with one
-  Cyber Shield, and at most seven support powers.
+  Turkey and Sweden. Your start position sets your country in the single-file maps, and each
+  has its flag on the base, a national tech centre, its own defence, elite unit and soldier.
+- Three single-file maps for stock OpenRA Red Alert: **Europe**, **Central Europe** and
+  **World**, on the [OpenRA Resource Center](https://resource.openra.net/).
+- Churches, houses and lighthouses that soldiers can garrison.
+- Drones and anti-drone defences, heavy weapons, cyber warfare and timed strikes. No ranks:
+  what you can do comes from what you build. Cash per kill is a lobby option, off by default.
+- A short build menu: one building per job.
 - LAN multiplayer and skirmish against computer players.
 
 ## Download
@@ -72,8 +75,8 @@ To play alone, choose **Singleplayer → Skirmish** and add computer opponents.
 - After radar, build a **Cyber Centre** for cyber warfare.
 
 [Countries and units](docs/counters-modern.md) · [Drones](docs/counters.md) ·
-[Heavy weapons](docs/counters-heavy.md) · [Cyber](docs/counters-cyber.md) ·
-[Commander and doctrines](docs/counters-progression.md) · [Stat sheet](docs/unit-stats.md)
+[Heavy weapons](docs/counters-heavy.md) · [National units](docs/counters-elite.md) · [Cyber](docs/counters-cyber.md) ·
+[Strikes and economy](docs/counters-progression.md) · [Stat sheet](docs/unit-stats.md)
 
 ## Building from source
 
@@ -95,8 +98,11 @@ If you only have OpenRA's own Red Alert (release-20250330), download `ezd-europe
 - macOS: `~/Library/Application Support/OpenRA/maps/ra/release-20250330/`
 - Linux: `~/.config/openra/maps/ra/release-20250330/`
 
-Every player needs the file. Build a Country HQ in game to get that country's units and power.
-It is lighter than the mod: no cyber warfare, no commander ranks or doctrines, and plainer terrain.
+Every player needs the file. In the lobby, OpenRA offers to download a missing map only if it is on
+the [Resource Center](https://resource.openra.net/); the host does not send it.
+Your start spot sets your country; the lobby's country box is locked. Cyber warfare, strikes and the six computer opponents (Recruit is the easy one)
+work as in the mod; the terrain is plainer. See [tools/mapedition/README.md](tools/mapedition/README.md)
+for the differences.
 
 ## Credits and licensing
 
@@ -104,8 +110,11 @@ The code, including adaptations of the OpenRA Mod SDK, Red Alert rules, content
 installer and OpenRA tiler interfaces, is distributed under [GNU GPL v3](COPYING).
 Credit goes to the OpenRA developers and contributors. Natural Earth data is public
 domain. This product includes IP2Location LITE data available from
-<https://lite.ip2location.com>. New models, graphics and map details are generated from the source here.
-The rank, reactor, doctrine and capturable-income mechanics draw inspiration from
+<https://lite.ip2location.com>. New models, sprites and map details are generated from the source here. The paintings behind the
+build icons (`tools/art/icons/`) are AI-generated images, made for this project with OpenAI's Codex image
+generation (GPT-6.3-Astra); they are not photographs or game artwork, and any rights the project has in
+them are offered under the same GPL v3.
+The reactor and capturable-income mechanics draw inspiration from
 Generals, Combined Arms and Act of War.
 
 This is an unofficial fan project. Electronic Arts has not endorsed or sponsored it.

@@ -10,10 +10,17 @@ import bpy
 from mathutils import Vector, noise
 
 PX = 1 / 24
+# The neutral tone of everything the game tints; sprite_frame() turns its brightness into palette indices 80-95.
+TEAM = (172, 164, 146)
+# Cameos show the service paint only: they have no player colour.
+livery = True
 
 
-def material(name, rgb, rough=0.65, metal=0.0, vary=0.0, glow=0.0, team=False, camo=(), scale=5.0, haze=None):
-    """camo: extra colours laid over rgb in hard-edged patches. haze: (colour, near, far) for distant scenery."""
+def material(name, rgb, rough=0.65, metal=0.0, vary=0.0, glow=0.0, team=False, camo=(), scale=5.0, haze=None,
+             coat=None):
+    """camo: extra colours laid over rgb in hard-edged patches. haze: (colour, near, far) for distant scenery.
+    coat: surfaces whose normal points up by more than this (-1 to 1) wear the player's colour instead, with the
+    same camouflage in lighter and darker shades; what faces sideways keeps the service paint."""
     if name in bpy.data.materials:
         return bpy.data.materials[name]
     mat = bpy.data.materials.new(name)
@@ -49,6 +56,8 @@ def material(name, rgb, rough=0.65, metal=0.0, vary=0.0, glow=0.0, team=False, c
             elements[0].color = (*[c * (1 - vary) for c in linear(rgb)], 1)
             elements[1].color = (*[min(1, c * (1 + vary)) for c in linear(rgb)], 1)
         links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    if coat is not None and livery:
+        painted_top(mat, coat, rgb, camo, vary)
     if haze:
         colour, near, far = haze
         distance = nodes.new("ShaderNodeCameraData")
@@ -67,12 +76,55 @@ def material(name, rgb, rough=0.65, metal=0.0, vary=0.0, glow=0.0, team=False, c
     return mat
 
 
+def upward(nodes, links, coat):
+    """A node socket: 1 where the surface faces up by more than coat."""
+    geometry, split = nodes.new("ShaderNodeNewGeometry"), nodes.new("ShaderNodeSeparateXYZ")
+    test = nodes.new("ShaderNodeMath")
+    test.operation = "GREATER_THAN"
+    test.inputs[1].default_value = coat
+    links.new(geometry.outputs["Normal"], split.inputs["Vector"])
+    links.new(split.outputs["Z"], test.inputs[0])
+    return test.outputs["Value"]
+
+
+def painted_top(mat, coat, rgb, camo, vary):
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    bsdf = nodes["Principled BSDF"]
+    base = bsdf.inputs["Base Color"]
+    mix = nodes.new("ShaderNodeMixRGB")
+    light = lambda c: c[0] * .3 + c[1] * .59 + c[2] * .11
+    tone = lambda f: (*[(v * f / 255) ** 2.2 for v in TEAM], 1)
+    # Dark paints stay a little darker than light ones.
+    own = min(1.0, max(.74, .9 * (light(rgb) / 115) ** .35))
+    if base.is_linked:
+        old = base.links[0].from_node
+        ramp = nodes.new("ShaderNodeValToRGB")
+        links.new(old.inputs["Fac"].links[0].from_socket, ramp.inputs["Fac"])
+        source, target = old.color_ramp, ramp.color_ramp
+        target.interpolation = source.interpolation
+        shades = [1, *(min(1.2, max(.74, light(c) / light(rgb))) for c in camo)] if camo else [1 - vary / 3, 1 + vary / 3]
+        while len(target.elements) < len(source.elements):
+            target.elements.new(.9)
+        for element, like, shade in zip(target.elements, source.elements, shades):
+            element.position, element.color = like.position, tone(own * shade)
+        links.new(old.outputs["Color"], mix.inputs["Color1"])
+        links.new(ramp.outputs["Color"], mix.inputs["Color2"])
+    else:
+        mix.inputs["Color1"].default_value, mix.inputs["Color2"].default_value = base.default_value, tone(own)
+    links.new(upward(nodes, links, coat), mix.inputs["Fac"])
+    links.new(mix.outputs["Color"], base)
+    mat["coat"] = coat
+
+
 class Builder:
     """Adds parts to a group (an empty), so a turret or rotor can be rendered or turned on its own."""
 
     def __init__(self):
         self.groups = {}
         self.spinners = []
+        # The animation state being modelled: movement phase and, for weapons, 1 just fired, 2 reloading.
+        self.step = self.fire = self.spin = 0
+        self.portrait = False
 
     def group(self, name):
         if name not in self.groups:
@@ -242,7 +294,7 @@ def paints(m):
         green=m("green", (70, 220, 90), glow=1.8),
         amber=m("amber", (250, 176, 50), glow=2.0),
         brass=m("brass", (176, 134, 56), 0.35, 0.8),
-        team=m("team", (172, 164, 146), 0.55, 0.1, team=True),
+        team=m("team", TEAM, 0.55, 0.1, team=True),
     )
 
 

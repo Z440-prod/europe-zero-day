@@ -97,7 +97,7 @@ APC:
 EZMBT:
 	Inherits: 2TNK
 	Buildable:
-		Prerequisites: fix, ~techlevel.medium, ~!bonus.england, ~!bonus.germany, ~!bonus.italy
+		Prerequisites: fix, ~techlevel.medium, ~!bonus.england, ~!bonus.germany, ~!bonus.italy, ~!bonus.usa, ~!bonus.china, ~!bonus.eu, ~!bonus.india, ~!bonus.japan
 		Description: actor-ezmbt.description
 	Tooltip:
 		Name: actor-ezmbt.name
@@ -114,7 +114,7 @@ EZMBT:
 	RevealsShroud:
 		Range: 7c0
 	Turreted:
-		TurnSpeed: 32
+		TurnSpeed: 48
 	Armament:
 		Weapon: EzSmoothbore
 
@@ -122,7 +122,7 @@ EZIFV:
 	Inherits: APC
 	Buildable:
 		BuildPaletteOrder: 150
-		Prerequisites: ~techlevel.low, ~!bonus.spain, ~!bonus.poland, ~!bonus.sweden
+		Prerequisites: ~techlevel.low, ~!bonus.spain, ~!bonus.poland, ~!bonus.sweden, ~!bonus.brazil
 		Description: actor-ezifv.description
 	Tooltip:
 		Name: actor-ezifv.name
@@ -141,7 +141,7 @@ EZIFV:
 	-AttackFrontal:
 	AttackTurreted:
 	Turreted:
-		TurnSpeed: 48
+		TurnSpeed: 64
 	WithSpriteTurret:
 	Armament:
 		Weapon: EzAutocannon
@@ -219,7 +219,6 @@ EZSEA:
 		Weapon: EzSeaCharge
 	AttackFrontal:
 		FacingTolerance: 96
-		PauseOnCondition: ez-jammed
 	GrantConditionOnAttack:
 		Condition: spent
 	KillsSelf:
@@ -234,12 +233,12 @@ EZSWARM:
 	Buildable:
 		Queue: Vehicle
 		BuildPaletteOrder: 245
-		Prerequisites: ezhub, dome, ~techlevel.medium, ~!bonus.ukraine, ~!bonus.russia
+		Prerequisites: ezhub, dome, ~techlevel.medium, ~!bonus.ukraine, ~!bonus.russia, ~!bonus.china
 		Description: actor-ezswarm.description
 	Tooltip:
 		Name: actor-ezswarm.name
 	Valued:
-		Cost: 1550
+		Cost: 1400
 	Health:
 		HP: 16500
 	Armor:
@@ -264,9 +263,12 @@ EZSWARM:
 		AddToArmyValue: true
 
 # Launched drones have limited fuel, including after a cancelled order or a hijack.
+# They are free, so shooting one down pays nothing.
 EZMICRO:
 	Inherits: EZFPV
 	-Buildable:
+	-GrantConditionOnPrerequisite@GLOBALBOUNTY:
+	-GivesBounty:
 	RenderSprites:
 		Image: ezfpv
 	-MapEditorData:
@@ -284,10 +286,14 @@ EZMICRO:
 EZLOITERROUND:
 	Inherits: EZLOITER
 	-Buildable:
+	-GrantConditionOnPrerequisite@GLOBALBOUNTY:
+	-GivesBounty:
 	RenderSprites:
 		Image: ezloiter
 	-MapEditorData:
 	-ActorLostNotification:
+	Armament:
+		Weapon: EzLancetCharge
 	Valued:
 		Cost: 170
 	KillsSelf@BATTERY:
@@ -315,7 +321,7 @@ ARTY:
 
 HELI:
 	Buildable:
-		Prerequisites: ~afld, atek, ~techlevel.high, ~!bonus.italy, ~!bonus.turkey
+		Prerequisites: ~afld, atek, ~techlevel.high, ~!bonus.italy, ~!bonus.turkey, ~!bonus.brazil
 		Description: actor-ezheli.description
 	Tooltip:
 		Name: actor-ezheli.name
@@ -327,7 +333,7 @@ HELI:
 		InitialStanceAI: AttackAnything
 	Aircraft:
 		Speed: 165
-		TurnSpeed: 26
+		TurnSpeed: 36
 	Valued:
 		Cost: 1600
 
@@ -350,19 +356,21 @@ EZLASER:
 
 EZHVFIGHTER:
 	Buildable:
-		Prerequisites: ~afld, techcenter, ~techlevel.high, ~!bonus.france, ~!bonus.sweden
+		Prerequisites: ~afld, techcenter, ~techlevel.high, ~!bonus.france, ~!bonus.sweden, ~!bonus.eu
 
 EZHVMLRS:
 	Buildable:
-		Prerequisites: techcenter, ~techlevel.high, ~!bonus.russia
+		Prerequisites: techcenter, ~techlevel.high, ~!bonus.russia, ~!bonus.india
 
 SS:
 	Buildable:
 		Prerequisites: ~syrd, ~techlevel.low, ~!bonus.spain
+	Valued:
+		Cost: 1100
 
 EZSTRIKE:
 	Buildable:
-		Prerequisites: ~ezhub, atek, ~techlevel.high, ~!bonus.turkey
+		Prerequisites: ~ezhub, atek, ~techlevel.high, ~!bonus.turkey, ~!bonus.usa
 
 # The national variants replace one shared production slot each.
 ^BaseWorld:
@@ -398,7 +406,7 @@ EZCHALLENGER:
 	Mobile:
 		Speed: 72
 	Turreted:
-		TurnSpeed: 26
+		TurnSpeed: 40
 
 EZDRAGONFIRE:
 	Inherits: EZLASER
@@ -413,6 +421,7 @@ EZDRAGONFIRE:
 		HP: 35000
 	Armament:
 		Weapon: EzDragonFire
+		MuzzleSequence: muzzle
 	RevealsShroud:
 		Range: 10c0
 	WithRangeCircle:
@@ -430,7 +439,7 @@ EZCAESAR:
 	Tooltip:
 		Name: actor-ezcaesar.name
 	Valued:
-		Cost: 1000
+		Cost: 950
 	Health:
 		HP: 11500
 	Mobile:
@@ -442,7 +451,8 @@ EZCAESAR:
 EZRAFALE:
 	Inherits: EZHVFIGHTER
 	Buildable:
-		Prerequisites: ~afld, techcenter, ~techlevel.high, ~bonus.france
+		# Prerequisites cannot say "or": everyone except France and the EU is ruled out.
+		Prerequisites: ~afld, techcenter, ~techlevel.high, ~!bonus.england, ~!bonus.germany, ~!bonus.italy, ~!bonus.spain, ~!bonus.poland, ~!bonus.ukraine, ~!bonus.russia, ~!bonus.turkey, ~!bonus.sweden, ~!bonus.usa, ~!bonus.china, ~!bonus.india, ~!bonus.japan, ~!bonus.brazil
 		Description: actor-ezrafale.description
 	Tooltip:
 		Name: actor-ezrafale.name
@@ -461,7 +471,8 @@ EZRAFALE:
 EZLEOPARD:
 	Inherits: EZMBT
 	Buildable:
-		Prerequisites: fix, ~techlevel.medium, ~bonus.germany
+		# Prerequisites cannot say "or": everyone except Germany and the EU is ruled out.
+		Prerequisites: fix, ~techlevel.medium, ~!bonus.england, ~!bonus.france, ~!bonus.italy, ~!bonus.spain, ~!bonus.poland, ~!bonus.ukraine, ~!bonus.russia, ~!bonus.turkey, ~!bonus.sweden, ~!bonus.usa, ~!bonus.china, ~!bonus.india, ~!bonus.japan, ~!bonus.brazil
 		Description: actor-ezleopard.description
 	Tooltip:
 		Name: actor-ezleopard.name
@@ -537,7 +548,7 @@ EZPIZARRO:
 	Valued:
 		Cost: 1000
 	Health:
-		HP: 35000
+		HP: 38000
 	Mobile:
 		Speed: 104
 	Cargo:
@@ -551,7 +562,7 @@ EZS80:
 	Tooltip:
 		Name: actor-ezs80.name
 	Valued:
-		Cost: 1050
+		Cost: 1200
 	Health:
 		HP: 28000
 	Mobile:
@@ -601,7 +612,7 @@ EZFPVTRUCK:
 	Tooltip:
 		Name: actor-ezfpvtruck.name
 	Valued:
-		Cost: 1650
+		Cost: 1550
 	Health:
 		HP: 14500
 	Mobile:
@@ -652,7 +663,7 @@ EZLANCET:
 	Tooltip:
 		Name: actor-ezlancet.name
 	Valued:
-		Cost: 1600
+		Cost: 1500
 	Health:
 		HP: 15500
 	Mobile:
@@ -708,7 +719,7 @@ EZCV90:
 	Tooltip:
 		Name: actor-ezcv90.name
 	Valued:
-		Cost: 950
+		Cost: 900
 	Health:
 		HP: 31500
 	Mobile:
@@ -729,7 +740,7 @@ EZGRIPEN:
 		HP: 7800
 	Aircraft:
 		Speed: 315
-		TurnSpeed: 32
+		TurnSpeed: 36
 	-Cloak:
 
 # National powers charge on the construction yard once radar is available.
@@ -791,7 +802,8 @@ FACT:
 	SpawnActorPower@EZSURGE:
 		EffectImage: explosion
 		OrderName: EzSurge
-		Prerequisites: ~bonus.germany, ~dome
+		# Prerequisites cannot say "or": everyone except Germany and the EU is ruled out.
+		Prerequisites: ~!bonus.england, ~!bonus.france, ~!bonus.italy, ~!bonus.spain, ~!bonus.poland, ~!bonus.ukraine, ~!bonus.russia, ~!bonus.turkey, ~!bonus.sweden, ~!bonus.usa, ~!bonus.china, ~!bonus.india, ~!bonus.japan, ~!bonus.brazil, ~dome
 		PauseOnCondition: build-incomplete || ez-ddos || ez-ransom
 		IconImage: eznational
 		Icon: surge
@@ -1043,3 +1055,10 @@ CRATE:
 	-GiveUnitCrateAction@msub:
 	GiveUnitCrateAction@1tnk:
 		Units: ezifv
+
+# Destroyers are the answer to submarines.
+DD:
+	Buildable:
+		Prerequisites: ~syrd, dome, ~techlevel.medium, ~!bonus.japan
+	Health:
+		HP: 60000

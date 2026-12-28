@@ -54,57 +54,94 @@ ezhvcruise:
 ezhvsam:
 	make:
 		Filename: ezhv_sam.png
+		Start: 16
+		Length: 12
+		Tick: 70
 	idle:
 		Filename: ezhv_sam.png
+		Length: 8
+		Tick: 120
 	damaged-idle:
 		Filename: ezhv_sam.png
-		Start: 1
+		Start: 8
+		Length: 8
+		Tick: 120
 	turret:
 		Filename: ezhv_sam.png
-		Start: 2
+		Start: 28
 		Facings: 32
+	muzzle:
+		Filename: ezfx_launch.png
+		Length: 6
+		Facings: 8
+		Tick: 80
 	icon:
 		Filename: ezhv_samicon.png
 
 ezhvcms:
 	make:
 		Filename: ezhv_cms.png
+		Start: 16
+		Length: 12
+		Tick: 70
 	idle:
 		Filename: ezhv_cms.png
+		Length: 8
+		Tick: 120
 	damaged-idle:
 		Filename: ezhv_cms.png
-		Start: 1
+		Start: 8
+		Length: 8
+		Tick: 120
 	icon:
 		Filename: ezhv_cmsicon.png
 
 ezhvhsm:
 	make:
 		Filename: ezhv_hsm.png
+		Start: 16
+		Length: 12
+		Tick: 70
 	idle:
 		Filename: ezhv_hsm.png
+		Length: 8
+		Tick: 120
 	damaged-idle:
 		Filename: ezhv_hsm.png
-		Start: 1
+		Start: 8
+		Length: 8
+		Tick: 120
 	icon:
 		Filename: ezhv_hsmicon.png
 
 ezhvbmb:
 	make:
 		Filename: ezhv_bmb.png
+		Start: 16
+		Length: 12
+		Tick: 70
 	idle:
 		Filename: ezhv_bmb.png
+		Length: 8
+		Tick: 120
 	damaged-idle:
 		Filename: ezhv_bmb.png
-		Start: 1
+		Start: 8
+		Length: 8
+		Tick: 120
 	icon:
 		Filename: ezhv_bmbicon.png
 
 ezhvhypermissile:
 	up:
-		Filename: ezhv_hyperup.png
+		Filename: ezfx_hyperup.png
+		Length: 4
+		Tick: 60
 		ZOffset: 1023
 	down:
-		Filename: ezhv_hyperdown.png
+		Filename: ezfx_hyperdown.png
+		Length: 4
+		Tick: 60
 		ZOffset: 1023
 
 ezhvpowers:

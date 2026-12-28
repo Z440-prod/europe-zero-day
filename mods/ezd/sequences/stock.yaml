@@ -1,0 +1,447 @@
+# Written by tools/art/stock.py.
+
+harv:
+	idle:
+		Filename: ezharv.png
+		Start: 0
+		Length: 1
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ezharv.png
+		Start: 0
+		Length: 3
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	harvest:
+		Filename: ezharv.png
+		Start: 96
+		Length: 4
+		Stride: 4
+		Facings: 8
+		UseClassicFacings: False
+		Tick: 70
+	dock:
+		Filename: ezharv.png
+		Start: 128
+		Length: 4
+		Tick: 110
+	dock-loop:
+		Filename: ezharv.png
+		Start: 132
+		Length: 4
+		Tick: 90
+
+harvhalf:
+	idle:
+		Filename: ezharvhalf.png
+		Start: 0
+		Length: 1
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ezharvhalf.png
+		Start: 0
+		Length: 3
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	harvest:
+		Filename: ezharvhalf.png
+		Start: 96
+		Length: 4
+		Stride: 4
+		Facings: 8
+		UseClassicFacings: False
+		Tick: 70
+	dock:
+		Filename: ezharvhalf.png
+		Start: 128
+		Length: 4
+		Tick: 110
+	dock-loop:
+		Filename: ezharvhalf.png
+		Start: 132
+		Length: 4
+		Tick: 90
+
+harvempty:
+	idle:
+		Filename: ezharvempty.png
+		Start: 0
+		Length: 1
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ezharvempty.png
+		Start: 0
+		Length: 3
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+	harvest:
+		Filename: ezharvempty.png
+		Start: 96
+		Length: 4
+		Stride: 4
+		Facings: 8
+		UseClassicFacings: False
+		Tick: 70
+	dock:
+		Filename: ezharvempty.png
+		Start: 128
+		Length: 4
+		Tick: 110
+	dock-loop:
+		Filename: ezharvempty.png
+		Start: 132
+		Length: 4
+		Tick: 90
+
+mcv:
+	idle:
+		Filename: ezmcv.png
+		Start: 0
+		Length: 1
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+	move:
+		Filename: ezmcv.png
+		Start: 0
+		Length: 3
+		Stride: 3
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 70
+
+hhusk:
+	idle:
+		Filename: ezhhusk.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 110
+		ZOffset: -1023
+
+hhusk2:
+	idle:
+		Filename: ezhhusk2.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 110
+		ZOffset: -1023
+
+mcvhusk:
+	idle:
+		Filename: ezmcvhusk.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 110
+		ZOffset: -1023
+
+ca:
+	idle:
+		Filename: ezca.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 220
+	turret:
+		Filename: ezcaturret.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 32
+		UseClassicFacings: False
+
+dd:
+	idle:
+		Filename: ezdd.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 220
+	turret:
+		Filename: ezddturret.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 32
+		UseClassicFacings: False
+
+ss:
+	idle:
+		-InterpolatedFacings:
+		Filename: ezss.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 220
+
+lst:
+	idle:
+		Filename: ezlst.png
+		Start: 0
+		Length: 4
+		Stride: 8
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 220
+	open:
+		Filename: ezlst.png
+		Start: 4
+		Length: 4
+		Stride: 8
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 150
+	close:
+		Filename: ezlst.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 150
+		Frames: 7, 6, 5, 4, 15, 14, 13, 12, 23, 22, 21, 20, 31, 30, 29, 28, 39, 38, 37, 36, 47, 46, 45, 44, 55, 54, 53, 52, 63, 62, 61, 60, 71, 70, 69, 68, 79, 78, 77, 76, 87, 86, 85, 84, 95, 94, 93, 92, 103, 102, 101, 100, 111, 110, 109, 108, 119, 118, 117, 116, 127, 126, 125, 124, 135, 134, 133, 132, 143, 142, 141, 140, 151, 150, 149, 148, 159, 158, 157, 156, 167, 166, 165, 164, 175, 174, 173, 172, 183, 182, 181, 180, 191, 190, 189, 188, 199, 198, 197, 196, 207, 206, 205, 204, 215, 214, 213, 212, 223, 222, 221, 220, 231, 230, 229, 228, 239, 238, 237, 236, 247, 246, 245, 244, 255, 254, 253, 252
+	unload:
+		Filename: ezlst.png
+		Start: 7
+		Length: 1
+		Stride: 8
+		Facings: 32
+		UseClassicFacings: False
+		ZOffset: -511
+
+medi:
+	stand:
+		Filename: ezmedi.png
+		Start: 0
+		Length: 1
+		Stride: 1
+		Facings: 8
+	run:
+		Filename: ezmedi.png
+		Start: 8
+		Length: 6
+		Stride: 6
+		Facings: 8
+		Tick: 80
+	prone-stand:
+		Filename: ezmedi.png
+		Start: 56
+		Length: 1
+		Stride: 1
+		Facings: 8
+	prone-run:
+		Filename: ezmedi.png
+		Start: 64
+		Length: 4
+		Stride: 4
+		Facings: 8
+		Tick: 130
+	liedown:
+		Filename: ezmedi.png
+		Start: 96
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	standup:
+		Filename: ezmedi.png
+		Start: 112
+		Length: 2
+		Stride: 2
+		Facings: 8
+		Tick: 80
+	parachute:
+		Filename: ezmedi.png
+		Start: 128
+		Length: 1
+		Stride: 1
+		Facings: 1
+	die1:
+		Filename: ezmedi.png
+		Start: 139
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die2:
+		Filename: ezmedi.png
+		Start: 148
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die3:
+		Filename: ezmedi.png
+		Start: 157
+		Length: 9
+		Stride: 9
+		Facings: 1
+		Tick: 90
+	die4:
+		Filename: ezmedi.png
+		Start: 166
+		Length: 11
+		Stride: 11
+		Facings: 1
+		Tick: 80
+	die5:
+		Filename: ezmedi.png
+		Start: 177
+		Length: 14
+		Stride: 14
+		Facings: 1
+		Tick: 90
+	heal:
+		Filename: ezmedi.png
+		Start: 191
+		Length: 10
+		Stride: 10
+		Facings: 8
+		Tick: 120
+	prone-heal:
+		Filename: ezmedi.png
+		Start: 271
+		Length: 8
+		Stride: 8
+		Facings: 8
+		Tick: 120
+	idle:
+		Filename: ezmedi.png
+		Start: 129
+		Length: 10
+		Stride: 10
+		Facings: 1
+		Tick: 160
+
+ezrafale:
+	idle:
+		Filename: ezrafale.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 110
+
+ezgripen:
+	idle:
+		Filename: ezgripen.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 110
+
+ezhvfighter:
+	idle:
+		Filename: ezhv_fighter.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 110
+
+ezhvbomber:
+	idle:
+		Filename: ezhv_bomber.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 110
+
+ezhvcruise:
+	idle:
+		Filename: ezhv_cruise.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 80
+
+ezsea:
+	idle:
+		Filename: ezsea.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 160
+
+ezmagura:
+	idle:
+		Filename: ezmagura.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 180
+
+ezs80:
+	idle:
+		Filename: ezs80.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 240
+
+ezskyranger:
+	turret:
+		Filename: ezskyranger-turret.png
+		Start: 0
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 140
+
+ezhvrail:
+	turret:
+		Filename: ezhv_rail.png
+		Start: 96
+		Length: 4
+		Stride: 4
+		Facings: 32
+		UseClassicFacings: False
+		Tick: 90
+
+ezfx:
+	ddos:
+		Filename: ezfx_ddos.png
+		Length: 8
+		Tick: 90
+		ZOffset: 1023

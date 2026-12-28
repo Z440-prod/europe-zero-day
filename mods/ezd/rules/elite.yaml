@@ -1,0 +1,1145 @@
+# What a national tech centre unlocks: one defence, one elite unit and one soldier for each country.
+# The centres provide tek.<country>, the match provides ez.nations. Counters are in docs/counters-elite.md.
+
+# Defences
+^EzNationalDefence:
+	Inherits: ^Defense
+	Inherits@IDISABLE: ^DisableOnLowPowerOrPowerDown
+	Buildable:
+		Queue: Defense
+		BuildPaletteOrder: 500
+	Health:
+		HP: 60000
+	Armor:
+		Type: Heavy
+	BodyOrientation:
+		QuantizedFacings: 32
+	DetectCloaked:
+		Range: 6c0
+		RequiresCondition: !disabled
+
+^EzNationalTurret:
+	Inherits: ^EzNationalDefence
+	Turreted:
+		TurnSpeed: 60
+		InitialFacing: 192
+		RealignDelay: -1
+		RequiresCondition: !build-incomplete
+	WithSpriteTurret:
+		RequiresCondition: !build-incomplete
+		Recoils: false
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete || ez-ransom
+	WithMuzzleOverlay:
+
+EZSKYSABRE:
+	Inherits: ^EzNationalTurret
+	Inherits@AUTOTARGET: ^AutoTargetAir
+	Inherits@shape: ^2x2Shape
+	Selectable:
+		Bounds: 2048, 2048
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Buildable:
+		Prerequisites: ~tek.england, ~ez.nations
+		Description: actor-ezskysabre.description
+	Tooltip:
+		Name: actor-ezskysabre.name
+	Valued:
+		Cost: 1600
+	RevealsShroud:
+		Range: 12c0
+	Armament:
+		Weapon: EzSkySabreMissile
+		LocalOffset: 235,-90,600, 235,90,600, 235,-270,600, 235,270,600
+		MuzzleSequence: muzzle
+	RenderRangeCircle:
+		RangeCircleType: aa
+	Power:
+		Amount: -80
+
+EZFORTGUN:
+	Inherits: ^EzNationalTurret
+	Inherits@AUTOTARGET: ^AutoTargetGround
+	Inherits@shape: ^2x2Shape
+	Selectable:
+		Bounds: 2048, 2048
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Buildable:
+		Prerequisites: ~tek.france, ~ez.nations
+		Description: actor-ezfortgun.description
+	Tooltip:
+		Name: actor-ezfortgun.name
+	Valued:
+		Cost: 1800
+	Health:
+		HP: 110000
+	RevealsShroud:
+		Range: 9c0
+	Turreted:
+		TurnSpeed: 20
+	Armament:
+		Weapon: EzFortressShell
+		LocalOffset: 1158,0,360
+		MuzzleSequence: muzzle
+	AttackTurreted:
+		TargetFrozenActors: True
+		ForceFireIgnoresActors: True
+	Power:
+		Amount: -40
+
+EZRAILGUN:
+	Inherits: ^EzNationalTurret
+	Inherits@AUTOTARGET: ^AutoTargetGround
+	Inherits@shape: ^2x2Shape
+	Selectable:
+		Bounds: 2048, 2048
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Buildable:
+		Prerequisites: ~tek.germany, ~ez.nations
+		Description: actor-ezrailgun.description
+	Tooltip:
+		Name: actor-ezrailgun.name
+	Valued:
+		Cost: 1700
+	RevealsShroud:
+		Range: 8c512
+	Armament:
+		Weapon: EzRailTurretShot
+		LocalOffset: 1086,0,353
+		MuzzleSequence: muzzle
+	Power:
+		Amount: -100
+
+EZRAPID76:
+	Inherits: ^EzNationalTurret
+	Inherits@AUTOTARGET: ^AutoTargetAll
+	Buildable:
+		Prerequisites: ~tek.italy, ~ez.nations
+		Description: actor-ezrapid76.description
+	Tooltip:
+		Name: actor-ezrapid76.name
+	Valued:
+		Cost: 1600
+	RevealsShroud:
+		Range: 9c0
+	Turreted:
+		TurnSpeed: 100
+	Armament@GROUND:
+		Weapon: EzRapid76Ground
+		LocalOffset: 796,0,337
+		MuzzleSequence: muzzle
+	Armament@AIR:
+		Weapon: EzRapid76Air
+		LocalOffset: 796,0,337
+		MuzzleSequence: muzzle
+	Power:
+		Amount: -60
+
+# Its turret is not drawn. AttackOmni would hold on to a target that has come inside the minimum range.
+EZMORTARBUNKER:
+	Inherits: ^EzNationalDefence
+	Inherits@AUTOTARGET: ^AutoTargetGround
+	Buildable:
+		Prerequisites: ~tek.spain, ~ez.nations
+		Description: actor-ezmortarbunker.description
+	Tooltip:
+		Name: actor-ezmortarbunker.name
+	Valued:
+		Cost: 1300
+	Health:
+		HP: 90000
+	RevealsShroud:
+		Range: 9c0
+	Armament:
+		Weapon: EzBunkerMortar
+		LocalOffset: 0,0,450
+		MuzzleSequence: muzzle
+	WithMuzzleOverlay:
+	Turreted:
+		TurnSpeed: 512
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete || ez-ransom
+	Power:
+		Amount: -20
+
+EZPILICA:
+	Inherits: ^EzNationalTurret
+	Inherits@AUTOTARGET: ^AutoTargetAir
+	Buildable:
+		Prerequisites: ~tek.poland, ~ez.nations
+		Description: actor-ezpilica.description
+	Tooltip:
+		Name: actor-ezpilica.name
+	Valued:
+		Cost: 1200
+	RevealsShroud:
+		Range: 9c0
+	Turreted:
+		TurnSpeed: 100
+	Armament@GUN:
+		Weapon: EzPilicaGun
+		LocalOffset: 637,94,425, 637,-94,425
+		MuzzleSequence: muzzle
+	Armament@MISSILE:
+		Weapon: EzPilicaMissile
+		LocalOffset: 282,350,340
+	RenderRangeCircle:
+		RangeCircleType: aa
+	Power:
+		Amount: -50
+
+# Launches real drones, so anti-air fire, lasers and jammers stop them.
+EZFPVNEST:
+	Inherits: ^EzNationalDefence
+	Inherits@AUTOTARGET: ^AutoTargetGround
+	Inherits@shape: ^2x2Shape
+	Selectable:
+		Bounds: 2048, 2048
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Buildable:
+		Prerequisites: ~tek.ukraine, ~ez.nations
+		Description: actor-ezfpvnest.description
+	Tooltip:
+		Name: actor-ezfpvnest.name
+	Valued:
+		Cost: 1800
+	RevealsShroud:
+		Range: 9c0
+	Armament:
+		Weapon: EzFpvLink
+		LocalOffset: -456,256,200, -456,-256,200, -456,708,200, -456,-708,200
+	ReloadDelayMultiplier@NEST:
+		Modifier: 120
+	LaunchDrone:
+	Turreted:
+		TurnSpeed: 512
+	AttackTurreted:
+		PauseOnCondition: disabled || build-incomplete || ez-ransom
+	Power:
+		Amount: -50
+
+EZPANTSIR:
+	Inherits: ^EzNationalTurret
+	Inherits@AUTOTARGET: ^AutoTargetAll
+	Buildable:
+		Prerequisites: ~tek.russia, ~ez.nations
+		Description: actor-ezpantsir.description
+	Tooltip:
+		Name: actor-ezpantsir.name
+	Valued:
+		Cost: 1600
+	RevealsShroud:
+		Range: 10c0
+	Armament@MISSILE:
+		Weapon: EzPantsirMissile
+		LocalOffset: 232,370,328, 232,-370,328
+	Armament@GUN:
+		Weapon: EzPantsirGun
+		LocalOffset: 507,230,249, 507,-230,249
+		MuzzleSequence: muzzle
+	Power:
+		Amount: -70
+
+EZKORKUT:
+	Inherits: ^EzNationalTurret
+	Inherits@AUTOTARGET: ^AutoTargetAll
+	Buildable:
+		Prerequisites: ~tek.turkey, ~ez.nations
+		Description: actor-ezkorkut.description
+	Tooltip:
+		Name: actor-ezkorkut.name
+	Valued:
+		Cost: 1400
+	RevealsShroud:
+		Range: 9c0
+	Turreted:
+		TurnSpeed: 100
+	Armament@AIR:
+		Weapon: EzKorkutAir
+		LocalOffset: 760,145,418, 760,-145,418
+		MuzzleSequence: muzzle
+	Armament@GROUND:
+		Weapon: EzKorkutGround
+		LocalOffset: 760,145,418, 760,-145,418
+		MuzzleSequence: muzzle
+	AutoTargetPriority@DRONE:
+		ValidTargets: Drone
+		Priority: 2
+	Power:
+		Amount: -50
+
+EZRBS15:
+	Inherits: ^EzNationalTurret
+	Inherits@AUTOTARGET: ^AutoTargetGround
+	Inherits@shape: ^2x2Shape
+	Selectable:
+		Bounds: 2048, 2048
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Buildable:
+		Prerequisites: ~tek.sweden, ~ez.nations
+		Description: actor-ezrbs15.description
+	Tooltip:
+		Name: actor-ezrbs15.name
+	Valued:
+		Cost: 1900
+	RevealsShroud:
+		Range: 13c0
+	Armament:
+		Weapon: EzCoastMissile
+		LocalOffset: 452,265,468, 452,-265,468
+		MuzzleSequence: muzzle
+	Power:
+		Amount: -70
+
+# Elite tanks: the same class, one strength each.
+^EzEliteTank:
+	Buildable:
+		BuildPaletteOrder: 500
+		BuildLimit: 3
+		BuildDurationModifier: 100
+	RevealsShroud:
+		Range: 8c0
+
+# Speed
+EZLECLERC:
+	Inherits: EZMBT
+	Inherits@ELITE: ^EzEliteTank
+	Buildable:
+		Prerequisites: ~tek.france, ~ez.nations
+		Description: actor-ezleclerc.description
+	Tooltip:
+		Name: actor-ezleclerc.name
+	Valued:
+		Cost: 2600
+	Health:
+		HP: 111000
+	Mobile:
+		Speed: 122
+		TurnSpeed: 44
+	Turreted:
+		TurnSpeed: 64
+	Armament:
+		Weapon: EzLeclercGun
+		LocalOffset: 960,0,235
+
+# Firepower
+EZPANTHER:
+	Inherits: EZMBT
+	Inherits@ELITE: ^EzEliteTank
+	Buildable:
+		Prerequisites: ~tek.germany, ~ez.nations
+		Description: actor-ezpanther.description
+	Tooltip:
+		Name: actor-ezpanther.name
+	Valued:
+		Cost: 3000
+	Health:
+		HP: 120000
+	Mobile:
+		Speed: 82
+	Armament:
+		Weapon: Ez130mm
+		LocalOffset: 1140,0,240
+
+# Self-repair
+EZARIETE:
+	Inherits: EZMBT
+	Inherits@ELITE: ^EzEliteTank
+	Buildable:
+		Prerequisites: ~tek.italy, ~ez.nations
+		Description: actor-ezariete.description
+	Tooltip:
+		Name: actor-ezariete.name
+	Valued:
+		Cost: 2600
+	Health:
+		HP: 103000
+	Armament:
+		Weapon: EzArieteGun
+		LocalOffset: 995,0,235
+	ChangesHealth@REPAIR:
+		Step: 0
+		PercentageStep: 1
+		Delay: 45
+		StartIfBelow: 100
+
+# Range
+EZLEO2E:
+	Inherits: EZMBT
+	Inherits@ELITE: ^EzEliteTank
+	Buildable:
+		Prerequisites: ~tek.spain, ~ez.nations
+		Description: actor-ezleo2e.description
+	Tooltip:
+		Name: actor-ezleo2e.name
+	Valued:
+		Cost: 2700
+	Health:
+		HP: 126000
+	Mobile:
+		Speed: 88
+	RevealsShroud:
+		Range: 9c0
+	AutoTarget:
+		ScanRadius: 8
+	Armament:
+		Weapon: EzLongGun
+		LocalOffset: 1105,0,230
+
+# Shoots at aircraft too
+EZK2:
+	Inherits: EZMBT
+	Inherits@ELITE: ^EzEliteTank
+	Inherits@AUTOTARGET: ^AutoTargetAllAssaultMove
+	Buildable:
+		Prerequisites: ~tek.poland, ~ez.nations
+		Description: actor-ezk2.description
+	Tooltip:
+		Name: actor-ezk2.name
+	Valued:
+		Cost: 2700
+	Health:
+		HP: 122000
+	Mobile:
+		Speed: 92
+	Armament:
+		Weapon: EzK2Gun
+		LocalOffset: 1055,0,217
+	Armament@AIR:
+		Weapon: EzK2AirShell
+		LocalOffset: 1055,0,217
+
+# Active protection: about half of the missiles aimed near it miss, and drones close to it are jammed.
+EZARMATA:
+	Inherits: EZMBT
+	Inherits@ELITE: ^EzEliteTank
+	Buildable:
+		Prerequisites: ~tek.russia, ~ez.nations
+		Description: actor-ezarmata.description
+	Tooltip:
+		Name: actor-ezarmata.name
+	Valued:
+		Cost: 2900
+	Health:
+		HP: 126000
+	Mobile:
+		Speed: 84
+	Armament:
+		Weapon: EzArmataGun
+		LocalOffset: 1070,0,258
+	# Engine: jammers keep working while their vehicle is inside a transport.
+	Passenger:
+		CargoCondition: in-transport
+	JamsMissiles:
+		Range: 2c0
+		Chance: 50
+		RequiresCondition: !in-transport
+		DeflectionRelationships: Neutral, Enemy
+	ProximityExternalCondition@DRONES:
+		Condition: ez-jammed
+		Range: 3c0
+		RequiresCondition: !in-transport
+		ValidRelationships: Enemy
+
+# Armour
+EZSTRV122:
+	Inherits: EZMBT
+	Inherits@ELITE: ^EzEliteTank
+	Buildable:
+		Prerequisites: ~tek.sweden, ~ez.nations
+		Description: actor-ezstrv122.description
+	Tooltip:
+		Name: actor-ezstrv122.name
+	Valued:
+		Cost: 2800
+	Health:
+		HP: 160000
+	Mobile:
+		Speed: 72
+	Armament:
+		Weapon: EzStrvGun
+		LocalOffset: 995,0,240
+
+# Other elite units
+EZAPACHE:
+	Inherits: EZHVGUNSHIP
+	Buildable:
+		BuildPaletteOrder: 500
+		BuildLimit: 3
+		BuildDurationModifier: 100
+		Prerequisites: ~afld, ~tek.england, ~ez.nations
+		Description: actor-ezapache.description
+	Tooltip:
+		Name: actor-ezapache.name
+	Valued:
+		Cost: 2700
+	Health:
+		HP: 25000
+	Aircraft:
+		Speed: 160
+		TurnSpeed: 36
+	Armament@GUN:
+		Weapon: EzLongbowGun
+		LocalOffset: 675,0,-85
+	Armament@MISSILE:
+		Weapon: EzLongbowMissile
+		LocalOffset: 110,-495,-61, 110,495,-61
+	AmmoPool:
+		Ammo: 40
+	Rearmable:
+		RearmActors: afld
+	WithIdleOverlay@ROTORAIR:
+		Offset: -36,0,200
+	WithIdleOverlay@ROTORGROUND:
+		Offset: -36,0,200
+	SpawnActorOnDeath:
+		Actor: ezapache.husk
+
+EZAPACHE.Husk:
+	Inherits: EZHVGUNSHIP.Husk
+	Tooltip:
+		Name: actor-ezapache.name
+	RenderSprites:
+		Image: ezapache
+	WithIdleOverlay:
+		Offset: -36,0,200
+
+EZNEPTUNE:
+	Inherits: EZHVMLRS
+	Buildable:
+		BuildPaletteOrder: 500
+		BuildLimit: 3
+		BuildDurationModifier: 100
+		Prerequisites: ~tek.ukraine, ~ez.nations
+		Description: actor-ezneptune.description
+	Tooltip:
+		Name: actor-ezneptune.name
+	Valued:
+		Cost: 2500
+	Health:
+		HP: 26000
+	Mobile:
+		Speed: 88
+	Armament:
+		Weapon: EzNeptuneMissile
+		LocalOffset: 160,-137,398, 160,137,398, 123,-137,524, 123,137,524
+	AutoTarget:
+		ScanRadius: 22
+
+# Uncrewed: a jammer slows it, halves its fire and wears it down, and drone lasers can hit it.
+EZKIZILELMA:
+	Inherits: EZHVFIGHTER
+	Inherits@COUNTERS: ^EzDroneCounters
+	Buildable:
+		BuildPaletteOrder: 500
+		BuildLimit: 3
+		BuildDurationModifier: 100
+		Prerequisites: ~afld, ~tek.turkey, ~ez.nations
+		Description: actor-ezkizilelma.description
+	Tooltip:
+		Name: actor-ezkizilelma.name
+	Valued:
+		Cost: 2800
+	Health:
+		HP: 17000
+	Aircraft:
+		Speed: 260
+		TurnSpeed: 32
+	RevealsShroud:
+		Range: 13c0
+	Armament@AIR:
+		Weapon: EzKizilelmaAir
+		LocalOffset: 110,-400,-32, 110,400,-32
+	Armament@GROUND:
+		Weapon: EzKizilelmaGround
+		LocalOffset: -50,-572,-23, -50,572,-23
+	AmmoPool:
+		Ammo: 10
+	Targetable@AIRBORNE:
+		TargetTypes: AirborneActor, Drone
+	-EjectOnDeath:
+	-ExternalCondition@NETTED:
+	-ChangesHealth@NETTED:
+	ChangesHealth@JAMMED:
+		PercentageStep: -2
+	-WithIdleOverlay@GLOWR:
+	WithIdleOverlay@GLOWL:
+		Offset: -580,0,9
+	SpawnActorOnDeath:
+		Actor: ezkizilelma.husk
+
+EZKIZILELMA.Husk:
+	Inherits: EZHVFIGHTER.Husk
+	Tooltip:
+		Name: actor-ezkizilelma.name
+	RenderSprites:
+		Image: ezkizilelma
+
+# Soldiers
+^EzDemolition:
+	Demolition:
+		DetonationDelay: 45
+
+EZMARINE:
+	Inherits: E1
+	Inherits@C4: ^EzDemolition
+	Buildable:
+		BuildPaletteOrder: 500
+		BuildLimit: 4
+		Prerequisites: ~barracks, ~tek.england, ~ez.nations
+		Description: actor-ezmarine.description
+	Selectable:
+		Class: EZMARINE
+	Tooltip:
+		Name: actor-ezmarine.name
+	Valued:
+		Cost: 500
+	Health:
+		HP: 10500
+	Mobile:
+		Speed: 60
+	Armament@PRIMARY:
+		Weapon: EzMarineRifle
+	Armament@GARRISONED:
+		-MuzzleSequence:
+
+EZLEGION:
+	Inherits: E1
+	Buildable:
+		BuildPaletteOrder: 500
+		Prerequisites: ~barracks, ~tek.france, ~ez.nations
+		Description: actor-ezlegion.description
+	Selectable:
+		Class: EZLEGION
+	Tooltip:
+		Name: actor-ezlegion.name
+	Valued:
+		Cost: 350
+	Health:
+		HP: 11000
+	Armament@PRIMARY:
+		Weapon: EzLegionRifle
+	ChangesHealth@SELFHEAL:
+		Step: 0
+		PercentageStep: 3
+		Delay: 25
+		StartIfBelow: 100
+		DamageCooldown: 100
+	Armament@GARRISONED:
+		-MuzzleSequence:
+
+EZPZGREN:
+	Inherits: E1
+	Buildable:
+		BuildPaletteOrder: 500
+		Prerequisites: ~barracks, ~tek.germany, ~ez.nations
+		Description: actor-ezpzgren.description
+	Selectable:
+		Class: EZPZGREN
+	Tooltip:
+		Name: actor-ezpzgren.name
+	Valued:
+		Cost: 450
+	Health:
+		HP: 8500
+	Armament@SECONDARY:
+		Name: secondary
+		Weapon: EzPanzerfaust
+		LocalOffset: 0,0,555
+	Armament@GARRISONEDSECONDARY:
+		Name: garrisoned
+		Weapon: EzPanzerfaust
+	Armament@GARRISONED:
+		-MuzzleSequence:
+
+EZBERSAG:
+	Inherits: E1
+	Buildable:
+		BuildPaletteOrder: 500
+		Prerequisites: ~barracks, ~tek.italy, ~ez.nations
+		Description: actor-ezbersag.description
+	Selectable:
+		Class: EZBERSAG
+	Tooltip:
+		Name: actor-ezbersag.name
+	Valued:
+		Cost: 200
+	Health:
+		HP: 7500
+	Mobile:
+		Speed: 98
+	RevealsShroud:
+		Range: 7c0
+	FirepowerMultiplier@BERSAG:
+		Modifier: 115
+	Armament@GARRISONED:
+		-MuzzleSequence:
+
+EZMORTAR:
+	Inherits: E1
+	Buildable:
+		BuildPaletteOrder: 500
+		Prerequisites: ~barracks, ~tek.spain, ~ez.nations
+		Description: actor-ezmortar.description
+	Selectable:
+		Class: EZMORTAR
+	Tooltip:
+		Name: actor-ezmortar.name
+	Valued:
+		Cost: 500
+	Health:
+		HP: 5000
+	Mobile:
+		Speed: 46
+	RevealsShroud:
+		Range: 7c0
+	Armament@PRIMARY:
+		Weapon: EzTeamMortar
+		LocalOffset: 0,0,400
+	Armament@GARRISONED:
+		Weapon: EzTeamMortar
+		-MuzzleSequence:
+	AutoTarget:
+		ScanRadius: 9
+
+EZGROM:
+	Inherits: E1
+	Inherits@AUTOTARGET: ^AutoTargetAllAssaultMove
+	Buildable:
+		BuildPaletteOrder: 500
+		Prerequisites: ~barracks, ~tek.poland, ~ez.nations
+		Description: actor-ezgrom.description
+	Selectable:
+		Class: EZGROM
+	Tooltip:
+		Name: actor-ezgrom.name
+	Valued:
+		Cost: 450
+	Health:
+		HP: 8000
+	Mobile:
+		Speed: 60
+	RevealsShroud:
+		Range: 9c0
+	Armament@SECONDARY:
+		Name: secondary
+		Weapon: EzGromMissile
+		LocalOffset: 0,0,555
+	Armament@GARRISONEDSECONDARY:
+		Name: garrisoned
+		Weapon: EzGromMissile
+	AutoTarget:
+		ScanRadius: 9
+	Armament@GARRISONED:
+		-MuzzleSequence:
+
+EZSTUGNA:
+	Inherits: E1
+	Buildable:
+		BuildPaletteOrder: 500
+		Prerequisites: ~barracks, ~tek.ukraine, ~ez.nations
+		Description: actor-ezstugna.description
+	Selectable:
+		Class: EZSTUGNA
+	Tooltip:
+		Name: actor-ezstugna.name
+	Valued:
+		Cost: 700
+	Health:
+		HP: 5000
+	Mobile:
+		Speed: 44
+	RevealsShroud:
+		Range: 8c0
+	Armament@PRIMARY:
+		Weapon: EzStugnaMissile
+		LocalOffset: 0,0,400
+	Armament@GARRISONED:
+		Weapon: EzStugnaMissile
+		-MuzzleSequence:
+	AutoTarget:
+		ScanRadius: 9
+
+EZFLAMER:
+	Inherits: E1
+	Buildable:
+		BuildPaletteOrder: 500
+		Prerequisites: ~barracks, ~tek.russia, ~ez.nations
+		Description: actor-ezflamer.description
+	Selectable:
+		Class: EZFLAMER
+	Tooltip:
+		Name: actor-ezflamer.name
+	Valued:
+		Cost: 450
+	Health:
+		HP: 6500
+	Armament@PRIMARY:
+		Weapon: EzShmelRocket
+		LocalOffset: 0,0,555
+	Armament@GARRISONED:
+		Weapon: EzShmelRocket
+		-MuzzleSequence:
+
+# Unseen until they shoot, plant a charge or are hit, unless something that detects hidden units is near.
+^EzHiddenSoldier:
+	Cloak:
+		InitialDelay: 25
+		CloakDelay: 100
+		UncloakOn: Attack, Damage, Demolish
+		CloakSound:
+		UncloakSound:
+
+EZBERET:
+	Inherits: E1
+	Inherits@C4: ^EzDemolition
+	Inherits@HIDDEN: ^EzHiddenSoldier
+	Buildable:
+		BuildPaletteOrder: 500
+		BuildLimit: 2
+		Prerequisites: ~barracks, ~tek.turkey, ~ez.nations
+		Description: actor-ezberet.description
+	Selectable:
+		Class: EZBERET
+	Tooltip:
+		Name: actor-ezberet.name
+	Valued:
+		Cost: 900
+	Health:
+		HP: 10000
+	Mobile:
+		Speed: 66
+	RevealsShroud:
+		Range: 6c0
+	Armament@PRIMARY:
+		Weapon: EzSilencedSmg
+	Armament@GARRISONED:
+		-MuzzleSequence:
+
+EZRANGER:
+	Inherits: EZSNIPER
+	Inherits@HIDDEN: ^EzHiddenSoldier
+	Buildable:
+		BuildPaletteOrder: 500
+		Prerequisites: ~barracks, ~tek.sweden, ~ez.nations
+		Description: actor-ezranger.description
+	Selectable:
+		Class: EZRANGER
+	Tooltip:
+		Name: actor-ezranger.name
+	Valued:
+		Cost: 750
+	Health:
+		HP: 4500
+	RevealsShroud:
+		Range: 10c0
+	Armament@PRIMARY:
+		Weapon: EzRangerRifle
+	Armament@GARRISONED:
+		Weapon: EzRangerRifle
+	AutoTarget:
+		ScanRadius: 9
+
+# Computer players. Squad, defence and protection lists are in ai.yaml.
+Player:
+	UnitBuilderBotModule@infantry:
+		UnitsToBuild:
+			ezmarine: 20
+			ezlegion: 20
+			ezpzgren: 20
+			ezbersag: 20
+			ezmortar: 14
+			ezgrom: 20
+			ezstugna: 14
+			ezflamer: 20
+			ezberet: 14
+			ezranger: 14
+		UnitLimits:
+			ezmarine: 8
+			ezlegion: 8
+			ezpzgren: 8
+			ezbersag: 8
+			ezmortar: 4
+			ezgrom: 4
+			ezstugna: 4
+			ezflamer: 4
+			ezberet: 4
+			ezranger: 4
+	UnitBuilderBotModule@infantry-rush:
+		UnitsToBuild:
+			ezmarine: 25
+			ezlegion: 25
+			ezpzgren: 25
+			ezbersag: 25
+			ezmortar: 10
+			ezgrom: 25
+			ezstugna: 10
+			ezflamer: 25
+			ezberet: 10
+			ezranger: 10
+		UnitLimits:
+			ezmarine: 10
+			ezlegion: 10
+			ezpzgren: 10
+			ezbersag: 10
+			ezmortar: 5
+			ezgrom: 5
+			ezstugna: 5
+			ezflamer: 5
+			ezberet: 5
+			ezranger: 5
+	UnitBuilderBotModule@infantry-light:
+		UnitsToBuild:
+			ezmarine: 20
+			ezlegion: 20
+			ezpzgren: 20
+			ezbersag: 20
+			ezmortar: 12
+			ezgrom: 20
+			ezstugna: 12
+			ezflamer: 20
+			ezberet: 12
+			ezranger: 12
+		UnitLimits:
+			ezmarine: 6
+			ezlegion: 6
+			ezpzgren: 6
+			ezbersag: 6
+			ezmortar: 3
+			ezgrom: 3
+			ezstugna: 3
+			ezflamer: 3
+			ezberet: 3
+			ezranger: 3
+	UnitBuilderBotModule@vehicles-rush:
+		UnitsToBuild:
+			ezleclerc: 12
+			ezpanther: 12
+			ezariete: 12
+			ezleo2e: 12
+			ezk2: 12
+			ezarmata: 12
+			ezstrv122: 12
+			ezneptune: 12
+	UnitBuilderBotModule@vehicles-normal:
+		UnitsToBuild:
+			ezleclerc: 25
+			ezpanther: 25
+			ezariete: 25
+			ezleo2e: 25
+			ezk2: 25
+			ezarmata: 25
+			ezstrv122: 25
+			ezneptune: 25
+	UnitBuilderBotModule@vehicles-turtle:
+		UnitsToBuild:
+			ezleclerc: 25
+			ezpanther: 25
+			ezariete: 25
+			ezleo2e: 25
+			ezk2: 25
+			ezarmata: 25
+			ezstrv122: 25
+			ezneptune: 25
+	UnitBuilderBotModule@vehicles-naval:
+		UnitsToBuild:
+			ezleclerc: 15
+			ezpanther: 15
+			ezariete: 15
+			ezleo2e: 15
+			ezk2: 15
+			ezarmata: 15
+			ezstrv122: 15
+			ezneptune: 15
+	UnitBuilderBotModule@aircraft:
+		UnitsToBuild:
+			ezapache: 25
+			ezkizilelma: 25
+	UnitBuilderBotModule@aircraft-rush:
+		UnitsToBuild:
+			ezapache: 10
+			ezkizilelma: 10
+	UnitBuilderBotModule@aircraft-naval:
+		UnitsToBuild:
+			ezapache: 35
+			ezkizilelma: 35
+	BaseBuilderBotModule@rush:
+		BuildingLimits:
+			ezskysabre: 2
+			ezfortgun: 2
+			ezrailgun: 2
+			ezrapid76: 2
+			ezmortarbunker: 2
+			ezpilica: 2
+			ezfpvnest: 2
+			ezpantsir: 2
+			ezkorkut: 2
+			ezrbs15: 2
+		BuildingFractions:
+			ezskysabre: 3
+			ezfortgun: 3
+			ezrailgun: 3
+			ezrapid76: 3
+			ezmortarbunker: 3
+			ezpilica: 3
+			ezfpvnest: 3
+			ezpantsir: 3
+			ezkorkut: 3
+			ezrbs15: 3
+		BuildingDelays:
+			ezskysabre: 11000
+			ezfortgun: 11000
+			ezrailgun: 11000
+			ezrapid76: 11000
+			ezmortarbunker: 11000
+			ezpilica: 11000
+			ezfpvnest: 11000
+			ezpantsir: 11000
+			ezkorkut: 11000
+			ezrbs15: 11000
+	BaseBuilderBotModule@normal:
+		BuildingLimits:
+			ezskysabre: 3
+			ezfortgun: 3
+			ezrailgun: 3
+			ezrapid76: 3
+			ezmortarbunker: 3
+			ezpilica: 3
+			ezfpvnest: 3
+			ezpantsir: 3
+			ezkorkut: 3
+			ezrbs15: 3
+		BuildingFractions:
+			ezskysabre: 6
+			ezfortgun: 6
+			ezrailgun: 6
+			ezrapid76: 6
+			ezmortarbunker: 6
+			ezpilica: 6
+			ezfpvnest: 6
+			ezpantsir: 6
+			ezkorkut: 6
+			ezrbs15: 6
+		BuildingDelays:
+			ezskysabre: 8000
+			ezfortgun: 8000
+			ezrailgun: 8000
+			ezrapid76: 8000
+			ezmortarbunker: 8000
+			ezpilica: 8000
+			ezfpvnest: 8000
+			ezpantsir: 8000
+			ezkorkut: 8000
+			ezrbs15: 8000
+	BaseBuilderBotModule@turtle:
+		BuildingLimits:
+			ezskysabre: 6
+			ezfortgun: 6
+			ezrailgun: 6
+			ezrapid76: 6
+			ezmortarbunker: 6
+			ezpilica: 6
+			ezfpvnest: 6
+			ezpantsir: 6
+			ezkorkut: 6
+			ezrbs15: 6
+		BuildingFractions:
+			ezskysabre: 9
+			ezfortgun: 9
+			ezrailgun: 9
+			ezrapid76: 9
+			ezmortarbunker: 9
+			ezpilica: 9
+			ezfpvnest: 9
+			ezpantsir: 9
+			ezkorkut: 9
+			ezrbs15: 9
+		BuildingDelays:
+			ezskysabre: 7000
+			ezfortgun: 7000
+			ezrailgun: 7000
+			ezrapid76: 7000
+			ezmortarbunker: 7000
+			ezpilica: 7000
+			ezfpvnest: 7000
+			ezpantsir: 7000
+			ezkorkut: 7000
+			ezrbs15: 7000
+	BaseBuilderBotModule@naval:
+		BuildingLimits:
+			ezskysabre: 3
+			ezfortgun: 3
+			ezrailgun: 3
+			ezrapid76: 3
+			ezmortarbunker: 3
+			ezpilica: 3
+			ezfpvnest: 3
+			ezpantsir: 3
+			ezkorkut: 3
+			ezrbs15: 3
+		BuildingFractions:
+			ezskysabre: 5
+			ezfortgun: 5
+			ezrailgun: 5
+			ezrapid76: 5
+			ezmortarbunker: 5
+			ezpilica: 5
+			ezfpvnest: 5
+			ezpantsir: 5
+			ezkorkut: 5
+			ezrbs15: 5
+		BuildingDelays:
+			ezskysabre: 9000
+			ezfortgun: 9000
+			ezrailgun: 9000
+			ezrapid76: 9000
+			ezmortarbunker: 9000
+			ezpilica: 9000
+			ezfpvnest: 9000
+			ezpantsir: 9000
+			ezkorkut: 9000
+			ezrbs15: 9000
+	BaseBuilderBotModule@recruit:
+		BuildingLimits:
+			ezskysabre: 1
+			ezfortgun: 1
+			ezrailgun: 1
+			ezrapid76: 1
+			ezmortarbunker: 1
+			ezpilica: 1
+			ezfpvnest: 1
+			ezpantsir: 1
+			ezkorkut: 1
+			ezrbs15: 1
+		BuildingFractions:
+			ezskysabre: 2
+			ezfortgun: 2
+			ezrailgun: 2
+			ezrapid76: 2
+			ezmortarbunker: 2
+			ezpilica: 2
+			ezfpvnest: 2
+			ezpantsir: 2
+			ezkorkut: 2
+			ezrbs15: 2
+		BuildingDelays:
+			ezskysabre: 15000
+			ezfortgun: 15000
+			ezrailgun: 15000
+			ezrapid76: 15000
+			ezmortarbunker: 15000
+			ezpilica: 15000
+			ezfpvnest: 15000
+			ezpantsir: 15000
+			ezkorkut: 15000
+			ezrbs15: 15000

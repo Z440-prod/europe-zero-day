@@ -6,6 +6,7 @@ One Blender unit is one map cell (24 sprite pixels). Models face +Y (north).
 """
 import math
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -13,12 +14,15 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
+import animate  # noqa: E402
 import backdrops  # noqa: E402
 import models  # noqa: E402
+import kit  # noqa: E402
 from kit import Builder, material  # noqa: E402
 
 SUPER = 6
 CAMEOS_ONLY = "EZD_CAMEOS_ONLY" in os.environ
+NO_CAMEOS = "EZD_NO_CAMEOS" in os.environ
 ELEVATION = math.radians(58)
 
 
@@ -104,10 +108,24 @@ class Studio:
             self.ground.hide_render = True
         self.black = material("mask-black", (0, 0, 0))
         self.white = material("mask-white", (255, 255, 255), glow=1.0)
+        self.coats = {}
         for mat in (self.black, self.white):
             mat.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0
 
-    def shot(self, builder, stem, groups):
+    def mask(self, mat):
+        """White where mat takes the player's colour, black elsewhere."""
+        coat = mat.get("coat")
+        if coat is None:
+            return self.white if mat.get("team") else self.black
+        if coat not in self.coats:
+            stand_in = self.coats[coat] = self.white.copy()
+            nodes, links = stand_in.node_tree.nodes, stand_in.node_tree.links
+            bsdf = nodes["Principled BSDF"]
+            bsdf.inputs["Base Color"].default_value = (0, 0, 0, 1)
+            links.new(kit.upward(nodes, links, coat), bsdf.inputs["Emission Strength"])
+        return self.coats[coat]
+
+    def shot(self, builder, stem, groups, shadow_from=None):
         for name, empty in builder.groups.items():
             for child in empty.children:
                 child.hide_render = name not in groups
@@ -118,17 +136,19 @@ class Studio:
             for child in empty.children:
                 if not child.hide_render:
                     saved[child] = child.data.materials[0]
-                    child.data.materials[0] = self.white if saved[child].get("team") else self.black
+                    child.data.materials[0] = self.mask(saved[child])
         self.sun.hide_render = True
         ambient((0, 0, 0), 0)
         scene.cycles.samples = 3
-        if any(mat.get("team") for mat in saved.values()):
+        if any(mat.get("team") or "coat" in mat for mat in saved.values()):
             render(self.out / f"{stem}-mask.png")
         for child, mat in saved.items():
             child.data.materials[0] = mat
         self.sun.hide_render = False
         ambient((0.62, 0.68, 0.85), 0.55)
-        if self.ground:
+        if self.ground and shadow_from:
+            shutil.copy(self.out / f"{shadow_from}-shadow.png", self.out / f"{stem}-shadow.png")
+        elif self.ground:
             self.ground.hide_render = False
             scene.render.resolution_percentage = 50
             scene.cycles.samples = 5
@@ -150,13 +170,10 @@ def sprites(name, spec, out):
     layers = spec.get("layers", {"body": ["body", "spin"]})
 
     if spec.get("infantry"):
-        poses = [("stand", 0, 0)] + [("run", i * math.tau / 6, 0) for i in range(6)] + [("shoot", 0, i) for i in range(4)]
-        for p, (pose, phase, fire) in enumerate(poses):
-            clear_parts(builder)
-            spec["build"](builder, material, pose=pose, phase=phase, fire=fire)
-            for facing in range(8):
-                turn_to(builder, facing * 45)
-                studio.shot(builder, f"body-{facing:02d}-{p:02d}", ["body"])
+        return  # infantry.py draws the soldiers.
+
+    if spec.get("anim"):
+        animate.sprites(spec, builder, studio, clear_parts)
         return
 
     spec["build"](builder, material)
@@ -169,14 +186,52 @@ def sprites(name, spec, out):
             studio.shot(builder, f"{direction}-00-00", ["body"])
         return
 
-    for layer, groups in layers.items():
-        buildings_body = spec.get("building") and layer == "body"
-        for facing in ([0] if buildings_body else range(32)):
-            turn_to(builder, facing * 11.25)
-            for phase in range(spec.get("phases", 1)):
-                for obj, blade, step in builder.spinners:
-                    obj.rotation_euler.z = math.radians(blade + step * phase)
-                studio.shot(builder, f"{layer}-{facing:02d}-{phase:02d}", groups)
+    states = spec.get("states")
+    turns = spec.get("turret_phases")
+    for p in range(len(states) if states else spec.get("phases", 1)):
+        if states:
+            pose(spec, builder, *states[p], p)
+        for layer, groups in layers.items():
+            if states and (p or turns) and layer != "body":
+                continue
+            buildings_body = spec.get("building") and layer == "body"
+            for facing in ([0] if buildings_body else range(32)):
+                turn_to(builder, facing * 11.25)
+                if not states:
+                    for obj, blade, step in builder.spinners:
+                        obj.rotation_euler.z = math.radians(blade + step * p)
+                # Running gear and tubes hardly change the shadow: render it for the first state only.
+                studio.shot(builder, f"{layer}-{facing:02d}-{p:02d}", groups,
+                            f"{layer}-{facing:02d}-00" if states and p else None)
+
+    # Gear that keeps turning on a turret: a radar, charging coils.
+    for q in range(turns or 0):
+        pose(spec, builder, 0, 0, 0, q)
+        for layer, groups in layers.items():
+            if layer != "body":
+                for facing in range(32):
+                    turn_to(builder, facing * 11.25)
+                    studio.shot(builder, f"{layer}-{facing:02d}-{q:02d}", groups)
+
+    # Animations used at some headings only.
+    for block, facings, poses in spec.get("extra", ()):
+        for p, (step, fire) in enumerate(poses):
+            pose(spec, builder, step, fire, p)
+            for facing in facings:
+                turn_to(builder, facing * 11.25)
+                studio.shot(builder, f"{block}-{facing:02d}-{p:02d}", layers["body"])
+
+
+def pose(spec, builder, step, fire, index, spin=0):
+    """Rebuild the model in one animation state; a floating hull also rolls and pitches with the swell."""
+    clear_parts(builder)
+    builder.step, builder.fire, builder.spin = step, fire, spin
+    spec["build"](builder, material)
+    pitch, roll = spec.get("rock", (0, 0))
+    swell = step * math.pi / 2
+    body = builder.groups["body"]
+    body.rotation_euler.x = math.radians(0 if fire else pitch * math.cos(swell))
+    body.rotation_euler.y = math.radians(0 if fire else roll * math.sin(swell))
 
 
 def fit(cam, spec, fill):
@@ -218,6 +273,8 @@ def fit(cam, spec, fill):
 def cameo(name, spec, out):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     builder = Builder()
+    builder.portrait = True
+    kit.livery = False
     spec.get("portrait", spec["build"])(builder, material)
     setup_render(384, 288, 40)
     bpy.context.scene.render.film_transparent = False
@@ -266,7 +323,8 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
         if not spec.get("cameo_only") and not CAMEOS_ONLY:
             sprites(name, spec, folder)
-        cameo(name, spec, folder)
+        if not NO_CAMEOS:
+            cameo(name, spec, folder)
         print("rendered", name, flush=True)
 
 

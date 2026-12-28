@@ -97,7 +97,7 @@ def check_mod(data, version=None):
             for path in Path(folder).rglob("*"):
                 if path.is_file() and path.name != "mod.yaml" and not test_map(path):
                     require(file_hash(path) == file_hash(check_file(data / path)), f"Changed file: {path}")
-    for region in ("europe", "central-europe"):
+    for region in ("europe", "central-europe", "world"):
         for suffix in ("bin", "yaml", "png"):
             check_file(mod / "maps" / region / f"map.{suffix}")
     for path in ("rules/modern.yaml", "sequences/modern.yaml", "weapons/modern.yaml",
@@ -195,7 +195,7 @@ def verify_package(root, platform, version):
 
 def smoke_test_utility(root):
     # A missing mod can make OpenRA.Utility print usage and exit successfully.
-    # Require the expected output from both custom commands in a fresh profile.
+    # Require the expected output from the custom command in a fresh profile.
     work = Path(".build").resolve()
     work.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=work, prefix="package-profile-") as profile:
@@ -203,8 +203,7 @@ def smoke_test_utility(root):
         env = dict(os.environ, XDG_CONFIG_HOME=profile, XDG_CACHE_HOME=profile)
         for key in ("MOD_SEARCH_PATHS", "ENGINE_DIR", "DOTNET_ROOT"):
             env.pop(key, None)
-        for command, marker in (("--test-homelands", "PASS "),
-                                ("--test-commander", "Commander rank and support credit checks passed.")):
+        for command, marker in (("--test-homelands", "PASS "),):
             result = subprocess.run([root / "AppRun", "--utility", command], cwd=profile, env=env,
                                     timeout=120, text=True, stdout=subprocess.PIPE,
                                     stderr=subprocess.STDOUT)

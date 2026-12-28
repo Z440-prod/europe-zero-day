@@ -1,7 +1,7 @@
 lm.bigben:
 	Inherits: V01
 	RenderSprites:
-		Image: v01
+		Image: ezlm_bigben
 	Building:
 		Footprint: xx xx
 		Dimensions: 2,2
@@ -11,7 +11,7 @@ lm.bigben:
 lm.eiffel:
 	Inherits: V01
 	RenderSprites:
-		Image: oilb
+		Image: ezlm_eiffel
 	Building:
 		Footprint: xx xx
 		Dimensions: 2,2
@@ -21,7 +21,7 @@ lm.eiffel:
 lm.brandenburg:
 	Inherits: V01
 	RenderSprites:
-		Image: v10
+		Image: ezlm_brandenburg
 	Building:
 		Footprint: x
 		Dimensions: 1,1
@@ -31,7 +31,7 @@ lm.brandenburg:
 lm.colosseum:
 	Inherits: V01
 	RenderSprites:
-		Image: v15
+		Image: ezlm_colosseum
 	Building:
 		Footprint: x
 		Dimensions: 1,1
@@ -41,7 +41,7 @@ lm.colosseum:
 lm.royalpalace:
 	Inherits: V01
 	RenderSprites:
-		Image: miss
+		Image: ezlm_royalpalace
 	Building:
 		Footprint: xxx xxx xxx
 		Dimensions: 3,3
@@ -51,7 +51,7 @@ lm.royalpalace:
 lm.culturepalace:
 	Inherits: V01
 	RenderSprites:
-		Image: bio
+		Image: ezlm_culturepalace
 	Building:
 		Footprint: xx xx
 		Dimensions: 2,2
@@ -61,7 +61,7 @@ lm.culturepalace:
 lm.lavra:
 	Inherits: V01
 	RenderSprites:
-		Image: v01
+		Image: ezlm_lavra
 	Building:
 		Footprint: xx xx
 		Dimensions: 2,2
@@ -71,7 +71,7 @@ lm.lavra:
 lm.stbasil:
 	Inherits: V01
 	RenderSprites:
-		Image: miss
+		Image: ezlm_stbasil
 	Building:
 		Footprint: xxx xxx xxx
 		Dimensions: 3,3
@@ -81,7 +81,7 @@ lm.stbasil:
 lm.anitkabir:
 	Inherits: V01
 	RenderSprites:
-		Image: miss
+		Image: ezlm_anitkabir
 	Building:
 		Footprint: xxx xxx xxx
 		Dimensions: 3,3
@@ -91,7 +91,7 @@ lm.anitkabir:
 lm.cityhall:
 	Inherits: V01
 	RenderSprites:
-		Image: v01
+		Image: ezlm_cityhall
 	Building:
 		Footprint: xx xx
 		Dimensions: 2,2
@@ -101,7 +101,7 @@ lm.cityhall:
 lm.acropolis:
 	Inherits: V01
 	RenderSprites:
-		Image: v01
+		Image: ezlm_acropolis
 	Building:
 		Footprint: xx xx
 		Dimensions: 2,2
@@ -111,7 +111,7 @@ lm.acropolis:
 lm.hagia:
 	Inherits: V01
 	RenderSprites:
-		Image: miss
+		Image: ezlm_hagia
 	Building:
 		Footprint: xxx xxx xxx
 		Dimensions: 3,3
@@ -121,7 +121,7 @@ lm.hagia:
 lm.pisa:
 	Inherits: V01
 	RenderSprites:
-		Image: v10
+		Image: ezlm_pisa
 	Building:
 		Footprint: x
 		Dimensions: 1,1
@@ -131,7 +131,7 @@ lm.pisa:
 lm.atomium:
 	Inherits: V01
 	RenderSprites:
-		Image: bio
+		Image: ezlm_atomium
 	Building:
 		Footprint: xx xx
 		Dimensions: 2,2
@@ -141,7 +141,7 @@ lm.atomium:
 lm.kinderdijk:
 	Inherits: V01
 	RenderSprites:
-		Image: windmill
+		Image: ezlm_kinderdijk
 	Building:
 		Footprint: x
 		Dimensions: 1,1
@@ -151,7 +151,7 @@ lm.kinderdijk:
 lm.schonbrunn:
 	Inherits: V01
 	RenderSprites:
-		Image: miss
+		Image: ezlm_schonbrunn
 	Building:
 		Footprint: xxx xxx xxx
 		Dimensions: 3,3
@@ -161,7 +161,7 @@ lm.schonbrunn:
 lm.praguecastle:
 	Inherits: V01
 	RenderSprites:
-		Image: v01
+		Image: ezlm_praguecastle
 	Building:
 		Footprint: xx xx
 		Dimensions: 2,2
@@ -171,7 +171,7 @@ lm.praguecastle:
 lm.neuschwanstein:
 	Inherits: V01
 	RenderSprites:
-		Image: v01
+		Image: ezlm_neuschwanstein
 	Building:
 		Footprint: xx xx
 		Dimensions: 2,2
@@ -181,7 +181,7 @@ lm.neuschwanstein:
 lm.stonehenge:
 	Inherits: V01
 	RenderSprites:
-		Image: brik
+		Image: ezlm_stonehenge
 	Building:
 		Footprint: x
 		Dimensions: 1,1
@@ -191,7 +191,7 @@ lm.stonehenge:
 lm.edinburgh:
 	Inherits: V01
 	RenderSprites:
-		Image: v01
+		Image: ezlm_edinburgh
 	Building:
 		Footprint: xx xx
 		Dimensions: 2,2

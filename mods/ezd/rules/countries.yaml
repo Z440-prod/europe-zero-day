@@ -1,3 +1,4 @@
+# The six world map powers are in world.yaml.
 # Each country has a passive bonus here, two replacements and a signature power in modern.yaml.
 ^BaseWorld:
 	-Faction@allies:
@@ -65,11 +66,11 @@ World:
 	ColorPickerManager:
 		PresetColors: F57606, DDB8FF, ACF218, 06F739, F2BC18, 200738, 280DF6, 79F2AA, 34BA93, F861A4, C718F2, 79CEF2, 2F86F2
 	StartingUnits@lightallies:
-		Factions: england, france, germany, italy, spain, poland, ukraine, russia, turkey, sweden
+		Factions: england, france, germany, italy, spain, poland, ukraine, russia, turkey, sweden, usa, china, eu, india, japan, brazil
 		SupportActors: e1,e1,e1,e1,e3,e3,e3
 	-StartingUnits@lightsoviet:
 	StartingUnits@heavyallies:
-		Factions: france, spain, poland, ukraine, russia, turkey, sweden
+		Factions: france, spain, poland, ukraine, russia, turkey, sweden, brazil
 		SupportActors: e1,e1,e1,e1,e3,e3,e3,ezmbt,ezmbt
 	-StartingUnits@heavysoviet:
 	StartingUnits@heavyengland:
@@ -97,7 +98,7 @@ World:
 		InnerSupportRadius: 3
 		OuterSupportRadius: 5
 	StartingUnits@mcvonly:
-		Factions: england, france, germany, italy, spain, poland, turkey, sweden, russia, ukraine
+		Factions: england, france, germany, italy, spain, poland, turkey, sweden, russia, ukraine, usa, china, eu, india, japan, brazil
 
 Player:
 	ProvidesPrerequisite@bonus-england:

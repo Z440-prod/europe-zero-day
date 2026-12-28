@@ -18,7 +18,7 @@ make
 
 If `engine/bin` already contains the pinned OpenRA build, run
 `tools/build-offline.sh`. This recompiles the mod against the cached engine DLLs
-and runs its homeland and commander checks without contacting NuGet.
+and runs its homeland checks without contacting NuGet.
 
 The script uses an installed .NET 6 SDK or installs Microsoft's Linux x64
 SDK from a verified `dotnet-sdk-6.0.428-linux-x64.tar.gz` in the project directory.
@@ -52,7 +52,6 @@ python3 tools/ci-content.py ra-quickinstall.zip
 ```sh
 ./utility.sh --check-yaml
 ./utility.sh --test-homelands
-./utility.sh --test-commander
 python3 tools/test-runner.py
 python3 tools/duel-test.py --check-stats
 python3 tools/duel-test.py --self-test
@@ -60,7 +59,8 @@ python3 tools/drone-test.py
 python3 tools/cyber-test.py
 python3 tools/duel-test.py
 python3 tools/sync-test.py
-for map in europe central-europe; do
+python3 tools/ocean-test.py .build/ocean
+for map in europe central-europe world; do
     python3 tools/testmap.py "$map" 9000
     tools/run-test.sh "zz-test-$map" 900
 done
@@ -89,7 +89,7 @@ the checks and publishes all packages together after every platform passes.
 Geography uses [Natural Earth](https://www.naturalearthdata.com/) and the
 [OpenRA map format](https://www.openra.net/book/modding/map-making/format.html).
 The maps use a flat terrain grid. Cliffs and passes represent elevation.
-Run `tools/mapgen/make.sh europe` then `tools/mapgen/make.sh central-europe` with
+Run `tools/mapgen/make.sh` with `europe` first, then with `central-europe` and `world`, with
 Pillow, installed classic content and a build-only OpenRA playtest checkout in
 `../openra-europe-zero-day-tools/playtest`. The tiler needs .NET 8 in `~/.dotnet8`
 and registers its utility command in that separate checkout.
@@ -100,3 +100,14 @@ the remaining meshes, animation sheets and cameos. This CPU renderer needs a C
 compiler and Pillow. Both renderers use a local palette in
 `tools/mapgen/out/art/temperat.pal`, extracted by the map build. Run
 `python3 tools/art/branding.py` for the launcher graphics.
+
+Add `--no-cameos` to either script to leave the icons alone. Soldiers
+(`tools/art/infantry.py`) and the small effects (`tools/art/motion.py`: rotors,
+wakes, dust, wrecks, exhaust glow) are drawn in Python and need only Pillow. Run
+`python3 tools/art/sequences.py` after changing a model's animation states.
+
+At least 30% of the opaque pixels of every unit, and 15% of every building, must take the
+player's colour. Paints made with `coat=` (hulls, wings, decks, roofs) are tinted wherever
+they face up and keep the service paint on their sides; soldiers wear tinted uniforms. Check
+with `python3 tools/art/check_anim.py`. For a look in the game, run
+`python3 tools/art/colour_scene.py` and `tools/run-test.sh zz-test-colours`.

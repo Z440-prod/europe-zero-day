@@ -39,5 +39,5 @@ actor-eznet =
 
 actor-ez-jammer =
     .name = Jammer Truck
-    .description = Jams nearby enemy drones: they slow down, cannot attack and soon fall.
+    .description = Jams nearby enemy drones: they slow down, hit for half and slowly fall.
       Also deflects missiles and hides the radar picture. Unarmed.

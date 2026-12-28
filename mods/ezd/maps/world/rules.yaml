@@ -1,0 +1,130 @@
+lm.bigben:
+	Inherits: V01
+	RenderSprites:
+		Image: ezlm_bigben
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Tooltip:
+		Name: actor-lm-bigben-name
+
+lm.stbasil:
+	Inherits: V01
+	RenderSprites:
+		Image: ezlm_stbasil
+	Building:
+		Footprint: xxx xxx xxx
+		Dimensions: 3,3
+	Tooltip:
+		Name: actor-lm-stbasil-name
+
+lm.hagia:
+	Inherits: V01
+	RenderSprites:
+		Image: ezlm_hagia
+	Building:
+		Footprint: xxx xxx xxx
+		Dimensions: 3,3
+	Tooltip:
+		Name: actor-lm-hagia-name
+
+lm.brandenburg:
+	Inherits: V01
+	RenderSprites:
+		Image: ezlm_brandenburg
+	Building:
+		Footprint: x
+		Dimensions: 1,1
+	Tooltip:
+		Name: actor-lm-brandenburg-name
+
+lm.eiffel:
+	Inherits: V01
+	RenderSprites:
+		Image: ezlm_eiffel
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Tooltip:
+		Name: actor-lm-eiffel-name
+
+lm.colosseum:
+	Inherits: V01
+	RenderSprites:
+		Image: ezlm_colosseum
+	Building:
+		Footprint: x
+		Dimensions: 1,1
+	Tooltip:
+		Name: actor-lm-colosseum-name
+
+lm.liberty:
+	Inherits: V01
+	RenderSprites:
+		Image: ezlm_liberty
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Tooltip:
+		Name: actor-lm-liberty-name
+
+lm.forbiddencity:
+	Inherits: V01
+	RenderSprites:
+		Image: ezlm_forbiddencity
+	Building:
+		Footprint: xxx xxx xxx
+		Dimensions: 3,3
+	Tooltip:
+		Name: actor-lm-forbiddencity-name
+
+lm.berlaymont:
+	Inherits: V01
+	RenderSprites:
+		Image: ezlm_berlaymont
+	Building:
+		Footprint: xxx xxx xxx
+		Dimensions: 3,3
+	Tooltip:
+		Name: actor-lm-berlaymont-name
+
+lm.tajmahal:
+	Inherits: V01
+	RenderSprites:
+		Image: ezlm_tajmahal
+	Building:
+		Footprint: xxx xxx xxx
+		Dimensions: 3,3
+	Tooltip:
+		Name: actor-lm-tajmahal-name
+
+lm.tokyotower:
+	Inherits: V01
+	RenderSprites:
+		Image: ezlm_tokyotower
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Tooltip:
+		Name: actor-lm-tokyotower-name
+
+lm.redeemer:
+	Inherits: V01
+	RenderSprites:
+		Image: ezlm_redeemer
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Tooltip:
+		Name: actor-lm-redeemer-name
+
+Player:
+	LobbyPrerequisiteCheckbox@OCEANS:
+		Enabled: True
+
+	LobbyPrerequisiteCheckbox@NATIONS:
+		Enabled: False
+
+World:
+	HomelandStartingLocations:
+		Homelands: usa, china, russia, eu, england, india, japan, brazil

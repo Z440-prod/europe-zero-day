@@ -1,0 +1,197 @@
+# Sound overrides only. The files come from tools/audio/generate.py; everything else is set elsewhere.
+EzRifleBurst:
+	Report: ezrifle1.wav, ezrifle2.wav
+
+EzMarksman:
+	Report: ezsniper.wav
+
+EzRobotGun:
+	Report: ezmg.wav
+
+ChainGun:
+	Report: ezmg.wav
+
+EzAutocannon:
+	Report: ezautocannon.wav
+
+EzSkyrangerGun:
+	Report: ezautocannon.wav
+
+EzStrafe:
+	Report: ezautocannon.wav
+
+EzSmoothbore:
+	Report: eztank1.wav, eztank2.wav
+
+155mm:
+	Report: ezhowitzer.wav
+	Warhead@3Eff: CreateEffect
+		ImpactSounds: ezboommed.wav
+
+EzATGM:
+	Report: ezatgm.wav
+	Warhead@3Eff: CreateEffect
+		ImpactSounds: ezboomsmall.wav
+
+HellfireAG:
+	Report: ezatgm.wav
+	Warhead@3Eff: CreateEffect
+		ImpactSounds: ezboomsmall.wav
+
+EzPatrolMissile:
+	Report: ezmissile.wav
+
+Maverick:
+	Report: ezmissile.wav
+
+EzhvStandoffMissile:
+	Report: ezmissile.wav
+
+Nike:
+	Report: ezmissile.wav
+
+EzhvRocketSalvo:
+	Report: ezrocket1.wav, ezrocket2.wav
+	Warhead@3Eff: CreateEffect
+		ImpactSounds: ezboomsmall.wav
+
+EzhvStealthBomb:
+	Warhead@3Eff: CreateEffect
+		ImpactSounds: ezboommed.wav
+
+EzhvRailShot:
+	Warhead@2Eff: CreateEffect
+		ImpactSounds: ezboommed.wav
+
+EzAntiDroneLaser:
+	Report: ezlaser.wav
+
+^EzCharge:
+	Warhead@2Eff: CreateEffect
+		ImpactSounds: ezboomsmall.wav
+
+EzLoiterCharge:
+	Warhead@2Eff: CreateEffect
+		ImpactSounds: ezboommed.wav
+
+EzCrash:
+	Warhead@1Eff: CreateEffect
+		ImpactSounds: ezboommed.wav
+
+UnitExplodeSmall:
+	Warhead@2Eff: CreateEffect
+		ImpactSounds: ezboomsmall.wav
+
+UnitExplode:
+	Warhead@2Eff: CreateEffect
+		ImpactSounds: ezboommed.wav
+
+ArtilleryExplode:
+	Warhead@2Eff: CreateEffect
+		ImpactSounds: ezboommed.wav
+
+EzhvCruiseWarhead:
+	Warhead@3Eff: CreateEffect
+		ImpactSounds: ezboombig.wav
+
+EzhvHypersonicWarhead:
+	Warhead@3Eff: CreateEffect
+		ImpactSounds: ezboombig.wav
+
+EzMeltdown:
+	Warhead@2Eff: CreateEffect
+		ImpactSounds: ezboombig.wav
+
+# National defences, elite units and soldiers; the list by actor is in rules/elite-sounds.yaml.
+
+EzSkySabreMissile:
+	Report: ezsamlaunch.wav
+
+EzFortressShell:
+	Report: ezfortress.wav
+
+EzRailTurretShot:
+	Report: ezrailshot.wav
+
+EzRapid76Ground:
+	Report: eznaval76.wav
+
+EzRapid76Air:
+	Report: eznaval76.wav
+
+EzBunkerMortar:
+	Report: ezmortartube.wav
+
+EzPilicaGun:
+	Report: eztwin23.wav
+
+EzPilicaMissile:
+	Report: ezmanpads.wav
+
+EzPantsirGun:
+	Report: ezgatling.wav
+
+EzKorkutAir:
+	Report: ezairburst.wav
+
+EzKorkutGround:
+	Report: ezairburst.wav
+
+EzCoastMissile:
+	Report: ezcoast.wav
+
+EzLongbowGun:
+	Report: ezchain30.wav
+
+EzLeclercGun:
+	Report: eztankauto.wav
+
+EzArieteGun:
+	Report: eztankauto.wav
+
+Ez130mm:
+	Report: eztank130.wav
+
+EzLongGun:
+	Report: eztanklong.wav
+
+EzK2Gun:
+	Report: eztanklong.wav
+
+EzStrvGun:
+	Report: eztanklong.wav
+
+EzArmataGun:
+	Report: eztank125.wav
+
+EzNeptuneMissile:
+	Report: ezcoast.wav
+
+EzMarineRifle:
+	Report: ezcarbine.wav
+
+EzLegionRifle:
+	Report: ezbattlerifle.wav
+
+EzPanzerfaust:
+	Report: ezfaust.wav
+
+EzTeamMortar:
+	Report: ezmortartube.wav
+
+EzGromMissile:
+	Report: ezmanpads.wav
+
+EzStugnaMissile:
+	Report: ezheavyatgm.wav
+
+EzShmelRocket:
+	Report: ezshmel.wav
+	Warhead@3Eff: CreateEffect
+		ImpactSounds: ezfireball.wav
+
+EzSilencedSmg:
+	Report: ezsilenced.wav
+
+EzRangerRifle:
+	Report: ezheavysniper.wav

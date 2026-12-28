@@ -29,7 +29,8 @@ actor-ezairbase =
 
 actor-ezatek =
     .name = Tech Centre
-    .description = Unlocks your most advanced units.
+    .description = Unlocks your most advanced units and three strikes:
+      cruise missile, gun run and elite drop.
 
 notification-ez-storage = Ore storage is full. Spend money or build a refinery.
 

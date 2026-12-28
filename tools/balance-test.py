@@ -27,7 +27,7 @@ _spec = importlib.util.spec_from_file_location("duel", ROOT / "tools/duel-test.p
 duel = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(duel)
 
-COUNTRIES = "england france germany italy spain poland ukraine russia turkey sweden".split()
+COUNTRIES = "england france germany italy spain poland ukraine russia turkey sweden usa china eu india japan brazil".split()
 COLUMNS, ROWS, CELL_W, CELL_H = 5, 6, 48, 40
 PER_MAP = COLUMNS * ROWS
 RESULT_TICK = 2000
@@ -35,17 +35,18 @@ BUDGET = 4200
 
 # Family -> (shared unit, national replacements, common opponents). Each member meets the same opponents.
 FAMILIES = {
-    "tank": ("ezmbt", ("ezchallenger", "ezleopard", "ezcentauro"), ("ezmbt", "e3", "ezifv", "arty", "gun")),
-    "ifv": ("ezifv", ("ezpizarro", "ezborsuk", "ezcv90"), ("ezifv", "e3", "ezmbt", "e1")),
+    "tank": ("ezmbt", ("ezchallenger", "ezleopard", "ezcentauro", "ezabrams", "ez99a", "ezarjun", "eztype10"), ("ezmbt", "e3", "ezifv", "arty", "gun")),
+    "ifv": ("ezifv", ("ezpizarro", "ezborsuk", "ezcv90", "ezguarani"), ("ezifv", "e3", "ezmbt", "e1")),
     "artillery": ("arty", ("ezcaesar", "ezkrab"), ("e3", "gun", "ezmbt", "ezifv")),
     "flak": ("ftrk", ("ezskyranger",), ("heli", "ezloiter", "e1")),
-    "rocket": ("ezhvmlrs", ("eztos",), ("e1", "ezmbt", "gun")),
-    "carrier": ("ezswarm", ("ezfpvtruck", "ezlancet"), ("ezmbt", "e3", "ezmbt+ftrk")),
-    "helicopter": ("heli", ("ezmangusta", "ezatak"), ("ezmbt", "ftrk", "sam")),
-    "uav": ("ezstrike", ("eztb2",), ("ezmbt", "ftrk")),
+    "rocket": ("ezhvmlrs", ("eztos", "ezbrahmos"), ("e1", "ezmbt", "gun")),
+    "carrier": ("ezswarm", ("ezfpvtruck", "ezlancet", "ezwingswarm"), ("ezmbt", "e3", "ezmbt+ftrk")),
+    "helicopter": ("heli", ("ezmangusta", "ezatak", "eztucano"), ("ezmbt", "ftrk", "sam")),
+    "uav": ("ezstrike", ("eztb2", "ezreaper"), ("ezmbt", "ftrk")),
     "jet": ("ezhvfighter", ("ezrafale", "ezgripen"), ("ezmbt", "sam", "heli")),
     "laser": ("ezlaser", ("ezdragonfire",), ("ezfpv", "ezloiter", "ezswarm")),
     "seadrone": ("ezsea", ("ezmagura",), ("dd",)),
+    "destroyer": ("dd", ("ezaegis",), ("dd", "ss", "ezsea", "heli", "ca")),
     "submarine": ("ss", ("ezs80",), ("dd",)),
 }
 
@@ -55,6 +56,9 @@ DUELS = [
     ("ezchallenger", "ezleopard"), ("ezchallenger", "ezcentauro"), ("ezleopard", "ezcentauro"),
     ("ezpizarro", "ezcv90"), ("ezpizarro", "ezborsuk"), ("ezcv90", "ezborsuk"),
     ("ezcaesar", "ezkrab", {"gap": 16}), ("ezrafale", "ezgripen"), ("ezmangusta", "ezatak"),
+    ("ezabrams", "ez99a"), ("ezabrams", "ezarjun"), ("ezabrams", "eztype10"), ("ez99a", "ezarjun"),
+    ("ez99a", "eztype10"), ("ezarjun", "eztype10"), ("ezabrams", "ezleopard"), ("ezabrams", "ezchallenger"),
+    ("ezguarani", "ezborsuk"), ("ezguarani", "ezcv90"), ("ezreaper", "eztb2", {"gap": 16}),
     # infantry
     ("e1", "e3"), ("ezsniper", "e1"), ("ezsniper", "e3"), ("e7", "e1"),
     ("ftrk", "e1"), ("e1", "arty"), ("e1", "ezifv"),
@@ -63,6 +67,8 @@ DUELS = [
     # air
     ("e3", "heli"), ("ftrk", "heli"), ("sam", "heli"), ("ezskyranger", "heli"),
     ("heli", "ezifv"), ("ezhvfighter", "heli"), ("sam", "ezhvfighter"), ("sam", "ezstrike"),
+    ("sam", "eztucano"), ("sam", "ezreaper"), ("eztucano", "ezifv"), ("eztucano", "e1"), ("ezhvfighter", "eztucano"),
+    ("eztucano", "heli"),
     # static ground defences against attackers
     ("gun", "ezmbt"), ("gun", "ezifv"), ("gun", "e1"), ("gun", "e3"), ("gun", "ezcentauro"), ("gun", "ezfpv"),
     # drones and their counters
@@ -71,18 +77,34 @@ DUELS = [
     ("ezloiter", "ezmbt"), ("ezloiter", "ezmbt+ftrk"), ("ezloiter", "ezmbt+mrj"), ("ezloiter", "ezmbt+ezlaser"),
     ("ezloiter", "ezmbt+ezskyranger"), ("ezloiter", "ezhvmlrs"),
     ("ezswarm", "ezmbt+mrj"), ("ezswarm", "ezmbt+ezlaser"), ("ezfpvtruck", "ezmbt+mrj"), ("ezlancet", "ezmbt+mrj"),
+    ("ezwingswarm", "ezmbt+mrj"), ("ezwingswarm", "ezmbt+ezlaser"), ("ezbrahmos", "ezmbt+mrj"),
     ("ezstrike", "ezmbt+ftrk"), ("ezstrike", "ezmbt+ezlaser"), ("ezstrike", "ezmbt+mrj"),
     ("ezfpv", "ezhvmlrs"), ("ezfpv", "arty"),
     # carriers with room to work, and attacks on a fixed gun
     ("ezswarm", "ezmbt", {"gap": 24}), ("ezfpvtruck", "ezmbt", {"gap": 24}), ("ezlancet", "ezmbt", {"gap": 24}),
     ("ezmbt", "e1"),
 ]
-DEFENCES = {"gun", "sam", "ezlaser", "ezdragonfire"}
-SHIPS = {"ezsea", "ezmagura", "ss", "ezs80", "dd"}
+# National tech centre units, each against what it should beat, equal and lose to.
+ELITE_TANKS = ("ezleclerc", "ezpanther", "ezariete", "ezleo2e", "ezk2", "ezarmata", "ezstrv122")
+SOLDIERS = ("ezmarine", "ezlegion", "ezpzgren", "ezbersag", "ezmortar", "ezgrom", "ezstugna", "ezflamer", "ezberet", "ezranger")
+GROUND_DEFENCES = ("ezfortgun", "ezrailgun", "ezrapid76", "ezmortarbunker", "ezfpvnest", "ezpantsir", "ezkorkut", "ezrbs15")
+AIR_DEFENCES = ("ezskysabre", "ezpilica", "ezrapid76", "ezpantsir", "ezkorkut")
+DUELS += [(a, b) for a in ELITE_TANKS for b in ("ezmbt", "e3")]
+DUELS += [(a, b) for i, a in enumerate(ELITE_TANKS) for b in ELITE_TANKS[i + 1:]]
+DUELS += [(a, b) for a in SOLDIERS for b in ("e1", "e3", "ezmbt")]
+DUELS += [(a, b) for a in GROUND_DEFENCES for b in ("ezmbt", "e1")]
+DUELS += [(a, b) for a in AIR_DEFENCES for b in ("heli", "ezhvfighter", "ezloiter")]
+DUELS += [("ezapache", b) for b in ("ezmbt", "ftrk", "sam", "ezifv")] + [("ezapache", "ezkizilelma")]
+DUELS += [("ezkizilelma", b) for b in ("ezmbt", "ftrk", "sam", "heli", "ezhvfighter", "ezmbt+mrj")]
+DUELS += [("ezneptune", b, {"gap": 20}) for b in ("ezmbt", "gun", "dd")] + [("ezrbs15", "dd"), ("ezrapid76", "dd")]
+DUELS += [("ezfpvnest", "ezmbt+mrj"), ("ezarmata", "ezstugna"), ("ezarmata", "ezfpv"), ("ezk2", "heli"), ("ezk2", "ezfpv")]
+DEFENCES = {"gun", "sam", "ezlaser", "ezdragonfire", *GROUND_DEFENCES, *AIR_DEFENCES}
+SHIPS = {"ezsea", "ezmagura", "ss", "ezs80", "dd", "ezaegis", "ca"}
 # Support units that only shield the side they are added to.
 HOLD = {"mrj"}
 # Countries whose passive bonus changes a unit's own combat numbers.
-UNIT_BONUS = {"germany": "vehicles take 88%", "italy": "ships 85% price", "turkey": "aircraft 112% damage"}
+UNIT_BONUS = {"germany": "vehicles take 88%", "italy": "ships 85% price", "turkey": "aircraft 112% damage",
+              "usa": "aircraft take 88%", "brazil": "ground units 110% speed", "japan": "defences 88% reload"}
 
 
 class Battle:
@@ -299,7 +321,7 @@ def static(actors):
                                   split("RequiresPrerequisites")))
     result = {}
     for country in COUNTRIES:
-        have = {f"techlevel.{t}" for t in ("infonly", "low", "medium", "high", "unrestricted")} | {"anypower"}
+        have = {f"techlevel.{t}" for t in ("infonly", "low", "medium", "high", "unrestricted")} | {"anypower", "ez.nations"}
         # The construction yard is deployed, not built.
         owned, built = {"player", "world", "fact"}, set()
         while True:

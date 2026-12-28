@@ -20,7 +20,7 @@ OUTPUT=$(mktemp "$TEMP_DIR/ezd-test.XXXXXX") || exit 1
 START="$OUTPUT.start"
 touch "$START" || { rm -f "$OUTPUT"; exit 1; }
 trap 'rm -f "$OUTPUT" "$START"' EXIT
-timeout "${2:-400}" ./launch-game.sh "Launch.Map=$UID_" ${EZD_SUPPORT_ROOT:+"Engine.SupportDir=$SUPPORT"} Graphics.Mode=Windowed Graphics.WindowedSize=${EZD_WINDOW:-1600,900} Sound.Mute=True Game.ViewportEdgeScroll=False Game.FetchNews=False Debug.CheckVersion=False Debug.SendSystemInformation=False >"$OUTPUT" 2>&1
+timeout "${2:-400}" ./launch-game.sh "Launch.Map=$UID_" ${EZD_SUPPORT_ROOT:+"Engine.SupportDir=$SUPPORT"} Graphics.Mode=Windowed Graphics.WindowedSize=${EZD_WINDOW:-1600,900} Sound.Mute=True Game.ViewportEdgeScroll=False Game.FetchNews=False Debug.CheckVersion=False Debug.SendSystemInformation=False $EZD_ARGS >"$OUTPUT" 2>&1
 STATUS=$?
 cat "$OUTPUT"
 for LOG in "$LOGS"/exception*.log; do

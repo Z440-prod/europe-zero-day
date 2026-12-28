@@ -13,6 +13,14 @@ Player:
 	WithColoredOverlay@CYBERWORM:
 		RequiresCondition: ez-worm
 		Color: 60008070
+	WithIdleOverlay@RANSOMFX:
+		RequiresCondition: ez-ransom
+		Image: ezfx
+		Sequence: ransom
+	WithIdleOverlay@WORMFX:
+		RequiresCondition: ez-worm
+		Image: ezfx
+		Sequence: worm
 	Sellable:
 		RequiresCondition: !build-incomplete && !being-captured && !being-demolished && !ez-ransom
 
@@ -131,12 +139,20 @@ PDOX:
 POWR:
 	CyberAffected:
 		BlackoutCondition: ez-blackout
+	WithIdleOverlay@BLACKOUTFX:
+		RequiresCondition: ez-blackout
+		Image: ezfx
+		Sequence: blackout
 	Power:
 		RequiresCondition: !disabled && !ez-blackout && !ez-ransom
 
 APWR:
 	CyberAffected:
 		BlackoutCondition: ez-blackout
+	WithIdleOverlay@BLACKOUTFX:
+		RequiresCondition: ez-blackout
+		Image: ezfx
+		Sequence: blackout
 	Power:
 		RequiresCondition: !disabled && !ez-blackout && !ez-ransom
 
@@ -460,7 +476,7 @@ ezcycmd:
 		Description: actor-ezcy-ransom.description
 		Bandwidth: 70
 		Trace: 45
-		ChargeInterval: 1800
+		ChargeInterval: 3600
 		SupportPowerPaletteOrder: 60
 		Duration: 1500
 		DefendedDuration: 250

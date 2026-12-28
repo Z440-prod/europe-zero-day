@@ -1,33 +1,54 @@
 eznuclear:
 	make:
 		Filename: eznuclear.png
+		Start: 16
+		Length: 12
+		Tick: 70
 	idle:
 		Filename: eznuclear.png
+		Length: 8
+		Tick: 120
 	damaged-idle:
 		Filename: eznuclear.png
-		Start: 1
+		Start: 8
+		Length: 8
+		Tick: 120
 	icon:
 		Filename: eznuclearicon.png
 
 ezfusion:
 	make:
 		Filename: ezfusion.png
+		Start: 16
+		Length: 12
+		Tick: 70
 	idle:
 		Filename: ezfusion.png
+		Length: 8
+		Tick: 120
 	damaged-idle:
 		Filename: ezfusion.png
-		Start: 1
+		Start: 8
+		Length: 8
+		Tick: 120
 	icon:
 		Filename: ezfusionicon.png
 
 ezfinance:
 	make:
 		Filename: ezfinance.png
+		Start: 16
+		Length: 12
+		Tick: 70
 	idle:
 		Filename: ezfinance.png
+		Length: 8
+		Tick: 120
 	damaged-idle:
 		Filename: ezfinance.png
-		Start: 1
+		Start: 8
+		Length: 8
+		Tick: 120
 	icon:
 		Filename: ezfinanceicon.png
 
@@ -50,18 +71,6 @@ ezoptics:
 	icon:
 		Filename: ezopticsicon.png
 
-ezarmour:
-	icon:
-		Filename: ezarmouricon.png
-
-ezair:
-	icon:
-		Filename: ezairicon.png
-
-ezcyber:
-	icon:
-		Filename: ezcybericon.png
-
 ezcommands:
 	scan:
 		Filename: ezscanicon.png
@@ -79,3 +88,31 @@ afld:
 atek:
 	icon:
 		Filename: ezatekicon.png
+
+# Effects and overlays drawn by tools/art/effects.py.
+ezfx:
+	flag:
+		Filename: ezfx_flag.png
+		Length: 8
+		Tick: 120
+		ZOffset: 512
+	laserhit:
+		Filename: ezfx_laserhit.png
+		Length: 6
+		Tick: 50
+		ZOffset: 1023
+	ransom:
+		Filename: ezfx_ransom.png
+		Length: 8
+		Tick: 140
+		ZOffset: 1023
+	worm:
+		Filename: ezfx_worm.png
+		Length: 8
+		Tick: 120
+		ZOffset: 1023
+	blackout:
+		Filename: ezfx_blackout.png
+		Length: 8
+		Tick: 80
+		ZOffset: 1023

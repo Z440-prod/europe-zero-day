@@ -1,0 +1,456 @@
+# Less work per tick, same game. Measurements: docs/performance.md.
+
+# Decorative houses and fields: the engine keeps one remembered copy per player of every FrozenUnderFog
+# actor and walks all of them each tick. Nobody can capture these, so they only hide under the black shroud.
+^CivBuilding:
+	-FrozenUnderFog:
+	-FrozenUnderFogUpdatedByGps:
+	HiddenUnderShroud:
+	# Nor does anybody shield a house: these two conditions counted down on 900 houses every tick.
+	-WithColoredOverlay@IRONCURTAIN:
+	-DamageMultiplier@IRONCURTAIN:
+	-ExternalCondition@INVULNERABILITY:
+	-DamageMultiplier@SHIELD:
+	-ExternalCondition@SHIELD:
+
+# A building wipes scorch marks from its ground when it appears. For scenery that is there from the start this
+# leaves 7000 "wiped" cells that the engine rechecks every tick until the player has explored them all.
+^TechBuilding:
+	Building:
+		RemoveSmudgesOnBuild: false
+
+^Tree:
+	Building:
+		RemoveSmudgesOnBuild: false
+
+MINE:
+	Building:
+		RemoveSmudgesOnBuild: false
+
+GMINE:
+	Building:
+		RemoveSmudgesOnBuild: false
+
+# RA splits sight into a ring and a core (@GAPGEN) for its gap generators, which this mod does not have.
+# One full circle sees the same cells. Moving units look again when they enter a cell, not four times in it.
+V2RL:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+1TNK:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+2TNK:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+3TNK:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+4TNK:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+ARTY:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+JEEP:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+APC:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+MNLY:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+MGG:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+TTNK:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+FTRK:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+CTNK:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+QTNK:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+STNK:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+TRAN.Husk:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+MIG.Husk:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+YAK.Husk:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+HELI.Husk:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+HIND.Husk:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+MH60.Husk:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+MSLO:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+GAP:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+SPEN:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+SYRD:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+IRON:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+PDOX:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+TSLA:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+AGUN:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+DOME:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+PBOX:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+HBOX:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+GUN:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+FTUR:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+SAM:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+ATEK:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+WEAP:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+FACT:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+PROC:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+HPAD:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+AFLD:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+STEK:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+BARR:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+TENT:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+FIX:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+FCOM:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+MISS:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+
+MIG:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+YAK:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+TRAN:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+HELI:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+HIND:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+MH60:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+SS:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+MSUB:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+DD:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+CA:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+LST:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+PT:
+	-RevealsShroud@GAPGEN:
+	RevealsShroud:
+		MinRange: 0
+		MoveRecalculationThreshold: 0
+
+# Moving units that already have one circle.
+^Infantry:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+HARV:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+MCV:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+TRUK:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+MRJ:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+DTRK:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+EZHVMLRS:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+EZSCOUT:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+EZFPV:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+EZLOITER:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+EZSTRIKE:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+EZINTERCEPT:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+EZHVRAIL:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+EZHVGUNSHIP:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+EZHVFIGHTER:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+EZHVCRUISE:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+EZSEA:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+EZSWARM:
+	RevealsShroud:
+		MoveRecalculationThreshold: 0
+
+# Every locomotor builds its own movement and path maps of the whole continent at load time and keeps them
+# up to date. Only the disabled Mammoth tank and its wreck used this one.
+4TNK:
+	Mobile:
+		Locomotor: tracked
+
+4TNK.Husk:
+	Husk:
+		Locomotor: tracked
+
+^BaseWorld:
+	-Locomotor@HEAVYTRACKED:
+
+# A computer player that moves a harvester to another ore field searches the whole continent, 50 ms in one tick.
+# Ask half as often: a harvester keeps looking around its own field in between. Enemies on the way made the
+# search spread in every direction; a smaller penalty still leads around them.
+Player:
+	HarvesterBotModule:
+		ScanForIdleHarvestersInterval: 1200
+		HarvesterEnemyAvoidanceCostMultipler: 5

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Play a package in the stock Red Alert mod with computer players and a probe script, unattended.
 
-Usage: smoke.py SCRATCH_DIR [MAP] [seconds] [screenshot.png ...]
+Usage: [EZD_ENGINE=dir] smoke.py SCRATCH_DIR [MAP] [seconds]
 
-central-europe runs at the default tech level (superweapons, so the hypersonic strike); europe without
+central-europe and world run at the default tech level (superweapons, so the hypersonic strike); europe without
 superweapons, so that Strategic Command offers its cruise strike instead. Which support powers were
 fired is read back from the replay, which records every order.
 
 Makes a throwaway copy of the package with three bots and tools/mapedition/smoke.lua, starts stock RA
-with its own support directory, prints the probe's report and saves screenshots. Needs a display.
+offscreen with its own support directory and prints the probe's report. It opens no window.
 """
 import os
 import re
@@ -17,9 +17,11 @@ import subprocess
 import sys
 import time
 import zipfile
+from collections import deque
 from pathlib import Path
 
 import audit
+import engine
 import terrain
 
 HERE = Path(__file__).parent
@@ -28,10 +30,10 @@ ROOT = HERE.parent.parent
 scratch = Path(sys.argv[1]).resolve()
 name = sys.argv[2] if len(sys.argv) > 2 else "central-europe"
 seconds = int(sys.argv[3]) if len(sys.argv) > 3 else 330
-shots = sys.argv[4:]
 
+source = zipfile.ZipFile(audit.package_path(name))
 support = scratch / f"stock-{name}"
-maps = support / "maps" / "ra" / "release-20250330"
+maps = support / "maps" / "ra" / engine.VERSION
 maps.mkdir(parents=True, exist_ok=True)
 content = support / "Content"
 if not content.exists():
@@ -39,16 +41,21 @@ if not content.exists():
 for old in [*(support / "Logs").glob("*.log"), *(support / "Replays").rglob("*.orarep")]:
     old.unlink()
 
-source = zipfile.ZipFile(ROOT / "dist" / "mapedition" / f"ezd-{name}.oramap")
 files = {n: source.read(n) for n in source.namelist()}
 text = files["map.yaml"].decode()
 starts = re.findall(r": mpspawn\n\t\tOwner: \w+\n\t\tLocation: (\S+)", text)
-bots = ["Bot1", "Bot2", "Bot3"]
+bots = ["Bot1", "Bot2"]
 players, actors = "", ""
-for i, (bot, faction) in enumerate(zip(bots, ("germany", "england", "russia")), 1):
+for i, (bot, faction, kind) in enumerate(zip(bots, ("germany", "england"), ("normal", "turtle")), 1):
     enemies = ", ".join([b for b in bots if b != bot] + ["Creeps"])
-    players += f"\tPlayerReference@{bot}:\n\t\tName: {bot}\n\t\tBot: normal\n\t\tFaction: {faction}\n\t\tEnemies: {enemies}\n"
+    players += f"\tPlayerReference@{bot}:\n\t\tName: {bot}\n\t\tBot: {kind}\n\t\tFaction: {faction}\n\t\tEnemies: {enemies}\n"
     actors += f"\t{bot}Mcv: mcv\n\t\tOwner: {bot}\n\t\tLocation: {starts[i]}\n"
+# A player nobody commands: the steady victim of the cyber attacks.
+players += "\tPlayerReference@Dummy:\n\t\tName: Dummy\n\t\tFaction: england\n\t\tEnemies: Multi0, Creeps\n"
+text = text.replace("Enemies: Creeps\n", "Enemies: Creeps, Dummy\n", 1) if "Name: Multi0\n\t\tPlayable: True\n\t\tFaction: Random\n\t\tLockFaction: True\n\t\tEnemies: Creeps\n" in text else sys.exit("Multi0 changed")
+# A player with nothing is out at once, and eliminated players count as everyone's friend.
+vx, vy = map(int, starts[3].split(","))
+actors += f"\tDummyBase: tent\n\t\tOwner: Dummy\n\t\tLocation: {vx - 4},{vy - 4}\n"
 text = text.replace("Name: Multi0\n", "Name: Multi0\n\t\tLockSpawn: True\n\t\tSpawn: 1\n", 1)
 text = text.replace("Title: ", "Title: TEST ").replace("Actors:\n", players + "\nActors:\n" + actors)
 text = text.replace("\nRules: ", "\nRules: zz-smoke.yaml, ", 1)
@@ -58,10 +65,11 @@ text = re.sub(r"(?m)^(Rules: )zz-smoke\.yaml, (.*)$", r"\1\2, zz-smoke.yaml", te
 sx, sy = map(int, starts[0].split(","))
 text = text.replace("Actors:\n", f"Actors:\n\tProbeWeap: weap\n\t\tOwner: Multi0\n\t\tLocation: {sx - 2},{sy - 7}\n", 1)
 files["map.yaml"] = text.encode()
-files["zz-smoke.yaml"] = b"World:\n\tLuaScript:\n\t\tScripts: ezd-intro.lua, zz-smoke.lua\n\tMapOptions:\n\t\tGameSpeed: fastest\n"
-files["ezd-intro.lua"] = b""
 units = sorted({m.lower() for n, d in files.items() if n.endswith(".yaml") and n != "map.yaml"
-                for m in re.findall(r"(?m)^(EZ\w+|ez[\w.]+):", d.decode())})
+                for m in re.findall(r"(?m)^(EZ\w+|ez[\w.]+):", d.decode())
+                if not m.lower().startswith("ezcy.ghost.")
+                # Bought choices: placing one would take the choice.
+                and not m.lower().startswith(("ezcy", "ezrefining", "ezcomposite", "ezoptics"))})
 
 
 def open_water(w=14, h=8):
@@ -75,7 +83,49 @@ def open_water(w=14, h=8):
     return min(spots, key=lambda p: (p[0] - sx) ** 2 + (p[1] - sy) ** 2)
 
 
+def sea_crossing():
+    """(water cell off the first start's land, water cell off another start's, land cell there, cells to sail) of a
+    short way across, or nothing where all starts share one land."""
+    _, width, height, tiles = struct.unpack_from("<BHHI", files["map.bin"])
+    table = terrain.templates()
+    ground = {}
+    for i in range(width * height):
+        tid, index = struct.unpack_from("<HB", files["map.bin"], tiles + 3 * i)
+        ground[i // height, i % height] = "Clear" if tid == terrain.CLEAR else table[tid][2][index]
+    used = {(int(x), int(y)) for x, y in re.findall(r"(?<!mpspawn\n\t\tOwner: Neutral\n\t\t)Location: (\d+),(\d+)", text)}
+    spots = [tuple(map(int, s.split(","))) for s in starts]
+    lands = []
+    for spot in spots:
+        lands.append(next((land for land in lands if spot in land), None)
+                     or terrain.flood(spot, lambda p: p == spot or p not in used and ground.get(p) in terrain.PASSABLE))
+    if all(land is lands[0] for land in lands):
+        return None
+
+    def around(p, r=1):
+        return [(p[0] + i, p[1] + j) for i in range(-r, r + 1) for j in range(-r, r + 1)]
+
+    def roomy(p, land):
+        return sum(q in land for q in around(p, 2)) >= 18
+
+    others = set().union(*(land for land in lands if land is not lands[0]))
+    coast = sorted({q for p in lands[0] if ground[p] == "Beach" for q in around(p) if ground.get(q) == "Water"})
+    steps, queue = {p: (p, 0) for p in coast}, deque(coast)
+    while queue:
+        p = queue.popleft()
+        origin, length = steps[p]
+        # A beach with space behind it for the load.
+        shore = next((q for q in around(p) if q in others and ground[q] == "Beach" and roomy(q, others)), None)
+        if shore:
+            return origin, p, shore, length
+        for q in around(p):
+            if q not in steps and ground.get(q) == "Water":
+                steps[q] = origin, length + 1
+                queue.append(q)
+    sys.exit("FAIL no sea way from the first start's land to another start's")
+
+
 water = open_water()
+crossing = sea_crossing()
 # Every power of the edition, charging in seconds.
 rules = audit.Ruleset(audit.package_rules(name))
 powers = rules.powers()
@@ -83,58 +133,72 @@ tech = "nosuperweapons" if name == "europe" else "unrestricted"
 expected = sorted(set(powers) - {"EzhvHypersonicStrike" if tech == "nosuperweapons" else "EzhvCruiseStrike"})
 charges = {}
 for _, (actor, trait) in powers.items():
-    charges.setdefault(rules.names[actor], []).append(f"\t{trait}:\n\t\tChargeInterval: 200\n")
-smoke_rules = ("World:\n\tLuaScript:\n\t\tScripts: ezd-intro.lua, zz-smoke.lua\n\tMapOptions:\n"
+    fields = "\t\tChargeInterval: 200\n"
+    # Bot1 gets every country at once, which powers that refuse other countries would not accept. audit.py checks those.
+    wanted = audit.items(rules.resolve(actor).get(trait).get("Prerequisites"))
+    if any(p.startswith("~!bonus.") for p in wanted):
+        fields += f"\t\tPrerequisites: {', '.join(p for p in wanted if not p.startswith('~!bonus.'))}\n"
+    charges.setdefault(rules.names[actor], []).append(f"\t{trait}:\n{fields}")
+SCRIPTS = "ezd-data.lua, ezd.lua, zz-smoke.lua"
+smoke_rules = (f"World:\n\tLuaScript:\n\t\tScripts: {SCRIPTS}\n\tMapOptions:\n"
                f"\t\tGameSpeed: fastest\n\t\tTechLevel: {tech}\n")
-# A second top-level node with the same name merges, as anywhere in MiniYaml.
+# Source caps let the probe see whether the Centre still has a script grant after capture.
+for tag in ("EZ-TRACED", "EZ-LOWBW-GRIDATTACK"):
+    charges[rules.names["ezcycmd"]].append(f"\tExternalCondition@{tag}:\n\t\tSourceCap: 1\n")
+# Bot1's strikes, charged in seconds, hit Bot2's base from tick 3000 on and used to wipe it out before it could build
+# a dome. Bot2 is the one turtle: its buildings and harvesters take no damage, so the probe sees what it builds.
+smoke_rules += "".join(f"{actor}:\n\tGrantConditionOnBotOwner@SMOKE:\n\t\tCondition: smoke-safe\n\t\tBots: turtle\n"
+                       "\tDamageMultiplier@SMOKE:\n\t\tRequiresCondition: smoke-safe\n\t\tModifier: 0\n"
+                       for actor in ("^Building", "HARV"))
 smoke_rules += "".join(f"{actor}:\n{''.join(traits)}" for actor, traits in charges.items() if actor != "World")
+# Stands in for the lobby option, which a script cannot switch.
+smoke_rules += """Player:
+	ExternalCondition@SMOKEBOUNTY:
+		Condition: smoke-bounty
+	ProvidesPrerequisite@SMOKEBOUNTY:
+		RequiresCondition: smoke-bounty
+		Prerequisite: global-bounty
+"""
 files["zz-smoke.yaml"] = smoke_rules.encode()
-files["ezd-intro.lua"] = b""
+# Power-strike aircraft crash without the target their support power gives them.
+planes = {"ezhvbomber", "ezhvcruise", "ezflyby"} | {
+    t.get("UnitType").value.lower() for _, actor in rules.playable() for t in actor.children
+    if t.key.split("@")[0] == "AirstrikePower" and t.get("UnitType")}
+costs = {n: a.get("Valued").get("Cost").value for n, a in rules.playable() if n in ("ezmbt", "ezswarm", "tent")}
 header = (f"StartX, StartY = {starts[0]}\nBotX, BotY = {starts[1]}\nWaterX, WaterY = {water[0]}, {water[1]}\n"
           f"EnemyStarts = {{ {', '.join('{ ' + p + ' }' for p in starts[2:4])} }}\n"
+          f"VictimX, VictimY = {starts[3]}\n"
+          f"Strikes = {{ {', '.join(f'{p} = true' for p in sorted(planes) if p.isalnum())} }}\n"
+          f"Costs = {{ {', '.join(f'{n} = {c}' for n, c in costs.items())} }}\n"
           f"Units = {{ {', '.join(repr(u) for u in units)} }}\n")
-files["zz-smoke.lua"] = header.encode() + (HERE / "smoke.lua").read_bytes()
+if crossing:
+    (off, near, shore, length), flight = crossing, max(abs(int(a) - b) for a, b in zip(starts[0].split(","), crossing[2]))
+    # Cells times ticks per cell at their slowest, plus loading and turning.
+    header += (f"Crossing = {{ {', '.join(str(v) for p in (off, near, shore) for v in p)} }}\n"
+               f"SeaTicks, AirTicks = {length * 14 + 800}, {flight * 20 + 1500}\nFlies = {str('ezchinook' in rules.buildable()).lower()}\n")
+files["zz-smoke.lua"] = header.encode() + Path(os.environ.get("SMOKE_PROBE", HERE / "smoke.lua")).read_bytes()
 
 test = maps / "zz-smoke.oramap"
 with zipfile.ZipFile(test, "w") as archive:
     for filename, data in files.items():
         archive.writestr(filename, data)
 
-env = dict(os.environ, DOTNET_CLI_TELEMETRY_OPTOUT="1")
-env["PATH"] = f"{Path.home()}/.dotnet:{env['PATH']}"
-env.setdefault("DOTNET_ROOT", f"{Path.home()}/.dotnet")
-uid = subprocess.run([ROOT / "engine" / "utility.sh", "ra", "--map-hash", test],
-                     env=env, capture_output=True, text=True, check=True).stdout.split()[-1]
-command = ["dotnet", "bin/OpenRA.dll", "Game.Mod=ra", "Engine.EngineDir=..", f"Engine.SupportDir={support}",
-           f"Launch.Map={uid}", "Graphics.Mode=Windowed", "Graphics.WindowedSize=1600,900", "Sound.Mute=True",
+env = engine.environment()
+uid = engine.map_hash("ra", test, env)
+program, cwd = engine.program("")
+command = [*program, "Game.Mod=ra", f"Engine.SupportDir={support}", f"Launch.Map={uid}", "Sound.Mute=True",
            "Game.ViewportEdgeScroll=False", "Game.FetchNews=False", "Debug.CheckVersion=False",
            "Debug.SendSystemInformation=False"]
-game = subprocess.Popen(command, cwd=ROOT / "engine", env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+game = subprocess.Popen(command, cwd=cwd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
 
-def window():
-    for line in subprocess.run(["wmctrl", "-lpG"], capture_output=True, text=True).stdout.splitlines():
-        fields = line.split()
-        if fields[2] == str(game.pid):
-            return fields[0], [int(v) for v in fields[3:7]]
-    return None
-
-
-start, taken = time.time(), 0
+start = time.time()
 try:
     while time.time() - start < seconds and game.poll() is None:
         time.sleep(1)
-        found = window()
-        # Right-hand monitor, out of the way of whatever is on the left one.
-        if found and found[1][0] < 2500:
-            subprocess.run(["wmctrl", "-i", "-r", found[0], "-e", "0,2600,200,-1,-1"])
-        if taken < len(shots) and time.time() - start > seconds * (taken + 1) / (len(shots) + 1):
-            from PIL import ImageGrab
-
-            # A bare Xephyr has no window manager: grab the whole display then.
-            box = (found[1][0], found[1][1], found[1][0] + found[1][2], found[1][1] + found[1][3]) if found else None
-            ImageGrab.grab(bbox=box, xdisplay=env.get("DISPLAY")).save(shots[taken])
-            taken += 1
+        log = support / "Logs" / "lua.log"
+        if log.exists() and "PROBE DONE" in log.read_text():
+            break
     early = game.poll()
 finally:
     if game.poll() is None:

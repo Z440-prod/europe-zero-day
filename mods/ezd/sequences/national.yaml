@@ -1,0 +1,187 @@
+# Sheets drawn by tools/art/national.py.
+ezflags:
+	Defaults:
+		Filename: ezflags.png
+		Length: 8
+		Tick: 110
+		ZOffset: 2048
+	england:
+		Start: 0
+	france:
+		Start: 8
+	germany:
+		Start: 16
+	italy:
+		Start: 24
+	spain:
+		Start: 32
+	poland:
+		Start: 40
+	ukraine:
+		Start: 48
+	russia:
+		Start: 56
+	turkey:
+		Start: 64
+	sweden:
+		Start: 72
+
+eztekengland:
+	Defaults:
+		Filename: eztekengland.png
+		Tick: 120
+	make:
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Length: 8
+	damaged-idle:
+		Start: 8
+		Length: 8
+	icon:
+		Filename: eztekenglandicon.png
+
+eztekfrance:
+	Defaults:
+		Filename: eztekfrance.png
+		Tick: 120
+	make:
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Length: 8
+	damaged-idle:
+		Start: 8
+		Length: 8
+	icon:
+		Filename: eztekfranceicon.png
+
+eztekgermany:
+	Defaults:
+		Filename: eztekgermany.png
+		Tick: 120
+	make:
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Length: 8
+	damaged-idle:
+		Start: 8
+		Length: 8
+	icon:
+		Filename: eztekgermanyicon.png
+
+eztekitaly:
+	Defaults:
+		Filename: eztekitaly.png
+		Tick: 120
+	make:
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Length: 8
+	damaged-idle:
+		Start: 8
+		Length: 8
+	icon:
+		Filename: eztekitalyicon.png
+
+eztekspain:
+	Defaults:
+		Filename: eztekspain.png
+		Tick: 120
+	make:
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Length: 8
+	damaged-idle:
+		Start: 8
+		Length: 8
+	icon:
+		Filename: eztekspainicon.png
+
+eztekpoland:
+	Defaults:
+		Filename: eztekpoland.png
+		Tick: 120
+	make:
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Length: 8
+	damaged-idle:
+		Start: 8
+		Length: 8
+	icon:
+		Filename: eztekpolandicon.png
+
+eztekukraine:
+	Defaults:
+		Filename: eztekukraine.png
+		Tick: 120
+	make:
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Length: 8
+	damaged-idle:
+		Start: 8
+		Length: 8
+	icon:
+		Filename: eztekukraineicon.png
+
+eztekrussia:
+	Defaults:
+		Filename: eztekrussia.png
+		Tick: 120
+	make:
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Length: 8
+	damaged-idle:
+		Start: 8
+		Length: 8
+	icon:
+		Filename: eztekrussiaicon.png
+
+eztekturkey:
+	Defaults:
+		Filename: eztekturkey.png
+		Tick: 120
+	make:
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Length: 8
+	damaged-idle:
+		Start: 8
+		Length: 8
+	icon:
+		Filename: eztekturkeyicon.png
+
+ezteksweden:
+	Defaults:
+		Filename: ezteksweden.png
+		Tick: 120
+	make:
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Length: 8
+	damaged-idle:
+		Start: 8
+		Length: 8
+	icon:
+		Filename: eztekswedenicon.png

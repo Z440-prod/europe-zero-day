@@ -31,6 +31,32 @@ def reachable(start, allowed, diagonals=False):
     return seen
 
 
+def sea_check(region, terrain, land, lands, decks, actors, shapes):
+    """Starts joined by water: shipyards, landing beaches, and nothing worth capturing out of a transport's reach."""
+    w, h = region["size"]
+    sea = build.connected({p for p, t in terrain.items() if t == "Water" and 0 < p[0] < w-1 and 0 < p[1] < h-1})
+    for start, own in lands.items():
+        yard, beach = build.sea_access(start, terrain, sea, own)
+        require(yard <= 22 and beach <= 22, f"No shipyard or landing beach near {start}: {yard:.0f}, {beach:.0f}")
+    open_to_sea, left = set(), set(land)
+    while left:
+        part = reachable(next(iter(left)), left)
+        left -= part
+        if len(build.landings(terrain, sea, part)) >= 4:
+            open_to_sea |= part
+    require(decks <= open_to_sea, "Bridge without a way to it from the sea")
+    for kind, x, y in actors:
+        if kind in build.INCOME or kind in {"hosp", "airport", "powr"}:
+            require(any((x + i + dx, y + j + dy) in open_to_sea for i, j in shapes[kind] for dx, dy in tileset.EDGES),
+                    f"No landing for {kind} at {(x, y)}")
+    frame = build.geo.make_frame(region)
+    beaches = build.landings(terrain, sea, land)
+    for name, (west, south, east, north) in region["continents"].items():
+        count = sum(west <= lon <= east and south <= lat <= north for lon, lat in (frame.lonlat(*p) for p in beaches))
+        require(count >= 60, f"Only {count} landing cells in {name}")
+        print(f"  {name}: {count} landing cells")
+
+
 def check(name):
     region = build.REGIONS[name]
     folder = build.MAPS / name
@@ -82,7 +108,7 @@ def check(name):
             continue
         if kind in {"mine", "gmine"}:
             mines.add((x, y))
-        if kind in {"ezport", "lhus"}:
+        if kind in {"ezport", "lhus", "ezlighthouse"}:
             require(any(terrain.get((x + i + dx, y + j + dy)) == "Water" for i, j in shapes[kind]
                         for dx in range(-5, 6) for dy in range(-5, 6)), f"Inland {kind} at {(x, y)}")
         for dx, dy in shapes[kind]:
@@ -97,13 +123,33 @@ def check(name):
             and f"Homelands: {', '.join(countries)}\n" in (folder / "rules.yaml").read_text(), "Start slots mismatch")
     roads = {p for p, t in terrain.items() if t == "Road"}
     decks = {p for p, t in terrain.items() if t == "Bridge"}
-    require(set(starts) <= reachable(starts[0], roads | decks), "Roads do not connect all starts")
     land = {(x, y) for (x, y), t in terrain.items() if t in build.PASSABLE and 0 < x < w-1 and 0 < y < h-1} - blocked
-    seen = reachable(starts[0], land)
-    require(decks <= seen, "Bridge lacks a land approach")
+    by_sea = region.get("by_sea")
+    # Each start's own land. Without water between them that is the same land for all.
+    lands = {start: reachable(start, land) for start in starts}
+    for start in starts:
+        others = set(starts) & lands[start]
+        require(by_sea or others == set(starts), f"No way overland to every start from {start}")
+        require(others <= reachable(start, roads | decks), f"Roads do not connect {start} to the starts on its land")
+    seen = set().union(*lands.values())
+    if by_sea:
+        sea_check(region, terrain, land, lands, decks, [(k, int(x), int(y)) for k, x, y in actors], shapes)
+    else:
+        require(decks <= seen, "Bridge lacks a land approach")
     if name == "europe":
         channel = {p for p, (tid, _) in cells.items() if tid == 133}
         require(channel and starts[1] not in reachable(starts[0], land - channel, True), "Dover has a land bypass")
+
+    houses = [(k, int(x), int(y)) for k, x, y in actors if k in build.GARRISONS]
+    require(bool(houses) == bool(region.get("garrisons")), "Garrison houses missing or unexpected")
+    require(by_sea or all((x, y) in lands[starts[0]] for _, x, y in houses),
+            "A garrison house throws its soldiers out onto blocked ground")
+    for within in region.get("garrisons", ()):
+        counts = {}
+        for start in starts:
+            cost = build.distances(start, land.__contains__)
+            counts[start] = sum(build.reach(cost, x, y, shapes[k]) <= within for k, x, y in houses)
+        require(len(set(counts.values())) == 1, f"Unequal garrison houses within {within}: {counts}")
 
     yields = set()
     for start in starts:
@@ -111,7 +157,7 @@ def check(name):
                     for x in range(-2, 3) for y in range(-2, 3)
                     for p in [(start[0] + x, start[1] + y)]), f"Blocked deployment at {start}")
         near = {p for p in resources if math.dist(p, start) <= 22}
-        require(Counter(resources[p][0] for p in near) == {1: 135, 2: 13} and near - mines <= seen,
+        require(Counter(resources[p][0] for p in near) == {1: 135, 2: 13} and near - mines <= lands[start],
                 f"Missing or unreachable opening resources at {start}")
         # RA ResourceLayer.WorldLoaded interpolates density from the eight neighbours
         # with denominator nine. Mine actors themselves occupy unharvestable cells.
@@ -123,7 +169,7 @@ def check(name):
             units[kind - 1] += max(1, maximum * adjacent // 9)
         yields.add(tuple(units))
     require(len(yields) == 1, f"Unequal starting ore and gem density: {sorted(yields)}")
-    print(f"{name}: {len(starts)} connected starts, {len(actors)} actors, {len(roads)} road tiles, "
+    print(f"{name}: {len(starts)} starts connected {'by land or sea' if by_sea else 'by land'}, {len(actors)} actors, {len(roads)} road tiles, "
           f"{len(bridges)} bridges, equal opening ore and gems")
 
 

@@ -1,0 +1,12 @@
+actor-lm-bigben-name = Big Ben
+actor-lm-stbasil-name = Saint Basil's Cathedral
+actor-lm-hagia-name = Hagia Sophia
+actor-lm-brandenburg-name = Brandenburg Gate
+actor-lm-eiffel-name = Eiffel Tower
+actor-lm-colosseum-name = Colosseum
+actor-lm-liberty-name = Statue of Liberty
+actor-lm-forbiddencity-name = Forbidden City
+actor-lm-berlaymont-name = Berlaymont
+actor-lm-tajmahal-name = Taj Mahal
+actor-lm-tokyotower-name = Tokyo Tower
+actor-lm-redeemer-name = Christ the Redeemer

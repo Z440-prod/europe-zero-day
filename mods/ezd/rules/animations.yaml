@@ -1,0 +1,348 @@
+# Animation only: the only play effects are moved muzzle points and aircraft husks (short sight on crash). Sprites come from tools/art.
+
+# Wheels and tracks turn, dust follows, and a wreck burns where the vehicle was destroyed.
+^EzAnimatedVehicle:
+	WithMoveAnimation:
+	LeavesTrails@DUST:
+		Image: ezdust
+		Type: CenterPosition
+		TerrainTypes: Clear, Rough, Beach, Ore, Gems
+		Offsets: -420,0,0
+		MovingInterval: 5
+		SpawnAtLastPosition: false
+	WithDeathAnimation@WRECK:
+		DeathSequence: die
+		UseDeathTypeSuffix: false
+		FallbackSequence: die
+		DeathSequencePalette: effect
+		DeathPaletteIsPlayerPalette: false
+
+APC:
+	Inherits@ANIM: ^EzAnimatedVehicle
+	Armament:
+		LocalOffset: 260,0,330
+
+FTRK:
+	Inherits@ANIM: ^EzAnimatedVehicle
+	Armament@AA:
+		LocalOffset: 340,0,390
+	Armament@AG:
+		LocalOffset: 340,0,390
+
+EZSKYRANGER:
+	Armament@AA:
+		LocalOffset: 580,0,450
+	Armament@AG:
+		LocalOffset: 580,0,450
+
+# Self-propelled guns recoil in their own sprite.
+ARTY:
+	Inherits@ANIM: ^EzAnimatedVehicle
+	Armament:
+		LocalOffset: 720,0,360
+	WithAttackAnimation:
+		Sequence: fire
+
+EZCAESAR:
+	Armament:
+		LocalOffset: 830,0,450
+
+EZKRAB:
+	Armament:
+		LocalOffset: 970,0,390
+
+EZMBT:
+	Inherits@ANIM: ^EzAnimatedVehicle
+	Armament:
+		LocalOffset: 760,0,260
+
+EZCHALLENGER:
+	Armament:
+		LocalOffset: 940,0,240
+
+EZLEOPARD:
+	Armament:
+		LocalOffset: 1040,0,240
+
+EZCENTAURO:
+	Armament:
+		LocalOffset: 900,0,260
+
+EZIFV:
+	Inherits@ANIM: ^EzAnimatedVehicle
+	Armament:
+		LocalOffset: 600,0,290
+		Recoil: 64
+		RecoilRecovery: 24
+
+EZPIZARRO:
+	Armament:
+		LocalOffset: 720,0,260
+
+EZCV90:
+	Armament:
+		LocalOffset: 740,0,270
+
+EZBORSUK:
+	Armament:
+		LocalOffset: 690,0,300
+
+EZUGV:
+	Inherits@ANIM: ^EzAnimatedVehicle
+	Armament:
+		LocalOffset: 470,0,220
+		Recoil: 43
+		RecoilRecovery: 20
+
+# Launchers empty when they fire and fill again while reloading.
+EZSWARM:
+	Inherits@ANIM: ^EzAnimatedVehicle
+	WithAttackAnimation:
+		Sequence: fire
+
+EZFPVTRUCK:
+	Armament:
+		LocalOffset: -300,0,250
+
+EZLANCET:
+	Armament:
+		LocalOffset: 250,0,420
+		MuzzleSequence: muzzle
+	WithMuzzleOverlay:
+
+EZHVMLRS:
+	Inherits@ANIM: ^EzAnimatedVehicle
+	Armament:
+		LocalOffset: 120,-100,430, 120,100,430
+		MuzzleSequence: muzzle
+	WithMuzzleOverlay:
+	WithAttackAnimation:
+		Sequence: fire
+
+EZHVRAIL:
+	Inherits@ANIM: ^EzAnimatedVehicle
+	Armament:
+		LocalOffset: 900,0,240
+		MuzzleSequence: muzzle
+	WithMuzzleOverlay:
+
+MRJ:
+	Inherits@ANIM: ^EzAnimatedVehicle
+	WithIdleOverlay@DISH:
+		Image: ezdish
+		Sequence: idle
+		Offset: -140,0,500
+
+EZAUTOHARV:
+	Inherits@ANIM: ^EzAnimatedVehicle
+
+# Rotors turn on top of the airframes.
+HELI:
+	WithIdleOverlay@ROTORAIR:
+		Offset: -36,0,170
+	WithIdleOverlay@ROTORGROUND:
+		Offset: -36,0,170
+	LeavesTrails:
+		Offsets: -600,0,0
+
+HELI.Husk:
+	-ClassicFacingBodyOrientation:
+	BodyOrientation:
+		QuantizedFacings: 32
+	WithIdleOverlay:
+		Offset: -36,0,170
+
+EZMANGUSTA:
+	SpawnActorOnDeath:
+		Actor: ezmangusta.husk
+
+EZMANGUSTA.Husk:
+	Inherits: HELI.Husk
+	RenderSprites:
+		Image: ezmangusta
+
+EZATAK:
+	SpawnActorOnDeath:
+		Actor: ezatak.husk
+
+EZATAK.Husk:
+	Inherits: HELI.Husk
+	RenderSprites:
+		Image: ezatak
+
+TRAN:
+	WithIdleOverlay@ROTOR1AIR:
+		Offset: 416,0,220
+	WithIdleOverlay@ROTOR1GROUND:
+		Offset: 416,0,220
+	WithIdleOverlay@ROTOR2AIR:
+		Offset: -542,0,340
+	WithIdleOverlay@ROTOR2GROUND:
+		Offset: -542,0,340
+
+TRAN.Husk:
+	-ClassicFacingBodyOrientation:
+	BodyOrientation:
+		QuantizedFacings: 32
+	WithIdleOverlay@PRIMARY:
+		Offset: -542,0,340
+	WithIdleOverlay@SECONDARY:
+		Offset: 416,0,220
+
+EZHVGUNSHIP:
+	WithIdleOverlay@ROTORAIR:
+		Offset: 0,0,235
+	WithIdleOverlay@ROTORGROUND:
+		Offset: 0,0,235
+	SpawnActorOnDeath:
+		Actor: ezhvgunship.husk
+		RequiresCondition: airborne
+
+EZHVGUNSHIP.Husk:
+	Inherits: HELI.Husk
+	Tooltip:
+		Name: actor-ezhvgunship.name
+	RenderSprites:
+		Image: ezhvgunship
+	WithIdleOverlay:
+		Offset: 0,0,235
+	FallsToEarth:
+		Explosion: EzCrash
+
+EZFLYBY:
+	WithIdleOverlay@ROTORAIR:
+		Offset: 0,0,235
+
+# Jets: exhaust glow and wingtip vapour; shot down, they fall out of the sky.
+EZHVFIGHTER:
+	WithIdleOverlay@GLOWL:
+		Image: ezglow
+		Sequence: idle
+		Palette: effect
+		Offset: -780,-90,0
+		RequiresCondition: airborne
+	WithIdleOverlay@GLOWR:
+		Image: ezglow
+		Sequence: idle
+		Palette: effect
+		Offset: -780,90,0
+		RequiresCondition: airborne
+	Contrail@LEFT:
+		Offset: -300,-760,0
+		TrailLength: 12
+		StartColorAlpha: 90
+		StartColorUsePlayerColor: false
+	Contrail@RIGHT:
+		Offset: -300,760,0
+		TrailLength: 12
+		StartColorAlpha: 90
+		StartColorUsePlayerColor: false
+	SpawnActorOnDeath:
+		Actor: ezhvfighter.husk
+		RequiresCondition: airborne
+
+EZHVFIGHTER.Husk:
+	Inherits: ^PlaneHusk
+	Tooltip:
+		Name: actor-ezhvfighter.name
+	Aircraft:
+		TurnSpeed: 20
+		Speed: 190
+	FallsToEarth:
+		Explosion: EzCrash
+	LeavesTrails:
+		Offsets: -500,0,0
+		MovingInterval: 2
+		Image: smokey
+		SpawnAtLastPosition: False
+		Type: CenterPosition
+	RenderSprites:
+		Image: ezhvfighter
+
+EZRAFALE:
+	WithIdleOverlay@GLOWL:
+		Offset: -860,-80,0
+	WithIdleOverlay@GLOWR:
+		Offset: -860,80,0
+	SpawnActorOnDeath:
+		Actor: ezrafale.husk
+
+EZRAFALE.Husk:
+	Inherits: EZHVFIGHTER.Husk
+	Tooltip:
+		Name: actor-ezrafale.name
+	RenderSprites:
+		Image: ezrafale
+
+# One engine.
+EZGRIPEN:
+	-WithIdleOverlay@GLOWR:
+	WithIdleOverlay@GLOWL:
+		Offset: -780,0,0
+	SpawnActorOnDeath:
+		Actor: ezgripen.husk
+
+EZGRIPEN.Husk:
+	Inherits: EZHVFIGHTER.Husk
+	Tooltip:
+		Name: actor-ezgripen.name
+	RenderSprites:
+		Image: ezgripen
+
+EZHVBOMBER:
+	Contrail@LEFT:
+		Offset: -200,-1200,0
+		TrailLength: 16
+		StartColorAlpha: 80
+		StartColorUsePlayerColor: false
+	Contrail@RIGHT:
+		Offset: -200,1200,0
+		TrailLength: 16
+		StartColorAlpha: 80
+		StartColorUsePlayerColor: false
+
+EZHVCRUISE:
+	WithIdleOverlay@GLOW:
+		Image: ezglow
+		Sequence: idle
+		Palette: effect
+		Offset: -780,0,0
+
+EZSTRIKE:
+	SpawnActorOnDeath@CRASH:
+		Actor: ezstrike.husk
+		RequiresCondition: airborne
+
+EZSTRIKE.Husk:
+	Inherits: EZHVFIGHTER.Husk
+	Tooltip:
+		Name: actor-ezstrike.name
+	Aircraft:
+		Speed: 110
+	RenderSprites:
+		Image: ezstrike
+
+EZTB2:
+	SpawnActorOnDeath@CRASH:
+		Actor: eztb2.husk
+
+EZTB2.Husk:
+	Inherits: EZSTRIKE.Husk
+	Tooltip:
+		Name: actor-eztb2.name
+	RenderSprites:
+		Image: eztb2
+
+# Every hull leaves a wake.
+^Ship:
+	LeavesTrails@WAKE:
+		Image: ezwake
+		Type: CenterPosition
+		TerrainTypes: Water
+		Offsets: -560,0,0
+		MovingInterval: 4
+		SpawnAtLastPosition: false
+
+SS:
+	LeavesTrails@WAKE:
+		RequiresCondition: !underwater

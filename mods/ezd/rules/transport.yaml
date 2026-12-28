@@ -1,0 +1,89 @@
+# Crossing oceans. Stock engine traits only, so the map edition gets the same.
+#
+# By sea: the stock landing craft (LST) from the naval yard carries any five units, a Mobile Construction
+# Vehicle and engineers included. It needs no change here.
+# By air: EZCHINOOK carries either a squad inside or one vehicle of any size on the hook.
+
+# The Chinook is off unless a map asks for it, so the Europe maps play as before. An ocean map turns it on with
+#	Player:
+#		LobbyPrerequisiteCheckbox@OCEANS:
+#			Enabled: True
+Player:
+	LobbyPrerequisiteCheckbox@OCEANS:
+		ID: ez-oceans
+		Label: checkbox-ez-oceans.label
+		Description: checkbox-ez-oceans.description
+		Enabled: False
+		Locked: True
+		Visible: False
+		Prerequisites: ez-oceans
+
+# While the hook is lowered the vehicle must wait: this condition already stops every vehicle.
+^Vehicle:
+	Carryable:
+		LockedCondition: being-captured
+
+EZCHINOOK:
+	Inherits: TRAN
+	RenderSprites:
+		Image: ezchinook
+	BodyOrientation:
+		CameraPitch: 165
+	WithIdleOverlay@ROTOR1AIR:
+		Offset: 683,0,280
+	WithIdleOverlay@ROTOR1GROUND:
+		Offset: 683,0,280
+	WithIdleOverlay@ROTOR2AIR:
+		Offset: -853,0,407
+	WithIdleOverlay@ROTOR2GROUND:
+		Offset: -853,0,407
+	Buildable:
+		BuildPaletteOrder: 11
+		Prerequisites: ~afld, dome, ~ez-oceans, ~techlevel.medium
+		Description: actor-ezchinook.description
+	Tooltip:
+		Name: actor-ezchinook.name
+	Valued:
+		Cost: 1500
+	Health:
+		HP: 24000
+	Aircraft:
+		Speed: 135
+		TurnSpeed: 24
+	# Without this a player whose last units are in the air loses a full-length game.
+	MustBeDestroyed:
+	Cargo:
+		MaxWeight: 12
+		LoadedCondition: ez-boarded
+		RequiresCondition: !ez-slinging
+	Carryall:
+		RequiresCondition: !ez-boarded
+		LocalOffset: 0,0,-640
+		BeforeLoadDelay: 15
+		BeforeUnloadDelay: 10
+		AllowDropOff: True
+		CarryCondition: ez-slinging
+		CarryableConditions:
+			mcv: ez-slinging-mcv
+	# A vehicle on the hook slows the flight, a construction vehicle most: long enough for fighters and SAMs.
+	SpeedMultiplier@SLING:
+		Modifier: 75
+		RequiresCondition: ez-slinging
+	SpeedMultiplier@SLINGMCV:
+		Modifier: 75
+		RequiresCondition: ez-slinging-mcv
+	SpawnActorOnDeath:
+		Actor: ezchinook.husk
+
+EZCHINOOK.Husk:
+	Inherits: TRAN.Husk
+	RenderSprites:
+		Image: ezchinook
+	BodyOrientation:
+		CameraPitch: 165
+	WithIdleOverlay@PRIMARY:
+		Offset: -853,0,407
+	WithIdleOverlay@SECONDARY:
+		Offset: 683,0,280
+	Tooltip:
+		Name: actor-ezchinook-husk-name

@@ -1,0 +1,26 @@
+# Countries and cyber state: ezd.lua grants these conditions.
+Player:
+{countries}
+
+# A full trace meter locks the attacks; too little bandwidth holds their charge.
+ezcycmd:
+	# There are no linked buildings here, so no range to show.
+	-WithRangeCircle:
+	ProvidesPrerequisite@ONLINE:
+		RequiresCondition: !disabled
+		Prerequisite: ez-centre-online
+	ExternalCondition@EZ-TRACED:
+		Condition: ez-traced
+	ExternalCondition@EZ-LOWBW-GRIDATTACK:
+		Condition: ez-lowbw-gridattack
+	ExternalCondition@EZ-LOWBW-RANSOMWARE:
+		Condition: ez-lowbw-ransomware
+	ExternalCondition@EZ-LOWBW-TAKEOVER:
+		Condition: ez-lowbw-takeover
+	ExternalCondition@EZ-LOWBW-LOCKDOWN:
+		Condition: ez-lowbw-lockdown
+
+# The cyber shield stays in the sidebar's list of things you own instead of moving into the Cyber Centre.
+ezcyfw:
+	ProvidesPrerequisite@SHIELD:
+		Prerequisite: ezcyup.shield

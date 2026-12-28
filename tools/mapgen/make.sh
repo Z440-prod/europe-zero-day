@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuild a map from scratch: make.sh [europe|central-europe], europe by default.
+# Rebuild a map from scratch: make.sh [europe|central-europe|world], europe by default.
 # Needs: built mod (make), RA content installed,
 # the playtest clone and .NET 8 for the tiler (see README.md).
 set -e
