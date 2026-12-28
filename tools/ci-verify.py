@@ -52,6 +52,11 @@ def test_map(path):
     return any(p.startswith("zz-test-") for p in path.parts)
 
 
+def own_sound(path):
+    """The mod's own effects, synthesised by tools/audio/generate.py. Any other sound file stays forbidden."""
+    return path.name.startswith("ez") and path.suffix == ".wav" and path.parts[-4:-1] == ("mods", "ezd", "audio")
+
+
 def audit_assets(root, data, source=False):
     for path in root.rglob("*"):
         # install_mod_data explicitly skips these local fixtures. Require their
@@ -59,7 +64,7 @@ def audit_assets(root, data, source=False):
         if not path.is_file() or source and test_map(path):
             continue
         suffix = path.suffix.lower()
-        require(suffix not in FORBIDDEN, f"Unexpected content or private key: {path}")
+        require(suffix not in FORBIDDEN or own_sound(path), f"Unexpected content or private key: {path}")
         require(not test_map(path), f"Test map: {path}")
         if suffix in OPENRA_ONLY:
             relative = path.relative_to(data) if path.is_relative_to(data) else None
