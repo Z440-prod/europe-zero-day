@@ -320,7 +320,7 @@ ezlm_liberty:
 	Defaults:
 		Filename: ezlm_liberty.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 28,-36,0
 	idle:
 		Start: 0
@@ -331,7 +331,7 @@ ezlm_forbiddencity:
 	Defaults:
 		Filename: ezlm_forbiddencity.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 8,3,0
 		ZOffset: 600
 	idle:
@@ -343,7 +343,7 @@ ezlm_berlaymont:
 	Defaults:
 		Filename: ezlm_berlaymont.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 19,-21,0
 		ZOffset: 600
 	idle:
@@ -355,7 +355,7 @@ ezlm_tajmahal:
 	Defaults:
 		Filename: ezlm_tajmahal.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 25,-20,0
 		ZOffset: 1100
 	idle:
@@ -367,7 +367,7 @@ ezlm_tokyotower:
 	Defaults:
 		Filename: ezlm_tokyotower.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 34,-54,0
 	idle:
 		Start: 0
@@ -378,7 +378,7 @@ ezlm_redeemer:
 	Defaults:
 		Filename: ezlm_redeemer.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 20,-24,0
 	idle:
 		Start: 0

@@ -43,6 +43,9 @@ PDOX:
 EZHVBMB:
 	Inherits@DDOSFX: ^EzDdosOverlay
 
+EZHBOMB:
+	Inherits@DDOSFX: ^EzDdosOverlay
+
 EZHVCMS:
 	Inherits@DDOSFX: ^EzDdosOverlay
 

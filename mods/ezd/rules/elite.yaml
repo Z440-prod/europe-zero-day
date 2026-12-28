@@ -309,6 +309,11 @@ EZRBS15:
 		BuildDurationModifier: 100
 	RevealsShroud:
 		Range: 8c0
+	# A remote machine gun: fires at soldiers only, so tank duels are unchanged.
+	Armament@COAX:
+		Name: secondary
+		Weapon: EzCoaxGun
+		LocalOffset: 600,100,260
 
 # Speed
 EZLECLERC:
@@ -429,7 +434,7 @@ EZARMATA:
 	Tooltip:
 		Name: actor-ezarmata.name
 	Valued:
-		Cost: 2900
+		Cost: 2800
 	Health:
 		HP: 126000
 	Mobile:
@@ -461,7 +466,7 @@ EZSTRV122:
 	Tooltip:
 		Name: actor-ezstrv122.name
 	Valued:
-		Cost: 2800
+		Cost: 2700
 	Health:
 		HP: 160000
 	Mobile:
@@ -482,7 +487,7 @@ EZAPACHE:
 	Tooltip:
 		Name: actor-ezapache.name
 	Valued:
-		Cost: 2700
+		Cost: 2500
 	Health:
 		HP: 25000
 	Aircraft:
@@ -496,6 +501,7 @@ EZAPACHE:
 		LocalOffset: 110,-495,-61, 110,495,-61
 	AmmoPool:
 		Ammo: 40
+		ReloadDelay: 15
 	Rearmable:
 		RearmActors: afld
 	WithIdleOverlay@ROTORAIR:
@@ -549,11 +555,11 @@ EZKIZILELMA:
 	Tooltip:
 		Name: actor-ezkizilelma.name
 	Valued:
-		Cost: 2800
+		Cost: 2600
 	Health:
 		HP: 17000
 	Aircraft:
-		Speed: 260
+		Speed: 240
 		TurnSpeed: 32
 	RevealsShroud:
 		Range: 13c0
@@ -565,8 +571,11 @@ EZKIZILELMA:
 		LocalOffset: -50,-572,-23, -50,572,-23
 	AmmoPool:
 		Ammo: 10
+	Targetable@GROUND:
+		TargetTypes: GroundActor, Vehicle, Drone
 	Targetable@AIRBORNE:
 		TargetTypes: AirborneActor, Drone
+	TemporaryOwnerManager:
 	-EjectOnDeath:
 	-ExternalCondition@NETTED:
 	-ChangesHealth@NETTED:
@@ -603,9 +612,9 @@ EZMARINE:
 	Tooltip:
 		Name: actor-ezmarine.name
 	Valued:
-		Cost: 500
+		Cost: 450
 	Health:
-		HP: 10500
+		HP: 11000
 	Mobile:
 		Speed: 60
 	Armament@PRIMARY:
@@ -649,9 +658,11 @@ EZPZGREN:
 	Tooltip:
 		Name: actor-ezpzgren.name
 	Valued:
-		Cost: 450
+		Cost: 400
 	Health:
-		HP: 8500
+		HP: 10500
+	Armament@PRIMARY:
+		Weapon: EzPzRifle
 	Armament@SECONDARY:
 		Name: secondary
 		Weapon: EzPanzerfaust
@@ -696,7 +707,7 @@ EZMORTAR:
 	Tooltip:
 		Name: actor-ezmortar.name
 	Valued:
-		Cost: 500
+		Cost: 450
 	Health:
 		HP: 5000
 	Mobile:
@@ -724,9 +735,9 @@ EZGROM:
 	Tooltip:
 		Name: actor-ezgrom.name
 	Valued:
-		Cost: 450
+		Cost: 400
 	Health:
-		HP: 8000
+		HP: 9000
 	Mobile:
 		Speed: 60
 	RevealsShroud:
@@ -754,9 +765,9 @@ EZSTUGNA:
 	Tooltip:
 		Name: actor-ezstugna.name
 	Valued:
-		Cost: 700
+		Cost: 600
 	Health:
-		HP: 5000
+		HP: 5500
 	Mobile:
 		Speed: 44
 	RevealsShroud:
@@ -764,6 +775,9 @@ EZSTUGNA:
 	Armament@PRIMARY:
 		Weapon: EzStugnaMissile
 		LocalOffset: 0,0,400
+	Armament@SIDEARM:
+		Name: secondary
+		Weapon: EzCrewRifle
 	Armament@GARRISONED:
 		Weapon: EzStugnaMissile
 		-MuzzleSequence:
@@ -781,7 +795,7 @@ EZFLAMER:
 	Tooltip:
 		Name: actor-ezflamer.name
 	Valued:
-		Cost: 450
+		Cost: 400
 	Health:
 		HP: 6500
 	Armament@PRIMARY:
@@ -814,9 +828,9 @@ EZBERET:
 	Tooltip:
 		Name: actor-ezberet.name
 	Valued:
-		Cost: 900
+		Cost: 700
 	Health:
-		HP: 10000
+		HP: 13000
 	Mobile:
 		Speed: 66
 	RevealsShroud:
@@ -838,7 +852,7 @@ EZRANGER:
 	Tooltip:
 		Name: actor-ezranger.name
 	Valued:
-		Cost: 750
+		Cost: 600
 	Health:
 		HP: 4500
 	RevealsShroud:

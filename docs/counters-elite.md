@@ -6,7 +6,7 @@ Prices and stats are in [unit-stats.md](unit-stats.md), measured fights in [bala
 | Defence | Good against | Counters |
 |---|---|---|
 | Sky Sabre (England) | Aircraft up to 14 cells away | Ground units; it cannot shoot at them |
-| Fortress Gun (France) | Ground units from 5 to 15 cells | Get inside 5 cells, aircraft |
+| Fortress Gun (France) | Ground units from 5 to 11 cells | Get inside 5 cells, artillery, aircraft |
 | Railgun (Germany) | Columns of vehicles; the shot goes through | Infantry, artillery, low power |
 | 76 mm Rapid Gun (Italy) | Anything at medium range | Artillery, low power |
 | Mortar Bunker (Spain) | Infantry from 2.5 to 10 cells | Tanks, aircraft |

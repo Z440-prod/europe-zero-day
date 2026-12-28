@@ -46,7 +46,7 @@ EZCHINOOK:
 	Valued:
 		Cost: 1500
 	Health:
-		HP: 24000
+		HP: 28000
 	Aircraft:
 		Speed: 135
 		TurnSpeed: 24

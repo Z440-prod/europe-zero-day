@@ -1569,7 +1569,7 @@ def write_sequences(offsets):
 
 def sequence(name, x, y):
     z = PLACES[name].get("z", 0)
-    text = f"ezlm_{name}:\n\tDefaults:\n\t\tFilename: ezlm_{name}.png\n\t\tLength: {FRAMES}\n\t\tTick: 140\n"
+    text = f"ezlm_{name}:\n\tDefaults:\n\t\tFilename: ezlm_{name}.png\n\t\tLength: {FRAMES}\n\t\tTick: 280\n"
     text += f"\t\tOffset: {x},{y},0\n" + (f"\t\tZOffset: {z}\n" if z else "")
     return text + f"\tidle:\n\t\tStart: 0\n\tdamaged-idle:\n\t\tStart: {FRAMES}"
 

@@ -4,7 +4,7 @@ ezlm_bigben:
 	Defaults:
 		Filename: ezlm_bigben.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 28,-29,0
 	idle:
 		Start: 0
@@ -15,7 +15,7 @@ ezlm_eiffel:
 	Defaults:
 		Filename: ezlm_eiffel.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 38,-50,0
 	idle:
 		Start: 0
@@ -26,7 +26,7 @@ ezlm_brandenburg:
 	Defaults:
 		Filename: ezlm_brandenburg.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 115,-44,0
 		ZOffset: 600
 	idle:
@@ -38,7 +38,7 @@ ezlm_colosseum:
 	Defaults:
 		Filename: ezlm_colosseum.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 10,-10,0
 		ZOffset: 2300
 	idle:
@@ -50,7 +50,7 @@ ezlm_royalpalace:
 	Defaults:
 		Filename: ezlm_royalpalace.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 13,7,0
 	idle:
 		Start: 0
@@ -61,7 +61,7 @@ ezlm_culturepalace:
 	Defaults:
 		Filename: ezlm_culturepalace.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 31,-51,0
 	idle:
 		Start: 0
@@ -72,7 +72,7 @@ ezlm_lavra:
 	Defaults:
 		Filename: ezlm_lavra.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 53,-28,0
 		ZOffset: 600
 	idle:
@@ -84,7 +84,7 @@ ezlm_stbasil:
 	Defaults:
 		Filename: ezlm_stbasil.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 22,-34,0
 	idle:
 		Start: 0
@@ -95,7 +95,7 @@ ezlm_anitkabir:
 	Defaults:
 		Filename: ezlm_anitkabir.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 39,-14,0
 	idle:
 		Start: 0
@@ -106,7 +106,7 @@ ezlm_cityhall:
 	Defaults:
 		Filename: ezlm_cityhall.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 54,-31,0
 	idle:
 		Start: 0
@@ -117,7 +117,7 @@ ezlm_acropolis:
 	Defaults:
 		Filename: ezlm_acropolis.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 19,-27,0
 	idle:
 		Start: 0
@@ -128,7 +128,7 @@ ezlm_hagia:
 	Defaults:
 		Filename: ezlm_hagia.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 32,-33,0
 	idle:
 		Start: 0
@@ -139,7 +139,7 @@ ezlm_pisa:
 	Defaults:
 		Filename: ezlm_pisa.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 42,-25,0
 		ZOffset: 1100
 	idle:
@@ -151,7 +151,7 @@ ezlm_atomium:
 	Defaults:
 		Filename: ezlm_atomium.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 22,-39,0
 	idle:
 		Start: 0
@@ -162,7 +162,7 @@ ezlm_kinderdijk:
 	Defaults:
 		Filename: ezlm_kinderdijk.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 18,-25,0
 	idle:
 		Start: 0
@@ -173,7 +173,7 @@ ezlm_schonbrunn:
 	Defaults:
 		Filename: ezlm_schonbrunn.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 12,-6,0
 	idle:
 		Start: 0
@@ -184,7 +184,7 @@ ezlm_praguecastle:
 	Defaults:
 		Filename: ezlm_praguecastle.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 26,-28,0
 	idle:
 		Start: 0
@@ -195,7 +195,7 @@ ezlm_neuschwanstein:
 	Defaults:
 		Filename: ezlm_neuschwanstein.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 36,-33,0
 	idle:
 		Start: 0
@@ -206,7 +206,7 @@ ezlm_stonehenge:
 	Defaults:
 		Filename: ezlm_stonehenge.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 55,39,0
 		ZOffset: 4300
 	idle:
@@ -218,7 +218,7 @@ ezlm_edinburgh:
 	Defaults:
 		Filename: ezlm_edinburgh.png
 		Length: 8
-		Tick: 140
+		Tick: 280
 		Offset: 14,-26,0
 	idle:
 		Start: 0

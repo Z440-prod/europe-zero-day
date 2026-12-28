@@ -180,7 +180,7 @@ EZHVFIGHTER:
 		Prerequisites: ~afld, techcenter, ~techlevel.high
 		Description: actor-ezhvfighter.description
 	Valued:
-		Cost: 2000
+		Cost: 1800
 	Tooltip:
 		Name: actor-ezhvfighter.name
 	UpdatesPlayerStatistics:
@@ -188,7 +188,7 @@ EZHVFIGHTER:
 	BodyOrientation:
 		QuantizedFacings: 32
 	Health:
-		HP: 9000
+		HP: 10500
 	RevealsShroud:
 		Range: 11c0
 		Type: GroundPosition
@@ -210,7 +210,7 @@ EZHVFIGHTER:
 	Aircraft:
 		CruiseAltitude: 2560
 		TurnSpeed: 28
-		Speed: 270
+		Speed: 250
 		RepulsionSpeed: 40
 		MaximumPitch: 56
 	AutoTarget:
@@ -218,15 +218,16 @@ EZHVFIGHTER:
 		InitialStanceAI: AttackAnything
 	AmmoPool:
 		Armaments: primary, secondary
-		Ammo: 6
+		Ammo: 8
 		AmmoCondition: ammo
+		ReloadDelay: 40
 	Rearmable:
 		RearmActors: afld, afld.ukraine
 	WithAmmoPipsDecoration:
 		Position: BottomLeft
 		Margin: 4, 3
 		RequiresSelection: true
-		PipCount: 6
+		PipCount: 8
 	-SpawnActorOnDeath:
 	FireWarheadsOnDeath@AIR:
 		Weapon: UnitExplode
@@ -543,3 +544,107 @@ EZHVBMB:
 		UseDirectionalTarget: True
 		DirectionArrowAnimation: paradirection
 		SupportPowerPaletteOrder: 102
+
+# The last-stage weapon. The silo's power does not fire a missile: it puts EZHBOMBMARK on the target, which
+# everyone sees with its kill zone, and which explodes when the bomb arrives. Nothing can stop it then.
+Player:
+	LobbyPrerequisiteCheckbox@HBOMB:
+		ID: ez-hbomb
+		Label: checkbox-ez-hbomb.label
+		Description: checkbox-ez-hbomb.description
+		Enabled: True
+		DisplayOrder: 11
+		Prerequisites: ez.hbomb
+
+EZHBOMB:
+	Inherits: ^EzhvSilo
+	Buildable:
+		Queue: Defense
+		BuildPaletteOrder: 404
+		Prerequisites: atek, ezhvcms, ~ez.hbomb, ~techlevel.unrestricted
+		BuildLimit: 1
+		Description: actor-ezhbomb.description
+	Valued:
+		Cost: 6000
+	Tooltip:
+		Name: actor-ezhbomb.name
+	Health:
+		HP: 100000
+	# A captured silo would charge without the tech centre and Strategic Command it needs.
+	-Capturable:
+	-CapturableProgressBar:
+	-CapturableProgressBlink:
+	Power:
+		Amount: -300
+	SpawnActorPower:
+		OrderName: EzhvHydrogenStrike
+		PauseOnCondition: disabled
+		Cursor: nuke
+		IconImage: ezhvpowers
+		Icon: hbomb
+		# 15 minutes in the map edition (30 ms a tick).
+		ChargeInterval: 30000
+		Actor: ezhbombmark
+		# The marker ends itself.
+		LifeTime: -1
+		# Stock requires it; without an EffectSequence nothing is drawn.
+		EffectImage: explosion
+		Name: actor-ezhbomb.power-name
+		Description: actor-ezhbomb.power-description
+		# Everyone else is told as soon as the silo stands.
+		DetectedTextNotification: notification-ezhv-hbomb-built
+		BeginChargeTextNotification: notification-ezhv-hbomb-charging
+		EndChargeSpeechNotification: AbombReady
+		EndChargeTextNotification: notification-ezhv-hbomb-ready
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: notification-select-target
+		LaunchSpeechNotification: AbombLaunchDetected
+		LaunchTextNotification: notification-ezhv-hbomb-launched
+		IncomingSpeechNotification: AbombLaunchDetected
+		IncomingTextNotification: notification-ezhv-hbomb-incoming
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		DisplayRadarPing: true
+		SupportPowerPaletteOrder: 41
+
+EZHBOMBMARK:
+	AlwaysVisible:
+	# The launcher's allies get the power's radar ping; this pings everyone who sees the target. The stock watcher
+	# stays quiet for a while after another sighting, so the map edition also pings from ezd.lua.
+	AnnounceOnSeen:
+		PingRadar: true
+	Immobile:
+		OccupiesSpace: false
+	BodyOrientation:
+		QuantizedFacings: 1
+	RenderSprites:
+	WithSpriteBody:
+	# Only so that its death sets off the bomb. Nothing can target or hurt it.
+	Health:
+		HP: 100
+	HitShape:
+	DamageMultiplier@INVULNERABLE:
+		Modifier: 0
+	# The flight: twelve seconds to get away.
+	KillsSelf:
+		Delay: 400
+	FireWarheadsOnDeath:
+		Weapon: EzhbombBlast
+		EmptyWeapon: EzhbombBlast
+		Type: CenterPosition
+	RevealsShroud:
+		Range: 14c0
+		Type: CenterPosition
+		RevealGeneratedShroud: False
+	WithRangeCircle@KILL:
+		Range: 7c0
+		Color: FF2020C0
+		Width: 2
+		ValidRelationships: Ally, Neutral, Enemy
+		Visible: Always
+	WithRangeCircle@HEAVY:
+		Range: 12c0
+		Color: FFA000A0
+		Width: 1
+		ValidRelationships: Ally, Neutral, Enemy
+		Visible: Always
+

@@ -145,3 +145,84 @@ EzhvHypersonicWarhead:
 	Warhead@3Eff: CreateEffect
 		Explosions: building
 		ImpactSounds: kaboom1.aud
+
+# The hydrogen bomb. Friend and foe alike: everything within 7 cells goes, heavy damage out to about 12.
+EzhbombBlast:
+	ValidTargets: Ground, Water, GroundActor, WaterActor, Underwater, AirborneActor, Trees
+	# The blast front runs outwards over a fifth of a second. A whole base dying in one tick stalls the game.
+	Warhead@1Dam: SpreadDamage
+		Range: 0c0, 3c0
+		Falloff: 100, 100
+		Damage: 1000000
+		Delay: 2
+		ValidTargets: GroundActor, WaterActor, Underwater, AirborneActor, Trees
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@1Dam_wave2: SpreadDamage
+		Range: 0c0, 5c0
+		Falloff: 100, 100
+		Damage: 1000000
+		Delay: 4
+		ValidTargets: GroundActor, WaterActor, Underwater, AirborneActor, Trees
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@1Dam_wave3: SpreadDamage
+		Range: 0c0, 7c0, 7c1, 10c0, 12c512
+		Falloff: 100, 100, 6, 3, 0
+		Damage: 1000000
+		Delay: 6
+		ValidTargets: GroundActor, WaterActor, Underwater, AirborneActor, Trees
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	# A moment later, so that wrecks and whoever bailed out do not survive the middle.
+	Warhead@2Dam: SpreadDamage
+		Range: 0c0, 7c0
+		Falloff: 100, 100
+		Damage: 1000000
+		Delay: 16
+		ValidTargets: GroundActor, WaterActor, Underwater, AirborneActor
+		DamageTypes: Prone50Percent, TriggerProne, ExplosionDeath
+	Warhead@3Res: DestroyResource
+		Size: 8
+	# After the buildings are gone, so that the ground under them burns too. Two coats make it darker.
+	Warhead@4Smu: LeaveSmudge
+		SmudgeType: Crater
+		ValidTargets: Ground, Infantry
+		Size: 3
+		Delay: 20
+	Warhead@5Smu: LeaveSmudge
+		SmudgeType: Scorch
+		ValidTargets: Ground, Infantry
+		Size: 10
+		Delay: 20
+	Warhead@5Smu_again: LeaveSmudge
+		SmudgeType: Scorch
+		ValidTargets: Ground, Infantry
+		Size: 7
+		Delay: 24
+	Warhead@6Eff: CreateEffect
+		Image: ezhbombfx
+		Explosions: cloud
+		ValidTargets: Ground, Water, Air
+		ImpactActors: false
+	Warhead@7Eff: CreateEffect
+		Explosions: nuke
+		ValidTargets: Ground, Water, Air
+		ImpactActors: false
+	Warhead@8Eff: CreateEffect
+		Explosions: building
+		Inaccuracy: 6c0
+		Delay: 8
+		ValidTargets: Ground, Water, Air
+		ImpactActors: false
+	Warhead@9Eff: CreateEffect
+		Explosions: building
+		Inaccuracy: 6c0
+		Delay: 16
+		ValidTargets: Ground, Water, Air
+		ImpactActors: false
+	Warhead@10Shake: ShakeScreen
+		Duration: 40
+		Intensity: 8
+		Multiplier: 1,1
+	Warhead@11Flash: FlashEffect
+		Duration: 30
+		FlashType: Nuke
+

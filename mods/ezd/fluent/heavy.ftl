@@ -48,6 +48,18 @@ actor-ezhvhsm =
     .power-name = Hypersonic Strike
     .power-description = Destroys a small area after a short warning.
 
+actor-ezhbomb =
+    .name = Hydrogen Bomb Silo
+    .description = The last weapon: one bomb that wipes out a whole base, yours as well.
+      Needs a tech centre and Strategic Command. Everyone is told and sees the countdown.
+      Stopped by: destroying the silo, power cuts, ransomware. A launched bomb cannot be stopped.
+    .power-name = Hydrogen Bomb
+    .power-description = Destroys everything within 7 cells, damages out to 12. Everyone sees the target.
+
+checkbox-ez-hbomb =
+    .label = Hydrogen bomb
+    .description = Players can build the hydrogen bomb silo
+
 actor-ezhvbmb =
     .name = Bomber Command
     .description = Calls a stealth bomber raid. The enemy is warned.
@@ -59,3 +71,8 @@ notification-ezhv-mlrs-detected = Enemy rocket artillery detected.
 notification-ezhv-cruise-incoming = Cruise missiles incoming.
 notification-ezhv-hypersonic-incoming = Hypersonic missile incoming.
 notification-ezhv-bomber-incoming = Enemy bomber raid incoming.
+notification-ezhv-hbomb-built = Warning: a hydrogen bomb silo has been built.
+notification-ezhv-hbomb-charging = Hydrogen bomb silo online. Everyone has been told.
+notification-ezhv-hbomb-ready = Hydrogen bomb ready.
+notification-ezhv-hbomb-launched = Hydrogen bomb launched. Keep clear of the target.
+notification-ezhv-hbomb-incoming = HYDROGEN BOMB INCOMING. Leave the marked area!

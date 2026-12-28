@@ -144,7 +144,42 @@ ezhvhypermissile:
 		Tick: 60
 		ZOffset: 1023
 
+ezhbomb:
+	make:
+		Filename: ezhv_hbomb.png
+		Start: 16
+		Length: 12
+		Tick: 70
+	idle:
+		Filename: ezhv_hbomb.png
+		Length: 8
+		Tick: 120
+	damaged-idle:
+		Filename: ezhv_hbomb.png
+		Start: 8
+		Length: 8
+		Tick: 120
+	icon:
+		Filename: ezhv_hbombicon.png
+
+# The target while the bomb falls: one pass lasts exactly the marker's 400 ticks (a tick is 40 here).
+ezhbombmark:
+	idle:
+		Filename: ezfx_hbombfall.png
+		Length: 40
+		Tick: 400
+		ZOffset: 2047
+
+ezhbombfx:
+	cloud:
+		Filename: ezfx_hbombcloud.png
+		Length: *
+		Tick: 90
+		ZOffset: 4095
+
 ezhvpowers:
+	hbomb:
+		Filename: ezhv_hbombpowericon.png
 	cruise:
 		Filename: ezhv_cruiseicon.png
 	hyper:

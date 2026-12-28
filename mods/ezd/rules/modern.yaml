@@ -48,7 +48,7 @@ EZSNIPER:
 	Tooltip:
 		Name: actor-ezsniper.name
 	Valued:
-		Cost: 550
+		Cost: 500
 	Health:
 		HP: 3000
 	RevealsShroud:
@@ -238,7 +238,7 @@ EZSWARM:
 	Tooltip:
 		Name: actor-ezswarm.name
 	Valued:
-		Cost: 1400
+		Cost: 1300
 	Health:
 		HP: 16500
 	Armor:
@@ -336,6 +336,8 @@ HELI:
 		TurnSpeed: 36
 	Valued:
 		Cost: 1600
+	AmmoPool:
+		ReloadDelay: 40
 
 TRAN:
 	Buildable:
@@ -349,6 +351,8 @@ TRAN:
 		Speed: 155
 	Cargo:
 		MaxWeight: 10
+	Health:
+		HP: 16000
 
 EZLASER:
 	Buildable:
@@ -441,7 +445,7 @@ EZCAESAR:
 	Valued:
 		Cost: 950
 	Health:
-		HP: 11500
+		HP: 12500
 	Mobile:
 		Speed: 120
 		Locomotor: heavywheeled
@@ -459,9 +463,9 @@ EZRAFALE:
 	Valued:
 		Cost: 2100
 	Health:
-		HP: 11000
+		HP: 12500
 	Aircraft:
-		Speed: 275
+		Speed: 265
 	-Cloak:
 	AmmoPool:
 		Ammo: 8
@@ -612,7 +616,7 @@ EZFPVTRUCK:
 	Tooltip:
 		Name: actor-ezfpvtruck.name
 	Valued:
-		Cost: 1550
+		Cost: 1450
 	Health:
 		HP: 14500
 	Mobile:
@@ -644,7 +648,7 @@ EZTOS:
 	Tooltip:
 		Name: actor-eztos.name
 	Valued:
-		Cost: 1900
+		Cost: 1750
 	Health:
 		HP: 35000
 	Mobile:
@@ -663,7 +667,7 @@ EZLANCET:
 	Tooltip:
 		Name: actor-ezlancet.name
 	Valued:
-		Cost: 1500
+		Cost: 1400
 	Health:
 		HP: 15500
 	Mobile:
@@ -681,7 +685,7 @@ EZTB2:
 	Tooltip:
 		Name: actor-eztb2.name
 	Valued:
-		Cost: 1750
+		Cost: 1650
 	Health:
 		HP: 14000
 	Aircraft:
@@ -690,6 +694,7 @@ EZTB2:
 		Weapon: EzPatrolMissile
 	AmmoPool:
 		Ammo: 6
+		ReloadDelay: 40
 	RevealsShroud:
 		Range: 14c0
 
@@ -737,11 +742,15 @@ EZGRIPEN:
 	Valued:
 		Cost: 1750
 	Health:
-		HP: 7800
+		HP: 9500
 	Aircraft:
-		Speed: 315
+		Speed: 295
 		TurnSpeed: 36
 	-Cloak:
+	AmmoPool:
+		Ammo: 6
+	WithAmmoPipsDecoration:
+		PipCount: 6
 
 # National powers charge on the construction yard once radar is available.
 FACT:
@@ -1061,4 +1070,4 @@ DD:
 	Buildable:
 		Prerequisites: ~syrd, dome, ~techlevel.medium, ~!bonus.japan
 	Health:
-		HP: 60000
+		HP: 45000

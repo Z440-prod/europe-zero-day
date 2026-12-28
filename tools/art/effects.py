@@ -216,6 +216,93 @@ def hypersonic():
         sheet(f"hyper{direction}", size, size, frames)
 
 
+def bombfall():
+    """The hydrogen bomb's target and the bomb coming down on it: 40 frames, the marker's whole life.
+    The centre of the canvas is the target."""
+    width, height, frames = 96, 400, []
+    cx, cy = width // 2, height // 2
+    for i in range(40):
+        image, pen = blank(width, height)
+        # A radiation warning on the ground, flashing faster as the bomb arrives.
+        lit = i % (4 if i < 28 else 2) < (2 if i < 28 else 1)
+        ring, spoke = (YELLOW, RED) if lit else (ORANGE, DEEP)
+        pen.ellipse((cx - 22, cy - 22, cx + 22, cy + 22), outline=BLACK, width=5)
+        pen.ellipse((cx - 21, cy - 21, cx + 21, cy + 21), outline=ring, width=3)
+        for k in range(3):
+            pen.pieslice((cx - 15, cy - 15, cx + 15, cy + 15), 120 * k - 120, 120 * k - 60, fill=spoke, outline=BLACK)
+        pen.ellipse((cx - 4, cy - 4, cx + 4, cy + 4), fill=spoke, outline=BLACK)
+        # The bomb shows for the last two thirds, nose first.
+        if i >= 12:
+            nose = cy - round(190 * (1 - (i - 12) / 27) ** 1.3)
+            for colour, length, wide in ((DEEP, 34, 6), (ORANGE, 27, 4), (YELLOW, 19, 3), (WHITE, 10, 2)):
+                flicker = (i * 5) % 7
+                pen.polygon(((cx - wide, nose - 40), (cx + wide, nose - 40), (cx, nose - 40 - length - flicker)), fill=colour)
+            pen.polygon(((cx - 6, nose - 34), (cx - 13, nose - 46), (cx - 13, nose - 30), (cx - 6, nose - 24)), fill=GREY,
+                        outline=BLACK)
+            pen.polygon(((cx + 6, nose - 34), (cx + 13, nose - 46), (cx + 13, nose - 30), (cx + 6, nose - 24)), fill=SOOT,
+                        outline=BLACK)
+            pen.ellipse((cx - 9, nose - 40, cx + 9, nose - 4), fill=SOOT, outline=BLACK)
+            pen.polygon(((cx - 8, nose - 15), (cx + 8, nose - 15), (cx, nose)), fill=RED, outline=BLACK)
+            pen.rectangle((cx - 9, nose - 26, cx + 9, nose - 22), fill=YELLOW)
+            pen.line((cx - 5, nose - 35, cx - 5, nose - 17), fill=GREY, width=2)
+        frames.append(image)
+    sheet("hbombfall", width, height, frames)
+
+
+def bombcloud():
+    """Fireball, shock ring and a mushroom cloud that climbs and fades to smoke. The centre is ground zero."""
+    width, height, count, frames = 256, 320, 30, []
+    cx, ground = width // 2, height // 2
+    rng = random.Random("ezd-hbomb")
+    lumps = [(rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(.6, 1.4)) for _ in range(46)]
+    heat = (WHITE, YELLOW, ORANGE, RED, DEEP, SOOT, GREY, GREY)
+
+    def puff(pen, x, y, r, age):
+        level = max(0, min(len(heat) - 1, int(age)))
+        pen.ellipse((x - r, y - r * .8, x + r, y + r * .8), fill=heat[level])
+        # Lit from above.
+        pen.ellipse((x - r * .7, y - r * .7, x + r * .35, y + r * .15), fill=heat[max(0, level - 1)])
+
+    for i in range(count):
+        image, pen = blank(width, height)
+        t = i / (count - 1)
+        grow = 1 - (1 - t) ** 2.4
+        # Shock ring running out along the ground.
+        if i < 14:
+            r = 20 + 108 * (i / 13) ** .7
+            pen.ellipse((cx - r, ground - r * .55, cx + r, ground + r * .55), outline=(WHITE, YELLOW, LIGHT)[min(2, i // 4)],
+                        width=max(1, 6 - i // 3))
+        # Dust rolling at the foot.
+        for dx, dy, s in lumps[:18]:
+            if t > .08:
+                puff(pen, cx + dx * (20 + 62 * grow), ground + dy * (6 + 16 * grow), (5 + 9 * grow) * s * (1 - .5 * t),
+                     3 + t * 5 + abs(dy))
+        # Stem.
+        top = ground - 118 * grow
+        for k, (dx, dy, s) in enumerate(lumps[18:30]):
+            u = (k + .5) / 12
+            y = ground - (ground - top) * u
+            puff(pen, cx + dx * (5 + 7 * (1 - u)), y + dy * 4, (8 + 9 * (1 - u) * grow) * s * (1 - .45 * t ** 2),
+                 t * 7 - 1.5 + abs(dx) * 1.5)
+        # Cap: a ball of fire that widens, rises and darkens from the outside in.
+        wide, tall = 22 + 72 * grow, 20 + 34 * grow
+        for dx, dy, s in sorted(lumps, key=lambda lump: -abs(lump[0])):
+            r = (9 + 17 * grow) * s * (1 - .35 * t ** 2)
+            puff(pen, cx + dx * (wide - r * .5), top + dy * (tall - r * .5) * (1 - .4 * abs(dx)), r,
+                 t * 8 - 2 + abs(dx) * 2.2 - dy)
+        if i < 3:
+            r = 26 + 38 * i
+            for colour, k in ((ORANGE, 1.0), (YELLOW, .86), (WHITE, .66)):
+                pen.ellipse((cx - r * k, ground - r * k, cx + r * k, ground + r * k), fill=colour)
+        # Break up as it goes, so the ground shows through at the end.
+        if t > .7:
+            hole = random.Random(i)
+            for _ in range(int((t - .7) * 30000)):
+                pen.point((hole.randrange(width), hole.randrange(height)), fill=0)
+        frames.append(image)
+    sheet("hbombcloud", width, height, frames)
+
+
 if __name__ == "__main__":
     flag()
     laser()
@@ -225,4 +312,6 @@ if __name__ == "__main__":
     blackout()
     ddos()
     hypersonic()
+    bombfall()
+    bombcloud()
     print("effect sheets written")

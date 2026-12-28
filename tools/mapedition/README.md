@@ -10,6 +10,7 @@ pick them in the lobby, or copy them to `<support dir>/maps/ra/release-20250330/
     tools/mapedition/check.sh            # lint with the stock ra mod, as the Resource Center does
     python3 tools/mapedition/audit.py    # the map offers what the mod offers, to the right countries
     python3 tools/mapedition/smoke.py /some/scratch/dir central-europe 420   # also europe, world (540)
+    python3 tools/mapedition/units.py /some/scratch/dir europe   # every unit built, moved and fired; about 25 min
     python3 tools/mapedition/sync.py /some/scratch/dir central-europe 3000   # two clients, no desync
     python3 tools/mapedition/nations.py /some/scratch/dir   # flags, tech centres, capture, with screenshots
 

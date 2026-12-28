@@ -314,6 +314,32 @@ def bots_ignore(package, countries):
     return sorted(national - bought), sorted(set(package.powers()) - aimed)
 
 
+def stuck(package):
+    """Units that are sold but that no building can let out: it needs a queue that makes them and an exit that
+    accepts their production type, or the finished unit waits for ever and blocks the queue."""
+    offered = package.buildable()
+    makers = [package.resolve(n) for n in offered | {"fact"}]
+    result = []
+    for name in sorted(offered):
+        info, unit = package.resolve(name).get("Buildable"), package.resolve(name)
+        if not (unit.get("Mobile") or unit.get("Aircraft")):
+            continue
+        queue = info.get("Queue").value.split(",")[0].strip()
+        kind = info.get("BuildAtProductionType")
+        kind = kind.value if kind else queue
+
+        def lets_out(maker):
+            if not any(t.key.split("@")[0].startswith("Production") and queue in items(t.get("Produces"))
+                       for t in maker.children):
+                return False
+            exits = [items(t.get("ProductionTypes")) for t in maker.children if t.key.split("@")[0] == "Exit"]
+            return any(not types or kind in types for types in exits)
+
+        if not any(lets_out(m) for m in makers):
+            result.append(name)
+    return result
+
+
 def audit(name):
     mod = Ruleset(mod_rules() + map_changes(name))
     package = Ruleset(package_rules(name))
@@ -360,7 +386,10 @@ def audit(name):
     unpaid = sorted(a for a in ours if package.resolve(a).get("Health") and not package.resolve(a).get("LineBuild")
                     and not (package.resolve(a).get("GivesBounty") and package.resolve(a).get("GrantConditionOnPrerequisite@GLOBALBOUNTY")))
     print("  never pay cash per kill:", unpaid or "none")
-    return bool(extra or missing or unfired or twice or wrong or options or idle or retired or unpaid or size > MAX_KIB)
+    trapped = stuck(package)
+    print("  sold but cannot leave any building:", ", ".join(trapped) or "none")
+    return bool(extra or missing or unfired or twice or wrong or options or idle or retired or unpaid or trapped
+                or size > MAX_KIB)
 
 
 if __name__ == "__main__":

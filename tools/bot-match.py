@@ -32,11 +32,15 @@ parser.add_argument("--ticks", type=int, default=15000)
 parser.add_argument("--bots", default="rush,normal,turtle,naval")
 parser.add_argument("--spawns", default="")
 parser.add_argument("--lands", default="", help="countries for the spawns in order, spawn 0 included (mod edition)")
+parser.add_argument("--rotate", type=int, default=0, help="map edition: the country of start n moves to start n - ROTATE")
 parser.add_argument("--edition", default="mod", choices=("mod", "map"))
 parser.add_argument("--timeout", type=int, default=1800)
 parser.add_argument("--armies", type=int, default=0)
 parser.add_argument("--bench", action="store_true")
 parser.add_argument("--engine", type=Path, default=ROOT / "engine")
+parser.add_argument("--size", default="640,480", help="window size, e.g. 2560,1440 to measure what a player sees")
+parser.add_argument("--tour", action="store_true", help="explored map without fog and a camera that scrolls from base to base")
+parser.add_argument("--window", action="store_true", help="draw in a real window on this desktop instead of offscreen")
 parser.add_argument("--verbose", action="store_true", help="also print buildings and units of every bot")
 args = parser.parse_args()
 
@@ -63,6 +67,14 @@ else:
     lands = [("england", "germany", "russia", "ukraine")[i % 4] for i in range(len(starts))]
 if args.lands:
     lands = args.lands.split(",")
+# The package's script picks the country by start position (EZD.Homes), whatever the player's Faction says.
+if args.edition == "map":
+    data = files["ezd-data.lua"].decode()
+    table = re.search(r'\["Homes"\] = \{(.*?)\}', data)[1]
+    homes = dict(re.findall(r'\["(\d+,\d+)"\] = "(\w+)"', table))
+    lands = [homes[starts[(i + args.rotate) % len(starts)]] for i in range(len(starts))]
+    homes = ", ".join(f'["{start}"] = "{land}"' for start, land in zip(starts, lands))
+    files["ezd-data.lua"] = data.replace(table, f" {homes} ").encode()
 kinds = args.bots.split(",")
 spawns = [int(s) for s in args.spawns.split(",")] if args.spawns else list(range(1, len(starts)))
 bots = {f"Bot{s}": (s, kinds[i % len(kinds)]) for i, s in enumerate(spawns)}
@@ -77,12 +89,13 @@ def beside(start):
 players = actors = ""
 for bot, (spawn, kind) in bots.items():
     enemies = ", ".join([b for b in bots if b != bot] + ["Creeps", "Multi0"])
-    players += f"\tPlayerReference@{bot}:\n\t\tName: {bot}\n{'' if args.armies else f'\t\tBot: {kind}' + chr(10)}\t\tFaction: {lands[spawn]}\n\t\tEnemies: {enemies}\n"
+    players += f"\tPlayerReference@{bot}:\n\t\tName: {bot}\n{'' if args.armies else f'\t\tBot: {kind}' + chr(10)}\t\tFaction: {lands[spawn]}\n\t\tHomeLocation: {starts[spawn]}\n\t\tEnemies: {enemies}\n"
     actors += f"\t{bot}Mcv: mcv\n\t\tOwner: {bot}\n\t\tLocation: {beside(starts[spawn]) if spawn == 0 else starts[spawn]}\n"
 text = text.replace("Name: Multi0\n", "Name: Multi0\n\t\tLockSpawn: True\n\t\tSpawn: 1\n", 1)
-# Slots are free, or locked to the country of their start.
+# Slots are free, or locked to the country of their start. A package's lobby knows only stock factions.
+human = "Random" if args.edition == "map" else lands[0]
 text = re.sub(r"Faction: \w+\n(?:\t\tLockFaction: True\n)?\t\tEnemies: Creeps\n",
-              f"Faction: {lands[0]}\n\t\tLockFaction: True\n\t\tEnemies: Creeps, {', '.join(bots)}\n", text, count=1)
+              f"Faction: {human}\n\t\tLockFaction: True\n\t\tEnemies: Creeps, {', '.join(bots)}\n", text, count=1)
 text = text.replace("Title: ", "Title: TEST ").replace("Actors:\n", players + "\nActors:\n" + actors, 1)
 if not re.search(r"(?m)^Rules: ", text):
     text += "\nRules: rules.yaml\n"
@@ -91,17 +104,26 @@ files["map.yaml"] = text.encode()
 # The map edition's own script must keep running beside the measuring one.
 own = "ezd-data.lua, ezd.lua, " if args.edition == "map" else ""
 rules = f"World:\n\tLuaScript:\n\t\tScripts: {own}zz-match.lua\n"
-rules += "Player:\n\tBotReport:\n\t\tReportInterval: 1000\n\t\tTimestep: 1\n" if args.edition == "mod" else "\tMapOptions:\n\t\tGameSpeed: fastest\n"
+# The map options belong to World, so they come before any Player block.
+if args.edition == "map":
+    rules += "\tMapOptions:\n\t\tGameSpeed: fastest\n"
+if args.tour:
+    rules += "Player:\n\tShroud:\n\t\tFogCheckboxEnabled: False\n\t\tExploredMapCheckboxEnabled: True\n"
+if args.edition == "mod":
+    rules += "Player:\n\tBotReport:\n\t\tReportInterval: 1000\n\t\tTimestep: 1\n"
 # Lua's production trigger fails on an actor without Buildable, and these two arrive by support power.
 rules += "".join(f"{unit}:\n\tBuildable:\n\t\tQueue: Vehicle\n\t\tPrerequisites: ~disabled\n" for unit in ("EZMOBILISE", "EZLANDING"))
 files["zz-match.yaml"] = rules.encode()
-header = "Bots = { %s }\nLastTick = %d\nBench = %s\nArmies = %d\nStarts = { %s }\n" % (", ".join(f'"{b}"' for b in bots), args.ticks, str(args.bench).lower(),
+header = "Tour = %s\n" % str(args.tour).lower()
+header += "Bots = { %s }\nLastTick = %d\nBench = %s\nArmies = %d\nStarts = { %s }\n" % (", ".join(f'"{b}"' for b in bots), args.ticks, str(args.bench).lower(),
     args.armies, ", ".join("{ %s }" % starts[s] for s, _ in bots.values()))
 files["zz-match.lua"] = header.encode() + (ROOT / "tools/bot-match.lua").read_bytes()
 
 env = dict(os.environ, SDL_VIDEODRIVER="offscreen", ALSOFT_DRIVERS="null", DOTNET_CLI_TELEMETRY_OPTOUT="1",
            PATH=f"{Path.home()}/.dotnet:{os.environ['PATH']}")
 env.setdefault("DOTNET_ROOT", str(Path.home() / ".dotnet"))
+if args.window:
+    del env["SDL_VIDEODRIVER"]
 if args.edition == "mod":
     target = ROOT / "mods/ezd/maps" / f"zz-test-bots-{args.map}"
     shutil.rmtree(target, ignore_errors=True)
@@ -123,7 +145,8 @@ lines = []
 try:
     uid = subprocess.run(utility, env=env, capture_output=True, text=True, check=True).stdout.split()[-1]
     command = [*game, f"Launch.Map={uid}", f"Engine.SupportDir={support}", "Graphics.Mode=Windowed",
-               "Graphics.WindowedSize=640,480", "Sound.Mute=True", "Game.FetchNews=False", "Debug.CheckVersion=False",
+               f"Graphics.WindowedSize={args.size}",
+               "Graphics.VSync=False", "Graphics.CapFramerate=False", "Graphics.ViewportDistance=Native", "Sound.Mute=True", "Game.FetchNews=False", "Debug.CheckVersion=False",
                "Debug.SendSystemInformation=False", *extra, *(["Launch.Benchmark=b-"] if args.bench else [])]
     loads = []
     begin = time.time()
@@ -161,12 +184,19 @@ if not reports:
 print(f"{args.edition} {args.map} {reports[-1]['tick']} ticks in {time.time() - begin:.0f} s")
 columns = ("attack", "raided", "waves", "produced", "idle", "rich", "yards", "captured", "kills", "losses", "razed", "out")
 print(f"{'bot':6}{'plan':8}{'land':9}" + "".join(f"{c:>9}" for c in columns))
+if args.edition == "map":  # stock RA knows none of the mod's countries, so player.Faction says nothing
+    for r in reports:
+        r["land"] = lands[bots[r["bot"]][0]]
 final = {r["bot"]: r for r in reports}
 for bot, r in final.items():
     print(f"{bot:6}{bots[bot][1]:8}{r['land']:9}" + "".join(f"{r[c]:>9}" for c in columns))
 print("kills over time (every 5000 ticks):")
 for bot in final:
     print(f"  {bot}: " + " ".join(r["kills"] for r in reports if r["bot"] == bot))
+print("ships (type@cell) at the end:")
+for bot, r in final.items():
+    if r.get("ships"):
+        print(f"  {bot} {r['land']}: {r['ships']}")
 if args.verbose:
     for bot, r in final.items():
         print(f"{bot} {bots[bot][1]} has {r['has']}\n    built {r['built']}\n    hit {r['hits']}")
@@ -178,8 +208,10 @@ if args.bench:
     bot = {int(a): float(b) for a, b in (r.split(",") for r in thinking.read_text().splitlines() if r[:1].isdigit())} if thinking.exists() else {}
     rows = [r.split(",") for r in (logs / "b-tick_time.csv").read_text().splitlines() if r[:1].isdigit()]
     (logs / "b-tick_no_bots.csv").write_text("".join(f"{a},{float(b) - bot.get(int(a) - 1, 0)}\n" for a, b in rows))
-    for metric in ("tick_time", "tick_no_bots", "tick_actors", "bot_tick", "tick_lua"):
-        for path in (support / "Logs").glob(f"b-*{metric}.csv"):
+    print(f"window {args.size}, {'real window' if args.window else 'offscreen'}; batches is a count, not ms")
+    for metric in ("tick_time", "tick_no_bots", "tick_actors", "bot_tick", "tick_lua", "render", "render_prepare",
+                   "render_world", "render_widgets", "render_flip", "batches"):
+        for path in (support / "Logs").glob(f"b-{metric}.csv"):
             rows = [line.split(",") for line in path.read_text().splitlines() if line[:1].isdigit()]
             samples = [(int(a), float(b)) for a, b in rows]
             windows = [(a, a + 4000) for a in range(0, samples[-1][0], 4000)] + [(100, samples[-1][0] + 1)]

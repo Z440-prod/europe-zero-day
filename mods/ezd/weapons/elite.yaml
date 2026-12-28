@@ -3,7 +3,7 @@
 # Defences
 EzSkySabreMissile:
 	Inherits: EzhvLongSam
-	ReloadDelay: 65
+	ReloadDelay: 110
 	Range: 14c0
 	MinRange: 2c0
 	Report: ezmissile.wav
@@ -12,23 +12,28 @@ EzSkySabreMissile:
 
 EzFortressShell:
 	Inherits: 155mm
-	Range: 15c0
+	Range: 11c512
 	MinRange: 5c0
 	ReloadDelay: 95
 	Projectile: Bullet
 		Speed: 230
 		Inaccuracy: 0c768
 	Warhead@1Dam: SpreadDamage
+		Spread: 300
 		Damage: 25000
 		Versus:
 			Light: 70
-			Heavy: 60
+			None: 18
+			Heavy: 90
 
 EzRailTurretShot:
 	Inherits: EzhvRailShot
 	Range: 8c512
 	ReloadDelay: 75
 	Report: ezlaser.wav
+	Warhead@1Dam: SpreadDamage
+		Versus:
+			Light: 70
 
 EzRapid76Ground:
 	Inherits: EzSmoothbore
@@ -38,8 +43,8 @@ EzRapid76Ground:
 		Spread: 192
 		Damage: 5800
 		Versus:
-			None: 60
-			Light: 110
+			None: 40
+			Light: 80
 			Heavy: 90
 
 EzRapid76Air:
@@ -48,13 +53,13 @@ EzRapid76Air:
 	ReloadDelay: 26
 	Report: eztank1.wav, eztank2.wav
 	Warhead@1Dam: SpreadDamage
-		Damage: 4200
+		Damage: 2200
 
 EzBunkerMortar:
 	Inherits: ^Artillery
 	Range: 10c0
 	MinRange: 2c512
-	ReloadDelay: 110
+	ReloadDelay: 120
 	Burst: 3
 	BurstDelays: 12
 	Report: ezhowitzer.wav
@@ -62,34 +67,35 @@ EzBunkerMortar:
 		LaunchAngle: 110
 		Inaccuracy: 0c900
 	Warhead@1Dam: SpreadDamage
-		Damage: 9000
+		Damage: 5200
 		Versus:
 			None: 100
 			Heavy: 35
+			Light: 40
 	Warhead@3Eff: CreateEffect
 		ImpactSounds: ezboommed.wav
 
 EzPilicaGun:
 	Inherits: ^AACannon
 	Range: 8c512
-	ReloadDelay: 8
+	ReloadDelay: 14
 	Burst: 2
 	BurstDelays: 2
 	Report: ezautocannon.wav
 	Warhead@1Dam: SpreadDamage
-		Damage: 750
+		Damage: 450
 
 EzPilicaMissile:
 	Inherits: Nike
 	Range: 9c512
-	ReloadDelay: 70
+	ReloadDelay: 110
 	Warhead@1Dam: SpreadDamage
-		Damage: 5000
+		Damage: 4000
 
 EzPantsirMissile:
 	Inherits: Nike
 	Range: 11c0
-	ReloadDelay: 60
+	ReloadDelay: 80
 	Burst: 2
 	BurstDelays: 8
 	Projectile: Missile
@@ -109,11 +115,11 @@ EzPantsirGun:
 EzKorkutAir:
 	Inherits: ^AACannon
 	Range: 9c512
-	ReloadDelay: 8
+	ReloadDelay: 13
 	Report: ezautocannon.wav
 	Warhead@1Dam: SpreadDamage
 		Spread: 512
-		Damage: 1300
+		Damage: 1000
 	Warhead@3Drone: SpreadDamage
 		Spread: 512
 		Damage: 1500
@@ -179,11 +185,20 @@ EzLongbowMissile:
 	Warhead@1Dam: SpreadDamage
 		Damage: 8000
 
+# Elite tanks only. Soldiers are its only targets.
+EzCoaxGun:
+	Inherits: M60mg
+	Range: 6c0
+	ReloadDelay: 25
+	ValidTargets: Infantry
+	Warhead@1Dam: SpreadDamage
+		Damage: 450
+
 EzLeclercGun:
 	Inherits: EzSmoothbore
 	ReloadDelay: 30
 	Warhead@1Dam: SpreadDamage
-		Damage: 9000
+		Damage: 9200
 
 Ez130mm:
 	Inherits: EzSmoothbore
@@ -199,20 +214,20 @@ EzArieteGun:
 	Inherits: EzSmoothbore
 	ReloadDelay: 37
 	Warhead@1Dam: SpreadDamage
-		Damage: 9750
+		Damage: 10750
 
 EzLongGun:
 	Inherits: EzSmoothbore
 	Range: 7c512
 	ReloadDelay: 46
 	Warhead@1Dam: SpreadDamage
-		Damage: 13000
+		Damage: 14000
 
 EzK2Gun:
 	Inherits: EzSmoothbore
 	ReloadDelay: 42
 	Warhead@1Dam: SpreadDamage
-		Damage: 12000
+		Damage: 13500
 
 EzK2AirShell:
 	Inherits: StingerAA
@@ -229,13 +244,13 @@ EzArmataGun:
 	Inherits: EzSmoothbore
 	ReloadDelay: 44
 	Warhead@1Dam: SpreadDamage
-		Damage: 12500
+		Damage: 14000
 
 EzStrvGun:
 	Inherits: EzSmoothbore
 	ReloadDelay: 50
 	Warhead@1Dam: SpreadDamage
-		Damage: 11000
+		Damage: 11500
 
 EzNeptuneMissile:
 	Inherits: EzhvRocketSalvo
@@ -270,6 +285,8 @@ EzNeptuneMissile:
 EzKizilelmaAir:
 	Inherits: EzhvAirMissile
 	Range: 9c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 9000
 
 EzKizilelmaGround:
 	Inherits: EzhvStandoffMissile
@@ -281,18 +298,20 @@ EzMarineRifle:
 	Inherits: EzRifleBurst
 	ReloadDelay: 24
 	Warhead@1Dam: SpreadDamage
-		Damage: 1500
+		Damage: 1900
 
 EzLegionRifle:
 	Inherits: EzRifleBurst
 	Warhead@1Dam: SpreadDamage
-		Damage: 1150
+		Damage: 1250
 
 EzPanzerfaust:
 	Inherits: EzATGM
 	Range: 5c0
 	ReloadDelay: 90
 	InvalidTargets: Infantry
+	Warhead@1Dam: SpreadDamage
+		Damage: 2500
 
 EzTeamMortar:
 	Inherits: ^Artillery
@@ -315,12 +334,13 @@ EzTeamMortar:
 EzGromMissile:
 	Inherits: RedEye
 	Range: 9c512
+	ReloadDelay: 80
 	Report: ezatgm.wav
 	Projectile: Missile
 		Speed: 440
 		RangeLimit: 13c0
 	Warhead@1Dam: SpreadDamage
-		Damage: 5000
+		Damage: 2600
 
 EzStugnaMissile:
 	Inherits: EzATGM
@@ -358,12 +378,28 @@ EzSilencedSmg:
 	Range: 4c512
 	Report: silppk.aud
 	Warhead@1Dam: SpreadDamage
-		Damage: 1900
+		Damage: 2600
 
 EzRangerRifle:
 	Inherits: EzMarksman
 	Range: 9c512
-	ReloadDelay: 75
+	ReloadDelay: 55
 	Report: ezsniper.wav
 	Warhead@1Dam: SpreadDamage
 		Damage: 12000
+
+# Rifles of the Panzergrenadier and the Stugna crew.
+EzPzRifle:
+	Inherits: EzRifleBurst
+	Warhead@1Dam: SpreadDamage
+		Damage: 1200
+
+EzCrewRifle:
+	Inherits: EzRifleBurst
+	Range: 4c0
+	Warhead@1Dam: SpreadDamage
+		Damage: 500
+
+# Soldiers firing out of pillboxes and garrison houses.
+Vulcan:
+	ReloadDelay: 50

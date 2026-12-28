@@ -600,40 +600,45 @@ namespace OpenRA.Mods.Ezd.Traits
 			Section("japan");
 			var japan = Country("japan");
 			var site = new CPos(130, 90);
+			var aim = site + new CVec(1, 1);
+			var target = world.Map.CenterOfCell(aim);
 			var radar = Spawn("dome", foe, 160, 60);
 			var plant = Spawn("eznuclear", foe, 160, 66);
 			var home = Spawn("fact", japan, site.X, site.Y);
 			var friend = Spawn("ezmbt", japan, site.X + 4, site.Y);
 			var outside = Spawn("ezmbt", japan, site.X + 14, site.Y);
 			yield return 10;
-			foreach (var t in Until(() => Ready(foe, "EzStormShadow"), 600))
-				yield return t;
 			static int Taken(Actor a) => a.TraitsImplementing<IDamageModifier>().Aggregate(100, (v, m) => v * m.GetDamageModifier(a, new Damage(100)) / 100);
-			foreach (var t in Use(japan, "EzShield", site + new CVec(1, 1)))
-				yield return t;
-			Check("the shield halves damage to units and buildings inside", Taken(home) == 50 && Taken(friend) == 50 && Taken(outside) == 100,
-				$"{Taken(home)} {Taken(friend)} {Taken(outside)}");
 			// Several salvos: one lucky interception proves nothing.
 			for (var round = 1; round <= 4; round++)
 			{
-				if (round > 1)
-				{
-					foreach (var t in Until(() => Ready(foe, "EzStormShadow") && Ready(japan, "EzShield"), 1500))
-						yield return t;
-					foreach (var t in Use(japan, "EzShield", site + new CVec(1, 1)))
-						yield return t;
-				}
-
 				var before = HP(home);
-				foreach (var t in Use(foe, "EzStormShadow", site + new CVec(1, 1)))
+				foreach (var t in Use(foe, "EzStormShadow", aim))
 					yield return t;
-				var flew = Owned(foe, "ezhvcruise").Count();
-				foreach (var t in Until(() => !Owned(foe, "ezhvcruise").Any(), 400))
+				var missiles = Owned(foe, "ezhvcruise").ToArray();
+				var health = missiles.Select(a => a.Trait<IHealth>()).ToArray();
+
+				// Launches from distant edges can outlast the shield, so activate it on approach.
+				foreach (var t in Until(() => missiles.Any(a => a.IsInWorld && !a.IsDead && (a.CenterPosition - target).HorizontalLength <= WDist.FromCells(20).Length), 750))
 					yield return t;
+				foreach (var t in Use(japan, "EzShield", aim))
+					yield return t;
+
+				if (round == 1)
+					Check("the shield halves damage to units and buildings inside", Taken(home) == 50 && Taken(friend) == 50 && Taken(outside) == 100,
+						$"{Taken(home)} {Taken(friend)} {Taken(outside)}");
+
+				foreach (var t in Until(() => missiles.All(a => !a.IsInWorld), 400))
+					yield return t;
+
 				// Falling debris still scratches the building; one warhead would take 11000 through the shield.
-				Check("it shoots down both Storm Shadow missiles, salvo " + round, flew == 2 && before - HP(home) < 3000, $"{flew} launched, {before} -> {HP(home)}");
+				var downed = health.Count(h => h.IsDead);
+				Check("it shoots down both Storm Shadow missiles, salvo " + round, missiles.Length == 2 && downed == 2 && before - HP(home) < 3000,
+					$"{missiles.Length} launched, {downed} shot down, {before} -> {HP(home)}");
+				foreach (var t in Until(() => !Owned(japan, "ezshield").Any(), 600))
+					yield return t;
 			}
-			yield return 600;
+
 			Check("and it ends", Taken(home) == 100 && !Owned(japan, "ezshield").Any(), Taken(home));
 			home.Dispose();
 			friend.Dispose();

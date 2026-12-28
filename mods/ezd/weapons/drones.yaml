@@ -53,3 +53,16 @@ EzAntiDroneLaser:
 		Spread: 64
 		Damage: 2500
 		ValidTargets: Drone
+
+# Air defence had far too long to shoot once aircraft and drones became 35% slower.
+# SAM Site (the other missile batteries inherit Nike and set their own numbers).
+Nike:
+	ReloadDelay: 40
+	Warhead@1Dam: SpreadDamage
+		Damage: 2200
+
+# Flak Truck; the Skyranger's gun inherits it.
+FLAK-23-AA:
+	ReloadDelay: 14
+	Warhead@1Dam: SpreadDamage
+		Damage: 1050

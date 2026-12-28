@@ -353,6 +353,67 @@ def cruise_battery(v, t, p, m):
     mast(v, p, 16, -17, 1.6, 17, .4)
 
 
+@house("hv_hbomb")
+def hydrogen_bomb_silo(v, t, p, m):
+    # An armoured silo collar ringed with hazard stripes, its doors swung open round a fat warhead.
+    pad(v, p, 46, 45)
+    armour = m("silo-armour", (96, 98, 92), 0.6, 0.4, vary=0.16)
+    yellow = m("hazard", (232, 190, 30), 0.6)
+    v.cyl(armour, 0, -1, 1.6, 17, 7, segments=12, smooth=False)
+    for i in range(16):
+        a = tau * i / 16
+        v.box(yellow if i % 2 else p["dark"], cos(a) * 15.2, -1 + sin(a) * 15.2, 8.6, 5, 5, .6, rot=(0, 0, a * 180 / pi))
+    v.cyl(p["dark"], 0, -1, 8.6, 12.5, 1)
+    body = m("warhead", (56, 60, 66), 0.35, 0.6, vary=0.06)
+    v.cyl(p["iron"], 0, -1, 9.6, 8.6, 6)
+    v.cyl(body, 0, -1, 9.6, 7.6, 17)
+    v.cyl(body, 0, -1, 26.6, 7.6, 7, r2=4.6)
+    v.cyl(p["red"], 0, -1, 33.6, 4.6, 6, r2=.6)
+    v.cyl(yellow, 0, -1, 20, 7.9, 3)
+    v.cyl(p["red"], 0, -1, 15.5, 7.8, 1.6)
+    # The two armoured doors, hinged outward.
+    for side in (-1, 1):
+        v.box(armour, side * 19.5, -1, 8, 5, 22, 3, rot=(0, -side * 38, 0))
+        v.box(p["team"], side * 20.6, -1, 10.4, 2.6, 18, 1, rot=(0, -side * 38, 0))
+        v.rod(p["steel"], (side * 15, 7, 6), (side * 19, 7, 10), 1.1)
+    # Cryogenic tanks and the control bunker.
+    for x in (-18, -11):
+        v.cyl(p["white"], x, 17, 1.6, 3.4, 11)
+        v.ball(p["white"], x, 17, 12.6, 3.4)
+    block(v, p, p["concrete"], 13, 17, 15, 9, 7)
+    mast(v, p, 19, 17, 9, 14, .4)
+    for i, (x, y) in enumerate(((-13, -13), (13, -13), (-13, 11), (13, 11))):
+        blink(v, p, x, y, 10, 1.2, offset=i * 2, every=4, colour="amber")
+    blink(v, p, 0, -1, 40, 1.2, every=2)
+    vapour = m("silo-vapour", (214, 222, 232), 1.0, vary=0.15, scale=6)
+    for side, lag in ((-1, 0.0), (1, .5)):
+        for k in range(3) if working(v) else ():
+            u = (k + phase(v) + lag) % 3 / 3
+            r = (1.4 + 2.4 * u) * min(1.0, (1 - u) * 3)
+            v.b.ball(vapour, r / 24, (side * (9 + 5 * u) / 24, (-9 - 3 * u) / 24, (11 + 4 * u) / 24), rough=.6, seed=5)
+
+
+model("hv_hbombpower", cameo_only=True, turn=28, elevation=8, backdrop="dusk")(
+    lambda b, m: falling_bomb(Px(b), paints(m), m))
+
+
+def falling_bomb(v, p, m):
+    body = m("bomb-body", (84, 90, 100), 0.35, 0.6, vary=0.08)
+    yellow = m("bomb-band", (236, 190, 30), 0.5)
+    # Nose down and to the right, seen from the side.
+    at = lambda s: (s * .80, 0, 24 - s * .55)
+    v.rod(body, at(-16), at(10), 9, r2=9)
+    v.rod(body, at(10), at(20), 9, r2=5)
+    v.rod(p["red"], at(20), at(26), 5, r2=.8)
+    v.rod(yellow, at(2), at(6), 9.3)
+    v.rod(p["red"], at(-4), at(-1), 9.2)
+    v.rod(body, at(-24), at(-16), 4, r2=9)
+    x, _, z = at(-23)
+    for dx, dz in ((-6, 9), (6, -9)):
+        v.hull(p["iron"], [(x + px, y, z + pz) for px, pz in ((0, 0), (dx * 1.8, dz * 1.2), (dx * .6 + 8, dz * .6 - 5))
+                           for y in (-1, 1)], 0)
+
+
 @house("hv_hsm")
 def missile_site(v, t, p, m):
     # A tall ballistic missile standing on its launch table beside a gantry, with blast doors open.

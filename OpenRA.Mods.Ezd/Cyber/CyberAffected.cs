@@ -69,8 +69,14 @@ namespace OpenRA.Mods.Ezd.Cyber
 
 		void INotifyOwnerChanged.OnOwnerChanged(Actor self, Player oldOwner, Player newOwner)
 		{
-			if (newOwner == HijackedFrom)
-				HijackedFrom = null;
+			if (newOwner != HijackedFrom)
+				return;
+
+			HijackedFrom = null;
+
+			// A drone that returns to a player who is out would go on fighting for nobody.
+			if (newOwner.WinState == WinState.Lost)
+				self.World.AddFrameEndTask(_ => { if (!self.IsDead) self.Kill(self); });
 		}
 
 		public CyberAffected(CyberAffectedInfo info) { this.info = info; }

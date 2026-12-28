@@ -1,5 +1,6 @@
 -- Measures computer players for tools/bot-match.py. The header it is given defines Bots and LastTick.
 Stats, Watched, Built = {}, {}, {}
+Naval = { ss = true, ezs80 = true, dd = true, ezaegis = true, ca = true, lst = true, ezsea = true, ezmagura = true }
 
 function Tick0(name)
 	return { name = name, produced = 0, attack = nil, raided = nil, waves = {}, hits = {}, samples = 0, idle = 0,
@@ -36,14 +37,15 @@ function Line(list)
 end
 
 function Report(player, s)
-	local has = {}
+	local has, ships = {}, {}
 	for _, a in ipairs(player.GetActors()) do
 		if Neutral[a.Type] or a.HasProperty("StartBuildingRepairs") then Add(has, a.Type) end
+		if Naval[a.Type] then ships[#ships + 1] = a.Type .. "@" .. a.Location.X .. "," .. a.Location.Y end
 	end
-	print(string.format("MATCH %s|%s|tick=%d|attack=%s|raided=%s|waves=%d|produced=%d|idle=%d|rich=%d|captured=%d|yards=%d|kills=%d|losses=%d|razed=%d|out=%s|hits=%s|has=%s|built=%s",
+	print(string.format("MATCH %s|%s|tick=%d|attack=%s|raided=%s|waves=%d|produced=%d|idle=%d|rich=%d|captured=%d|yards=%d|kills=%d|losses=%d|razed=%d|out=%s|hits=%s|has=%s|built=%s|ships=%s",
 		s.name, player.Faction, DateTime.GameTime, tostring(s.attack), tostring(s.raided), Size(s.waves), s.produced,
 		math.floor(s.idle / math.max(1, s.samples)), math.floor(100 * s.rich / math.max(1, s.samples)), s.captured, s.yards,
-		player.KillsCost, player.DeathsCost, player.BuildingsKilled, tostring(s.out), Line(s.hits), Line(has), Line(s.kinds)))
+		player.KillsCost, player.DeathsCost, player.BuildingsKilled, tostring(s.out), Line(s.hits), Line(has), Line(s.kinds), table.concat(ships, ";")))
 end
 
 function SampleBot(name, last)
@@ -124,6 +126,19 @@ function Settle(i)
 	Trigger.AfterDelay(20 + 33 * i, command)
 end
 
+-- --tour: scroll between the bases, as a player watching the match does. A minute of game time per leg.
+function TourCamera(step)
+	local from, to = Starts[step % #Starts + 1], Starts[(step + 1) % #Starts + 1]
+	local legs = 1500
+	local function move(t)
+		local x = from[1] + (to[1] - from[1]) * math.min(t, 500) / 500
+		local y = from[2] + (to[2] - from[2]) * math.min(t, 500) / 500
+		Camera.Position = WPos.New(math.floor(x * 1024), math.floor(y * 1024), 0)
+		if t < legs then Trigger.AfterDelay(1, function() move(t + 1) end) else TourCamera(step + 1) end
+	end
+	move(0)
+end
+
 local MapLoaded = WorldLoaded
 WorldLoaded = function()
 	if MapLoaded then MapLoaded() end
@@ -138,4 +153,5 @@ WorldLoaded = function()
 		if s then s.produced = s.produced + 1 Add(s.kinds, unit.Type) end
 	end)
 	Trigger.AfterDelay(250, Sample)
+	if Tour then TourCamera(0) end
 end

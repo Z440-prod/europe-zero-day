@@ -621,6 +621,12 @@ EZHVHSM:
 	NukePower:
 		PauseOnCondition: disabled || ez-ddos || ez-ransom
 
+EZHBOMB:
+	CyberAffected:
+		DdosCondition: ez-ddos
+	SpawnActorPower:
+		PauseOnCondition: disabled || ez-ddos || ez-ransom
+
 EZHVBMB:
 	CyberAffected:
 		DdosCondition: ez-ddos

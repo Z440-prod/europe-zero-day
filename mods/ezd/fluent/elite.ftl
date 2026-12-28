@@ -5,7 +5,7 @@ actor-ezskysabre =
 
 actor-ezfortgun =
     .name = Fortress Gun
-    .description = 155 mm gun that outranges every tank. Cannot hit enemies close to it.
+    .description = 155 mm gun that outranges every tank. Most artillery outranges it. Cannot hit close.
 
 actor-ezrailgun =
     .name = Railgun Turret
@@ -46,23 +46,23 @@ actor-ezapache =
 
 actor-ezleclerc =
     .name = Leclerc XLR
-    .description = The fastest elite tank, with a quick autoloader. Limit of three.
+    .description = The fastest elite tank, with a quick autoloader. Machine gun against soldiers. Limit of three.
 
 actor-ezpanther =
     .name = KF51 Panther
-    .description = 130 mm gun hits harder than any other tank. Slow to reload. Limit of three.
+    .description = 130 mm gun hits harder than any other tank. Slow to reload. Machine gun against soldiers. Limit of three.
 
 actor-ezariete =
     .name = Ariete C2
-    .description = Elite tank whose crew repairs it at all times, even in battle. Limit of three.
+    .description = Elite tank whose crew repairs it at all times, even in battle. Machine gun against soldiers. Limit of three.
 
 actor-ezleo2e =
     .name = Leopard 2E
-    .description = Long gun that outranges every other tank. Limit of three.
+    .description = Long gun that outranges every other tank. Machine gun against soldiers. Limit of three.
 
 actor-ezk2 =
     .name = K2 Black Panther
-    .description = Elite tank that also shoots at aircraft and drones. Limit of three.
+    .description = Elite tank that also shoots at aircraft and drones. Machine gun against soldiers. Limit of three.
 
 actor-ezneptune =
     .name = Neptune Launcher
@@ -70,7 +70,7 @@ actor-ezneptune =
 
 actor-ezarmata =
     .name = T-14 Armata
-    .description = Active protection deflects many missiles and jams drones close to it. Limit of three.
+    .description = Active protection deflects many missiles and jams drones close to it. Machine gun against soldiers. Limit of three.
 
 actor-ezkizilelma =
     .name = Kizilelma
@@ -78,7 +78,7 @@ actor-ezkizilelma =
 
 actor-ezstrv122 =
     .name = Strv 122
-    .description = The thickest armour of all tanks, but slow. Limit of three.
+    .description = The thickest armour of all tanks, but slow. Machine gun against soldiers. Limit of three.
 
 ## Soldiers
 actor-ezmarine =
@@ -107,7 +107,7 @@ actor-ezgrom =
 
 actor-ezstugna =
     .name = Stugna Team
-    .description = Long-range guided missile against tanks. Slow and helpless against infantry.
+    .description = Long-range guided missile against tanks. Slow and weak against infantry.
 
 actor-ezflamer =
     .name = Shmel Trooper

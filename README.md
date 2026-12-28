@@ -15,6 +15,9 @@ tried by a player yet, and nothing has been tested on Windows or macOS.
 - Three single-file maps for stock OpenRA Red Alert: **Europe**, **Central Europe** and
   **World**, on the [OpenRA Resource Center](https://resource.openra.net/).
 - Churches, houses and lighthouses that soldiers can garrison.
+- A last-stage **hydrogen bomb**: a $6,000 silo behind the tech centre and Strategic Command,
+  15 minutes to charge, flattens about one base. Everyone is warned. Destroy the silo or cut its
+  power to stop it. The host can switch it off in the lobby.
 - Drones and anti-drone defences, heavy weapons, cyber warfare and timed strikes. No ranks:
   what you can do comes from what you build. Cash per kill is a lobby option, off by default.
 - A short build menu: one building per job.

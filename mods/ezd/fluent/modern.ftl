@@ -108,7 +108,7 @@ actor-ezmagura =
 
 actor-eztos =
     .name = TOS-1A
-    .description = Armoured rocket battery. Shorter range, wider bursts against infantry.
+    .description = Armoured thermobaric battery. Short range; burns out soldiers and buildings.
 
 actor-ezlancet =
     .name = Lancet Launcher

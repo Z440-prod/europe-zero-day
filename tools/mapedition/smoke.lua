@@ -288,10 +288,10 @@ local function cyber(done)
 		for _, a in ipairs(victim.GetActorsByType("apwr")) do a.Destroy() end
 		after(30, function()
 			s.trace, s.lockout, s.bandwidth = 0, 0, 200
-			v.decoyed[s.index] = nil
+			v.decoyed = {}
 			ghost(me, "ransomware", x + 4, y + 4)
 			after(10, function()
-				report(victim.PowerState ~= "Normal" and ZeroDay.ransomed(centre) and not v.decoyed[s.index],
+				report(victim.PowerState ~= "Normal" and ZeroDay.ransomed(centre) and not next(v.decoyed),
 					"an unpowered centre cannot use its decoy")
 				v.lockout, v.bandwidth = DateTime.GameTime + 300, 0
 				after(30, function()
@@ -397,6 +397,41 @@ local function duel(kind, x, y, done)
 		if not shooter.IsDead then shooter.Destroy() end
 		done()
 	end)
+end
+
+-- Every ship, ordered from a real yard: it has to come out of it, and sail when told to.
+local launched = false
+local function shipyard(done)
+	local yard = make("syrd", me, WaterX + 6, WaterY + 2)
+	local kinds, born = { "ss", "ezs80", "dd", "ca", "ezsea", "lst" }, {}
+	local function step(i)
+		local kind = kinds[i]
+		if not kind then
+			yard.Destroy()
+			return after(20, done)
+		end
+
+		yard.Produce(kind)
+		after(60, function()
+			local ship = me.GetActorsByType(kind)[1]
+			report(ship ~= nil, "the naval yard launches " .. kind)
+			if not ship then
+				yard.Destroy()
+				return after(20, done)
+			end
+
+			local from = ship.Location
+			ship.Stop()
+			ship.Move(CPos.New(WaterX + 1, WaterY + 6))
+			after(150, function()
+				report(not ship.IsDead and ship.Location ~= from, kind .. " sails")
+				if not ship.IsDead then ship.Destroy() end
+				after(10, function() step(i + 1) end)
+			end)
+		end)
+	end
+
+	step(1)
 end
 
 -- Something left to shoot at, well away from Bot1, and visible to it.
@@ -576,6 +611,96 @@ local function parade(x, y)
 	print("parade: " .. placed .. " placed, not placeable: " .. table.concat(skipped, " "))
 end
 
+-- The hydrogen bomb, after everything else. First the blast itself, on friend and foe at known distances; then
+-- Bot1 gets the silo, without power and under ransomware, and fires once it has both back.
+local function hydrogen(done)
+	local side = StartX < EZD.Width / 2 and 1 or -1
+	local x, y = StartX, StartY + 24 < EZD.Height - 8 and StartY + 24 or StartY - 24
+	local function at(kind, owner, distance, row)
+		local a = make(kind, owner, x + side * distance, y + (row or 0))
+		if a.HasProperty("Stance") then a.Stance = "HoldFire" end
+		return a
+	end
+
+	local doomed = { at("powr", me, 0), at("ezmbt", victim, 3, 1), at("e1", me, 4, -2), at("powr", victim, 4, 2),
+		at("ezmbt", me, 6, -1) }
+	local hurt, safe = at("fact", victim, 9), at("ezmbt", victim, 19)
+	-- Radar.Ping leaves no trace a script can read: count the calls ezd.lua makes.
+	local radar, pinged = Radar, {}
+	Radar = { Ping = function(player, ...) pinged[player.InternalName] = true return radar.Ping(player, ...) end }
+	local marker = make("ezhbombmark", me, x, y)
+	local hurtBefore, safeBefore
+	after(395, function()
+		report(not marker.IsDead and marker.IsInWorld, "the bomb gives twelve seconds' warning")
+		Radar = radar
+		report(pinged.Bot1 and pinged.Bot2 and pinged.Dummy and not pinged.Multi0, "the launcher's enemies get a radar ping")
+		hurtBefore, safeBefore = hurt.Health, safe.Health
+	end)
+	after(440, function()
+		local gone = 0
+		for _, a in ipairs(doomed) do if a.IsDead then gone = gone + 1 end end
+		local left = {}
+		for _, a in ipairs(Map.ActorsInCircle(Map.CenterOfCell(CPos.New(x, y)), WDist.New(6 * 1024), function(a)
+			return a.HasProperty("Health") and a.Type ~= "ezhbombmark"
+		end)) do left[#left + 1] = a.Type end
+
+		report(marker.IsDead and gone == #doomed, "the bomb destroys friend and foe within 7 cells: " .. gone .. "/" .. #doomed)
+		report(#left == 0, "nothing is left in the middle: " .. table.concat(left, " "))
+		report(not hurt.IsDead and hurt.Health < hurtBefore, "a construction yard at 9 cells is damaged: " ..
+			(hurt.IsDead and "destroyed" or hurt.Health .. "/" .. hurt.MaxHealth))
+		report(not safe.IsDead and safe.Health == safeBefore, "a tank at 19 cells is untouched")
+
+		report(enemy.HasPrerequisites({ "atek", "ezhvcms", "ez.hbomb" }), "the silo's prerequisites are met, the lobby option is on")
+		local function starve()
+			for _, kind in ipairs({ "powr", "apwr", "eznuclear", "ezfusion" }) do
+				for _, a in ipairs(enemy.GetActorsByType(kind)) do a.Destroy() end
+			end
+		end
+
+		local silo = make("ezhbomb", enemy, BotX + 8, BotY + 10)
+		local engineer = make("e6", victim, BotX + 7, BotY + 13)
+		local centre = make("atek", enemy, BotX + 12, BotY + 10)
+		local starving = true
+		local function watchPower()
+			if not starving then return end
+			starve()
+			after(10, watchPower)
+		end
+
+		watchPower()
+		after(700, function()
+			-- Long enough for both to be finished: nothing under construction can be captured.
+			report(engineer.CanCapture(centre) and not engineer.CanCapture(silo), "an engineer cannot capture the silo")
+			engineer.Destroy()
+			centre.Destroy()
+			report(enemy.PowerState ~= "Normal" and count(enemy, "ezhbombmark") == 0, "without power the silo does not charge")
+			starving = false
+			local token = silo.GrantCondition("ez-ransom")
+			for i = 0, 11 do make("apwr", enemy, BotX - 14 + i % 6 * 4, BotY - 12 - math.floor(i / 6) * 4) end
+			after(700, function()
+				report(enemy.PowerState == "Normal" and count(enemy, "ezhbombmark") == 0, "ransomware stops the charge")
+				silo.RevokeCondition(token)
+				local function wait(left)
+					local marks = enemy.GetActorsByType("ezhbombmark")
+					if #marks == 0 and left > 0 then return after(25, function() wait(left - 25) end) end
+					report(#marks == 1, "Bot1 charges and fires the hydrogen bomb")
+					if #marks == 1 then
+						print("tick " .. DateTime.GameTime .. ": Bot1's bomb aims at " .. tostring(marks[1].Location))
+					end
+
+					silo.Destroy()
+					after(450, function()
+						report(count(enemy, "ezhbombmark") == 0, "Bot1's bomb went off")
+						done()
+					end)
+				end
+
+				wait(1500)
+			end)
+		end)
+	end)
+end
+
 WorldLoaded = function()
 	gameLoaded()
 	Trigger.AfterDelay(200, botWatch)
@@ -611,8 +736,8 @@ WorldLoaded = function()
 									orphan(function()
 										botReport(function()
 											local function finish()
-												if crossings > 0 then return after(25, finish) end
-												print("PROBE DONE")
+												if crossings > 0 or not launched then return after(25, finish) end
+												hydrogen(function() print("PROBE DONE") end)
 											end
 
 											finish()
@@ -627,7 +752,15 @@ WorldLoaded = function()
 
 			duel("dd", WaterX, WaterY + 1, function()
 				-- Destroyed ships leave their cells a few ticks later, and the bot may have moved them: use another lane.
-				after(20, function() duel("ezsea", WaterX, WaterY + 6, function() end) end)
+				after(20, function()
+					duel("ezsea", WaterX, WaterY + 6, function()
+						after(20, function()
+							duel("ss", WaterX, WaterY + 1, function()
+								after(20, function() shipyard(function() launched = true end) end)
+							end)
+						end)
+					end)
+				end)
 			end)
 		end)
 	end)

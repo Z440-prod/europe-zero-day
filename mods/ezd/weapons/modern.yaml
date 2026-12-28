@@ -25,7 +25,7 @@ EzATGM:
 EzMarksman:
 	Inherits: SilencedPPK
 	Range: 9c0
-	ReloadDelay: 100
+	ReloadDelay: 55
 	Warhead@1Dam: SpreadDamage
 		Damage: 10500
 
@@ -112,27 +112,53 @@ EzDragonFire:
 	Warhead@1Dam: SpreadDamage
 		Damage: 3000
 
+# The shared howitzer (the fortress gun inherits it). Ships near a shore take extra damage from every howitzer.
+155mm:
+	Projectile: Bullet
+		Inaccuracy: 0c900
+	Warhead@1Dam: SpreadDamage
+		Damage: 20000
+	Warhead@5Hull: SpreadDamage
+		Spread: 426
+		Damage: 750
+		ValidTargets: Ship
+		DamageTypes: ExplosionDeath
+
 EzCaesarShell:
 	Inherits: 155mm
 	Range: 14c0
 	ReloadDelay: 100
 	Projectile: Bullet
-		Inaccuracy: 0c900
+		Inaccuracy: 0c650
+	Warhead@1Dam: SpreadDamage
+		Damage: 21000
+	Warhead@5Hull: SpreadDamage
+		Spread: 426
+		Damage: 1500
+		ValidTargets: Ship
+		DamageTypes: ExplosionDeath
 
 EzKrabShell:
 	Inherits: 155mm
 	Range: 11c0
-	ReloadDelay: 135
+	ReloadDelay: 120
 	Burst: 2
 	BurstDelays: 10
 	Warhead@1Dam: SpreadDamage
-		Damage: 19000
+		Damage: 16000
+	Projectile: Bullet
+		Inaccuracy: 0c900
+	Warhead@5Hull: SpreadDamage
+		Spread: 426
+		Damage: 1500
+		ValidTargets: Ship
+		DamageTypes: ExplosionDeath
 
 EzSkyrangerGun:
 	Inherits: FLAK-23-AA
 	Range: 9c0
 	Warhead@1Dam: SpreadDamage
-		Damage: 1650
+		Damage: 1500
 
 EzCentauroGun:
 	Inherits: EzSmoothbore
@@ -162,12 +188,12 @@ EzThermobaricSalvo:
 		Inaccuracy: 1c768
 	Warhead@1Dam: SpreadDamage
 		Spread: 560
-		Damage: 5200
+		Damage: 6500
 		Versus:
 			None: 125
-			Wood: 80
-			Heavy: 30
-			Concrete: 40
+			Wood: 110
+			Heavy: 45
+			Concrete: 75
 
 EzPatrolMissile:
 	Inherits: HellfireAG
@@ -204,3 +230,5 @@ EzLancetCharge:
 
 TorpTube:
 	ReloadDelay: 130
+	Warhead@1Dam: SpreadDamage
+		Damage: 14000

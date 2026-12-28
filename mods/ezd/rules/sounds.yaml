@@ -265,3 +265,11 @@ EZFPVTRUCK:
 EZLANCET:
 	AttackSounds@LAUNCH:
 		Sounds: ezdronelaunch.wav
+
+# The siren of the hydrogen bomb: when an enemy silo appears and when a bomb is launched.
+EZHBOMB:
+	SpawnActorPower:
+		DetectedSound: ezhsiren.wav
+		LaunchSound: ezhsiren.wav
+		IncomingSound: ezhsiren.wav
+

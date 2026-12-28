@@ -110,6 +110,7 @@ Rules:
 	ezd|rules/elite.yaml
 	ezd|rules/national.yaml
 	ezd|rules/elite-sounds.yaml
+	ezd|rules/ships.yaml
 
 Sequences:
 	ra|sequences/ships.yaml
@@ -224,6 +225,7 @@ FluentMessages:
 	ezd|fluent/world.ftl
 	ezd|fluent/elite.ftl
 	ezd|fluent/national.ftl
+	ezd|fluent/ships.ftl
 	ezd|fluent/ezchrome.ftl
 
 AllowUnusedFluentMessagesInExternalPackages: false
@@ -233,6 +235,8 @@ Weapons:
 	ra|weapons/ballistics.yaml
 	ra|weapons/missiles.yaml
 	ra|weapons/other.yaml
+	ra|weapons/smallcaliber.yaml
+	ra|weapons/superweapons.yaml
 	ezd|weapons/drones.yaml
 	ezd|weapons/heavy.yaml
 	ezd|weapons/modern.yaml
@@ -241,9 +245,8 @@ Weapons:
 	ezd|weapons/elite.yaml
 	ezd|weapons/animations.yaml
 	ezd|weapons/performance.yaml
-	ra|weapons/smallcaliber.yaml
-	ra|weapons/superweapons.yaml
 	ezd|weapons/sounds.yaml
+	ezd|weapons/ships.yaml
 
 Voices:
 	ra|audio/voices.yaml

@@ -68,6 +68,8 @@ files["map.yaml"] = text.encode()
 units = sorted({m.lower() for n, d in files.items() if n.endswith(".yaml") and n != "map.yaml"
                 for m in re.findall(r"(?m)^(EZ\w+|ez[\w.]+):", d.decode())
                 if not m.lower().startswith("ezcy.ghost.")
+                # Would go off among the others.
+                and m.lower() != "ezhbombmark"
                 # Bought choices: placing one would take the choice.
                 and not m.lower().startswith(("ezcy", "ezrefining", "ezcomposite", "ezoptics"))})
 

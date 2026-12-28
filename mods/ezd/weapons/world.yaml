@@ -45,21 +45,23 @@ EzBrahmosMissile:
 		Spread: 512
 		Damage: 39000
 		Versus:
-			None: 50
+			None: 12
 			Wood: 90
 			Light: 80
-			Heavy: 65
-			Concrete: 70
+			Heavy: 100
+			Concrete: 90
 
 EzAegisMissile:
-	Inherits: Stinger
+	Inherits: EzNavalMissile
 	ReloadDelay: 52
 	Range: 9c0
 	Projectile: Missile
 		Speed: 220
 		RangeLimit: 11c0
 	Warhead@1Dam: SpreadDamage
-		Damage: 3000
+		Damage: 1400
+	Warhead@5Hull: SpreadDamage
+		Damage: 1500
 
 EzAegisInterceptor:
 	Inherits: StingerAA
@@ -73,7 +75,7 @@ EzAegisInterceptor:
 
 EzAegisDepthCharge:
 	Inherits: DepthCharge
-	ReloadDelay: 36
+	ReloadDelay: 30
 
 EzShieldBeam:
 	Inherits: EzAntiDroneLaser
@@ -92,7 +94,7 @@ EzTucanoGun:
 	ReloadDelay: 12
 	ValidTargets: AirborneActor
 	Warhead@1Dam: SpreadDamage
-		Damage: 1150
+		Damage: 1500
 		ValidTargets: AirborneActor
 		Versus:
 			Light: 100

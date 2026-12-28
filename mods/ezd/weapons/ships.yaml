@@ -1,0 +1,34 @@
+# Fleet balance. Loaded after every other weapons file.
+
+# The destroyer's and Aegis' surface missile: weak against land, the hull warhead keeps the bite against ships.
+EzNavalMissile:
+	Inherits: Stinger
+	Warhead@1Dam: SpreadDamage
+		Damage: 1800
+		Versus:
+			None: 30
+			Wood: 60
+			Light: 55
+			Heavy: 120
+			Concrete: 35
+	Warhead@5Hull: SpreadDamage
+		Spread: 213
+		Damage: 700
+		ValidTargets: Ship
+		DamageTypes: ExplosionDeath
+
+# Depth charges must win the fight against a submarine before its torpedoes do.
+DepthCharge:
+	Range: 6c0
+	ReloadDelay: 40
+	Warhead@1Dam: SpreadDamage
+		Damage: 14000
+
+# The cruiser is a siege ship: shorter reach, and buildings no longer melt.
+8Inch:
+	Range: 15c0
+	Warhead@1Dam: SpreadDamage
+		Versus:
+			Light: 40
+			Wood: 20
+			Concrete: 50

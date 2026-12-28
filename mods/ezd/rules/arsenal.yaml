@@ -40,9 +40,10 @@ BARR:
 	SpeedMultiplier@EZPACE:
 		Modifier: 155
 
+# Planes, helicopters and drones move at the plain pace: at the ground units' 155% air defence had no time to shoot.
 ^NeutralPlane:
 	SpeedMultiplier@EZPACE:
-		Modifier: 155
+		Modifier: 100
 
 
 
@@ -298,8 +299,16 @@ HELI:
 	Rearmable:
 		RearmActors: afld
 
-# The single naval yard also builds submarines.
+# The single naval yard also builds submarines. A finished unit needs an exit that takes its production type.
 SYRD:
+	Exit@1:
+		ProductionTypes: Ship, Boat, Submarine
+	Exit@2:
+		ProductionTypes: Ship, Boat, Submarine
+	Exit@3:
+		ProductionTypes: Ship, Boat, Submarine
+	Exit@4:
+		ProductionTypes: Ship, Boat, Submarine
 	Buildable:
 		Description: actor-ezyard.description
 	Production:

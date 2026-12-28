@@ -1,0 +1,19 @@
+# Fleet balance. Loaded after every other rules file.
+
+# The destroyer hunts submarines and aircraft; it no longer shrugs off an army on the shore.
+DD:
+	Buildable:
+		Description: actor-ezdd-description
+	Armament@PRIMARY:
+		Weapon: EzNavalMissile
+	# Sonar finds a submarine before its torpedoes are the first warning.
+	DetectCloaked:
+		Range: 7c0
+
+SS:
+	Buildable:
+		Description: actor-ezss-description
+
+CA:
+	Buildable:
+		Description: actor-ezca-description

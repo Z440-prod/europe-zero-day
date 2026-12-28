@@ -195,3 +195,10 @@ EzSilencedSmg:
 
 EzRangerRifle:
 	Report: ezheavysniper.wav
+
+EzhbombBlast:
+	Warhead@6Eff: CreateEffect
+		ImpactSounds: ezhbomb.wav
+	Warhead@9Eff: CreateEffect
+		ImpactSounds: ezboombig.wav
+

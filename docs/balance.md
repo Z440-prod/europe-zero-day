@@ -1,5 +1,20 @@
 # Balance measurements
 
+## Version 3, 28 December 2026
+
+Later than the tables below, which describe version 2 where they differ. Current numbers are in
+[unit-stats.md](unit-stats.md).
+
+- Submarines can leave the naval yard.
+- Planes, helicopters and drones are 35% slower. Fighter jets are tougher and rearm faster.
+- Cruiser range 20 to 15 cells; destroyers weaker; howitzers hurt ships near shore.
+- Elite tanks carry a machine gun against soldiers. Weak national soldiers were strengthened.
+- Ground air defence is weaker against aircraft. A large group of SAM sites still destroys jets in one volley.
+- A hydrogen bomb is the new last-stage weapon.
+- Landmarks animate at half speed.
+
+All of this was measured in an automated arena and computer matches, not in games between people.
+
 `python3 tools/balance-test.py` fights equal-value armies across the roster, about 200
 battles in roughly nine minutes. Each battle runs twice with the sides swapped.
 

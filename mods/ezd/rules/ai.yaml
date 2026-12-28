@@ -569,6 +569,7 @@ Player:
 			atek: 1
 			ezcycmd: 1
 			ezhvcms: 1
+			ezhbomb: 1
 			ezhub: 1
 			afld: 1
 		BuildingFractions:
@@ -587,6 +588,7 @@ Player:
 			ezlaser: 4
 			ezdragonfire: 3
 			ezhvcms: 1
+			ezhbomb: 1
 		BuildingDelays:
 			tent: 3500
 			weap: 4500
@@ -602,6 +604,7 @@ Player:
 			ezlaser: 8000
 			ezdragonfire: 9000
 			ezhvcms: 16000
+			ezhbomb: 19000
 	BaseBuilderBotModule@recruit:
 		RequiresCondition: enable-recruit-ai && bot-factory
 		ConstructionYardTypes: fact
@@ -627,6 +630,7 @@ Player:
 			atek: 1
 			ezcycmd: 0
 			ezhvcms: 0
+			ezhbomb: 0
 			proc: 2
 			tent: 1
 			weap: 1
@@ -674,6 +678,7 @@ Player:
 			atek: 1
 			ezcycmd: 1
 			ezhvcms: 1
+			ezhbomb: 1
 			ezhub: 2
 			afld: 3
 		BuildingFractions:
@@ -692,6 +697,7 @@ Player:
 			ezlaser: 5
 			ezdragonfire: 5
 			ezhvcms: 2
+			ezhbomb: 2
 		BuildingDelays:
 			tent: 5000
 			weap: 4500
@@ -707,6 +713,7 @@ Player:
 			ezlaser: 7000
 			ezdragonfire: 7000
 			ezhvcms: 12000
+			ezhbomb: 15000
 	BaseBuilderBotModule@turtle:
 		RequiresCondition: enable-turtle-ai && bot-factory
 		MinimumExcessPower: 40
@@ -731,6 +738,7 @@ Player:
 			atek: 1
 			ezcycmd: 1
 			ezhvcms: 1
+			ezhbomb: 1
 			ezhub: 1
 			afld: 2
 		BuildingFractions:
@@ -749,6 +757,7 @@ Player:
 			ezlaser: 8
 			ezdragonfire: 10
 			ezhvcms: 4
+			ezhbomb: 3
 		BuildingDelays:
 			tent: 6000
 			weap: 5000
@@ -761,6 +770,7 @@ Player:
 			pbox: 2500
 			gun: 3000
 			ezhvcms: 8000
+			ezhbomb: 11000
 	BaseBuilderBotModule@naval:
 		RequiresCondition: enable-naval-ai && bot-factory
 		MinimumExcessPower: 40
@@ -785,6 +795,7 @@ Player:
 			atek: 1
 			ezcycmd: 1
 			ezhvcms: 1
+			ezhbomb: 1
 			ezhub: 2
 			afld: 5
 		BuildingFractions:
@@ -803,6 +814,7 @@ Player:
 			ezlaser: 6
 			ezdragonfire: 5
 			ezhvcms: 2
+			ezhbomb: 2
 		BuildingDelays:
 			tent: 6000
 			weap: 6000
@@ -817,6 +829,7 @@ Player:
 			pbox: 3500
 			gun: 4500
 			ezhvcms: 12000
+			ezhbomb: 15000
 
 	# Fighting. Three commands work at the same time: the main army, fast raiders and drones.
 	# The first waves are small and quick. With a radar station, the army gathers in strength.
@@ -834,7 +847,7 @@ Player:
 		NavalUnitsTypes: ss, ezs80, dd, ezaegis, ca, lst, ezsea, ezmagura
 		ExcludeFromSquadsTypes: harv, mcv, e6, ezscout, ezpatrol, tran, badr, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby, ezwing, ezb2, ezfpv, ezloiter, ezstrike, eztb2, ezreaper, ezifv, ezpizarro, ezcv90, ezguarani, ezborsuk
 		ConstructionYardTypes: fact
-		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, ezhbomb, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
 	SquadManagerBotModule@rush-late:
 		RequiresCondition: enable-rush-ai && bot-radar
 		AttackForceInterval: 150
@@ -849,7 +862,7 @@ Player:
 		ConstructionYardTypes: fact
 		AircraftTargetType: AirborneActor
 		IgnoredEnemyTargetTypes: AirborneActor
-		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, ezhbomb, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
 	SquadManagerBotModule@normal:
 		RequiresCondition: enable-normal-ai && !enable-recruit-ai && !bot-radar
 		AttackForceInterval: 150
@@ -861,7 +874,7 @@ Player:
 		NavalUnitsTypes: ss, ezs80, dd, ezaegis, ca, lst, ezsea, ezmagura
 		ExcludeFromSquadsTypes: harv, mcv, e6, ezscout, ezpatrol, tran, badr, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby, ezwing, ezb2, ezfpv, ezloiter, ezstrike, eztb2, ezreaper, ezifv, ezpizarro, ezcv90, ezguarani, ezborsuk
 		ConstructionYardTypes: fact
-		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, ezhbomb, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
 	SquadManagerBotModule@normal-late:
 		RequiresCondition: enable-normal-ai && !enable-recruit-ai && bot-radar
 		AttackForceInterval: 150
@@ -875,7 +888,7 @@ Player:
 		ConstructionYardTypes: fact
 		AircraftTargetType: AirborneActor
 		IgnoredEnemyTargetTypes: AirborneActor
-		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, ezhbomb, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
 	SquadManagerBotModule@turtle:
 		RequiresCondition: enable-turtle-ai
 		AttackForceInterval: 150
@@ -888,7 +901,7 @@ Player:
 		NavalUnitsTypes: ss, ezs80, dd, ezaegis, ca, lst, ezsea, ezmagura
 		ExcludeFromSquadsTypes: harv, mcv, e6, ezscout, ezpatrol, tran, badr, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby, ezwing, ezb2, ezfpv, ezloiter, ezstrike, eztb2, ezreaper
 		ConstructionYardTypes: fact
-		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, ezhbomb, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
 	SquadManagerBotModule@naval:
 		RequiresCondition: enable-naval-ai
 		AttackForceInterval: 150
@@ -900,7 +913,7 @@ Player:
 		NavalUnitsTypes: ss, ezs80, dd, ezaegis, ca, lst, ezsea, ezmagura
 		ExcludeFromSquadsTypes: harv, mcv, e6, ezscout, ezpatrol, tran, badr, badr.bomber, u2, ezhvbomber, ezhvcruise, ezmicro, ezloiterround, ezraid, ezflyby, ezwing, ezb2, ezfpv, ezloiter, ezstrike, eztb2, ezreaper, ezifv, ezpizarro, ezcv90, ezguarani, ezborsuk
 		ConstructionYardTypes: fact
-		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, ezhbomb, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
 	SquadManagerBotModule@recruit:
 		RequiresCondition: enable-recruit-ai
 		AttackForceInterval: 150
@@ -914,7 +927,7 @@ Player:
 		ConstructionYardTypes: fact
 		AircraftTargetType: AirborneActor
 		IgnoredEnemyTargetTypes: AirborneActor
-		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
+		ProtectionTypes: harv, mcv, fact, proc, weap, tent, powr, eznuclear, dome, fix, atek, eztekengland, eztekfrance, eztekgermany, eztekitaly, eztekspain, eztekpoland, eztekukraine, eztekrussia, eztekturkey, ezteksweden, ezhub, ezcycmd, afld, syrd, pbox, gun, sam, ezlaser, ezdragonfire, ezhvcms, ezhbomb, oilb, ezbank, ezport, exchange, capital, airport, ezskysabre, ezfortgun, ezrailgun, ezrapid76, ezmortarbunker, ezpilica, ezfpvnest, ezpantsir, ezkorkut, ezrbs15
 	SquadManagerBotModule@raiders:
 		RequiresCondition: enable-rush-ai || (enable-normal-ai && !enable-recruit-ai) || enable-naval-ai
 		AttackForceInterval: 150
@@ -1090,6 +1103,20 @@ Player:
 					TargetMetric: Value
 					Attractiveness: 1
 					CheckRadius: 4c0
+			# Where the enemy has the most buildings, and never near its own.
+			ezhvhydrogenstrike:
+				OrderName: EzhvHydrogenStrike
+				Consideration@1:
+					Types: Structure
+					TargetMetric: Value
+					Attractiveness: 1
+					CheckRadius: 7c0
+				Consideration@2:
+					Against: Ally
+					Types: Structure
+					TargetMetric: Value
+					Attractiveness: -10
+					CheckRadius: 12c0
 			cybergridattack:
 				OrderName: CyberGridAttack
 				Consideration@1:

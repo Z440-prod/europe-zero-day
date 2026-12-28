@@ -133,7 +133,8 @@ end
 
 local function giveBack(e)
 	Hijacked[e.id] = nil
-	if e.actor.IsDead or e.actor.Owner.InternalName ~= e.thief then return end
+	-- An owner who stole the drone back keeps it.
+	if e.actor.IsDead or e.thief == e.victim or e.actor.Owner.InternalName ~= e.thief then return end
 
 	-- Players who are out count as allies of those still playing, but their drones would shoot at everyone.
 	local victim = State[e.victim].player
@@ -195,7 +196,10 @@ end
 local function purge(s)
 	local kept = {}
 	for _, e in ipairs(Effects) do
-		if e.victim == s.player.InternalName then lift(e) else kept[#kept + 1] = e end
+		-- A stolen drone counts for who lost it, a lock for who owns the building now.
+		local owner = e.victim
+		if not e.id and not e.actor.IsDead then owner = e.actor.Owner.InternalName end
+		if owner == s.player.InternalName then lift(e) else kept[#kept + 1] = e end
 	end
 
 	Effects = kept
@@ -315,8 +319,9 @@ local function attack(s, action, ghost)
 	local shield = shielded(victim)
 
 	-- The first attack each enemy aims at a shielded Cyber Centre hits a decoy.
-	if target.Type == "ezcycmd" and shield and not victim.decoyed[s.index] then
-		victim.decoyed[s.index] = true
+	local decoy = target.Type == "ezcycmd" and id(target) .. ":" .. s.index
+	if decoy and shield and not victim.decoyed[decoy] then
+		victim.decoyed[decoy] = true
 		traced(s, victim)
 		return
 	end
@@ -426,9 +431,21 @@ local function watch(a)
 	if Watched[key] then return end
 	Watched[key] = true
 	local kind = a.Type
+	-- A hydrogen bomb is on its way. The stock power pings only the launcher's side.
+	if kind == "ezhbombmark" then
+		for _, s in ipairs(Players) do
+			if not s.player.IsAlliedWith(a.Owner) then Radar.Ping(s.player, a.CenterPosition, a.Owner.Color, 400) end
+		end
+	end
+
 	if string.sub(kind, 1, 11) == "ezcy.ghost." then
 		Pending[#Pending + 1] = a
 	elseif a.HasProperty("Health") then
+		-- A computer player has no click to get the soldiers out of the carrier a power sends it.
+		if kind == "ezmobilise" and a.Owner.IsBot then
+			Trigger.AfterDelay(100, function() if not a.IsDead then a.UnloadPassengers() end end)
+		end
+
 		if Unarmed and EZD.Carriers[kind] then armAll() end
 		if Unarmed then Unarmed[#Unarmed + 1] = a else arm(a) end
 	end

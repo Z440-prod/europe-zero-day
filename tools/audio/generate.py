@@ -18,7 +18,7 @@ RATE = 22050
 ROOT = Path(__file__).resolve().parents[2]
 MOD = ROOT / "mods" / "ezd"
 OUT = MOD / "audio"
-BUDGET = 1_400_000
+BUDGET = 1_500_000
 # Stock Red Alert effects reach 0.53 RMS in their loudest 50 ms (median 0.32). Sustained square waves
 # get there at a much lower peak than gunshots do.
 MAX_LOUDNESS = 0.55
@@ -327,6 +327,14 @@ def sounds():
         "ezcyarm": (0.35, beeps([880, 1175, 1568], 0.06, math.sin, 6000)),
     }
     out.update(national(r))
+    # The hydrogen bomb: a siren that rises and falls, and a blast deeper and longer than anything else.
+    out["ezhsiren"] = (0.45, shape(mix((1.0, tone(n(1.2), lambda t: 520 + 330 * math.sin(math.pi * t / 0.6) ** 2, saw)),
+                                       (0.5, tone(n(1.2), lambda t: 392 + 250 * math.sin(math.pi * t / 0.6) ** 2, square))),
+                                   lambda t: min(1, t / 0.05, (1.2 - t) / 0.1)))
+    out["ezhbomb"] = (0.98, drive(mix(
+        (1.0, explosion(r("h1"), 1.2, 700, 22, 0.55)),
+        (0.5, explosion(r("h2"), 1.0, 2400, 46, 0.2), 0.02),
+        (0.4, explosion(r("h3"), 0.8, 500, 27, 0.4), 0.38)), 1.3))
     return out
 
 

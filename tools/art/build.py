@@ -50,7 +50,8 @@ LABELS = {
     "magura": "Magura", "s80": "S-80", "e1": "Assault Squad", "e3": "AT Team", "e6": "Engineer",
     "operator": "Drone Operator", "sniper": "Sniper", "hub": "Drone Hub", "laser": "Point Laser",
     "dragonfire": "DragonFire", "net": "Drone Net", "cy_cmd": "Cyber Centre", "hv_bmb": "Bomber Command",
-    "hv_cms": "Strategic Cmd", "hv_hsm": "Missile Site", "hv_sam": "Long Range SAM", "nuclear": "Nuclear Plant",
+    "hv_cms": "Strategic Cmd", "hv_hsm": "Missile Site", "hv_hbomb": "H-Bomb Silo", "hv_hbombpower": "Hydrogen Bomb",
+    "hv_sam": "Long Range SAM", "nuclear": "Nuclear Plant",
     "fusion": "Fusion Plant", "finance": "Finance Centre",
     # Doctrines, support powers and cyber actions: cameo only.
     "storm": "Storm Shadow", "frenchcruise": "Cruise Strike", "surge": "Industry", "landing": "Landing",

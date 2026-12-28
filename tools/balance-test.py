@@ -6,7 +6,8 @@
   tools/balance-test.py [--only REGEX]      run the battles in OpenRA and print the table
 
 Every battle is fought twice with the sides swapped. A side attack-moves unless its armed
-units are buildings or it is marked as holding. "left" is the share of an army's value that
+units are buildings or it is marked as holding. In a "shore" battle the ships' half of the
+arena is water and the other half land. "left" is the share of an army's value that
 is still standing at the end, weighted by remaining health. Set GAMELOCK to take the shared
 game lock around every launch."""
 import argparse
@@ -96,10 +97,23 @@ DUELS += [(a, b) for a in GROUND_DEFENCES for b in ("ezmbt", "e1")]
 DUELS += [(a, b) for a in AIR_DEFENCES for b in ("heli", "ezhvfighter", "ezloiter")]
 DUELS += [("ezapache", b) for b in ("ezmbt", "ftrk", "sam", "ezifv")] + [("ezapache", "ezkizilelma")]
 DUELS += [("ezkizilelma", b) for b in ("ezmbt", "ftrk", "sam", "heli", "ezhvfighter", "ezmbt+mrj")]
-DUELS += [("ezneptune", b, {"gap": 20}) for b in ("ezmbt", "gun", "dd")] + [("ezrbs15", "dd"), ("ezrapid76", "dd")]
+DUELS += [("ezneptune", b, {"gap": 20}) for b in ("ezmbt", "gun")]
 DUELS += [("ezfpvnest", "ezmbt+mrj"), ("ezarmata", "ezstugna"), ("ezarmata", "ezfpv"), ("ezk2", "heli"), ("ezk2", "ezfpv")]
-DEFENCES = {"gun", "sam", "ezlaser", "ezdragonfire", *GROUND_DEFENCES, *AIR_DEFENCES}
-SHIPS = {"ezsea", "ezmagura", "ss", "ezs80", "dd", "ezaegis", "ca"}
+# Base buildings, as targets for a siege from the sea.
+BUILDINGS = ("powr",)
+DEFENCES = {"gun", "sam", "ezlaser", "ezdragonfire", "tsla", *BUILDINGS, *GROUND_DEFENCES, *AIR_DEFENCES}
+SHIPS = {"ezsea", "ezmagura", "ss", "ezs80", "dd", "ezaegis", "ca", "lst"}
+
+# Naval fights on open water.
+DUELS += [(s, c) for s in ("ss", "ezs80") for c in ("ca", "dd", "ezaegis")]
+DUELS += [("dd", "ca", {"gap": 24}), ("ezaegis", "ca", {"gap": 24}), ("ss", "ca", {"gap": 24}),
+          ("ezsea", "ca"), ("ezmagura", "ca"), ("ezsea", "ss"), ("ezaegis", "dd")]
+# Ships against a shore. (ship, land side, gap)
+SHORE = [(s, t) for s in ("dd", "ezaegis", "ca")
+         for t in ("ezmbt", "e3", "ezifv", "arty", "gun", "powr", "heli", "ezfpv", "ezloiter")]
+SHORE += [("dd", t) for t in ("tsla", "ezcaesar", "ezkrab", "ezhvmlrs", "ezfortgun", "ezrbs15", "ezneptune", "ezrapid76")]
+SHORE += [("ca", t, 24) for t in ("tsla", "ezcaesar", "ezkrab", "ezhvmlrs", "eztos", "ezbrahmos",
+                                  "ezrailgun", "ezfortgun", "ezrbs15", "ezneptune", "ezhvfighter", "ezstrike")]
 # Support units that only shield the side they are added to.
 HOLD = {"mrj"}
 # Countries whose passive bonus changes a unit's own combat numbers.
@@ -108,8 +122,8 @@ UNIT_BONUS = {"germany": "vehicles take 88%", "italy": "ships 85% price", "turke
 
 
 class Battle:
-    def __init__(self, label, left, right, gap=14):
-        self.label, self.sides, self.gap = label, (left, right), gap
+    def __init__(self, label, left, right, gap=14, shore=False):
+        self.label, self.sides, self.gap, self.shore = label, (left, right), gap, shore
         self.water = any(a in SHIPS for side in self.sides for a, _ in side)
 
 
@@ -147,6 +161,8 @@ def battles(actors):
     for entry in DUELS:
         a, b, *options = entry
         out.append(Battle(f"duel: {a} vs {b}", *army(actors, a, b), **(options[0] if options else {})))
+    for a, b, *gap in SHORE:
+        out.append(Battle(f"shore: {a} vs {b}", *army(actors, a, b), gap[0] if gap else 16, shore=True))
     return out
 
 
@@ -192,7 +208,11 @@ def write_map(folder, actors, chunk, bonus, mirror, extra=("", "")):
     for index, battle in enumerate(chunk):
         col, row = index % COLUMNS, index // COLUMNS
         cx, cy = 1 + col * CELL_W + CELL_W // 2, 1 + row * CELL_H + CELL_H // 2
-        if battle.water:
+        if battle.shore:
+            # The first side is the fleet. Its half is water, from one cell past the middle.
+            seaward = -1 if mirror == 0 else 1
+            water.update((cx + seaward * x, y) for x in range(1, 21) for y in range(cy - 12, cy + 13))
+        elif battle.water:
             water.update((x, y) for x in range(cx - 20, cx + 21) for y in range(cy - 12, cy + 13))
         groups = []
         for s, side in enumerate(battle.sides):
@@ -212,10 +232,15 @@ def write_map(folder, actors, chunk, bonus, mirror, extra=("", "")):
                 names.append((name, kind))
                 # A holding side keeps its ground: defences with an escort, and support units.
                 if not buildings and kind not in HOLD:
-                    moves.append(f"{name}>{cx - direction * (battle.gap // 2)}|{cy}")
+                    goal = cx - direction * (battle.gap // 2)
+                    if battle.shore:
+                        # A path into the other terrain fails, so each side goes to its own edge of the shore.
+                        goal = cx + (-1 if mirror == 0 else 1) * (s == 0)
+                    moves.append(f"{name}>{goal}|{cy}")
             for i, kind in enumerate(buildings):
                 name = f"b{index}_{s}_{len(names)}"
-                place(name, kind, owner, front - direction + direction * 3 * (i // 5),
+                # On a shore, buildings stand near the water so that both sides can reach.
+                place(name, kind, owner, (cx + direction * 4 if battle.shore else front - direction) + direction * 3 * (i // 5),
                       cy + 3 * (i % 5) - 3 * (min(len(buildings), 5) // 2))
                 names.append((name, kind))
             place(f"cam{index}_{s}", "camera", owner, cx, cy)

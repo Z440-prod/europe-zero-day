@@ -111,6 +111,11 @@ Player:
 	DamageMultiplier@bonus-usa:
 		Modifier: 88
 		RequiresCondition: bonus-usa
+	ExternalCondition@SHIELD:
+		Condition: ez-shielded
+	DamageMultiplier@SHIELD:
+		Modifier: 50
+		RequiresCondition: ez-shielded
 
 ^Building:
 	ProductionTimeMultiplier@bonus-china:
@@ -215,6 +220,7 @@ EZREAPER:
 		Weapon: EzReaperMissile
 	AmmoPool:
 		Ammo: 8
+		ReloadDelay: 40
 	RevealsShroud:
 		Range: 13c0
 	SpawnActorOnDeath@CRASH:
@@ -264,7 +270,7 @@ EZWINGSWARM:
 	RenderSprites:
 		Image: ezwingtruck
 	Valued:
-		Cost: 1700
+		Cost: 1500
 	Health:
 		HP: 18000
 	Mobile:
@@ -359,7 +365,7 @@ EZAEGIS:
 	Valued:
 		Cost: 1500
 	Health:
-		HP: 90000
+		HP: 65000
 	Mobile:
 		Speed: 88
 	RevealsShroud:
@@ -442,11 +448,11 @@ EZTUCANO:
 	Tooltip:
 		Name: actor-eztucano.name
 	Valued:
-		Cost: 1300
+		Cost: 1250
 	Health:
-		HP: 9500
+		HP: 11000
 	Aircraft:
-		Speed: 190
+		Speed: 175
 		TurnSpeed: 36
 	-Cloak:
 	-WithIdleOverlay@GLOWL:

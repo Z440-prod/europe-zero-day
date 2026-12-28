@@ -11,7 +11,7 @@ Use a scout to reveal distant targets and order the armed drones to attack with 
 
 | Counter | Effect |
 |---|---|
-| Jammer Truck (8 cells) | enemy drones slow to 40%, hit for half and lose health until they fall. Sustained attacks still get through, so add flak or a laser. The Ukrainian raid cannot fire at all inside it |
+| Jammer Truck (8 cells) | enemy drones slow to half speed, hit for half and lose health until they fall. Sustained attacks still get through, so add flak or a laser. The Ukrainian raid cannot fire at all inside it |
 | Point Laser (8 cells) | fast beam, drones only, needs power |
 | Flak truck, SAM | drones are ordinary air targets |
 

@@ -78,6 +78,16 @@ SCENARIOS = {
 MOVES = {"amove": ("ezfpv", [("2tnk", 0, 0)], lambda hp: hp < 75)}
 SCENARIOS.update(MOVES)
 
+# Carriers fire from near their longest range, a scout spotting: the slow drones must still arrive.
+# name: (carrier, cells to the target, jammer beside the target)
+CARRIERS = {
+    "swarm": ("ezswarm", 10, False),
+    "fpvtruck": ("ezfpvtruck", 8, True),
+    "lancet": ("ezlancet", 14, False),
+    "lancetjam": ("ezlancet", 14, True),
+    "wing": ("ezwingswarm", 12, True),
+}
+
 # In these the attacking drone must also die.
 COUNTERS = ("jammer", "laser", "flak")
 
@@ -112,6 +122,17 @@ for i, case in enumerate(manual_cases):
         probes[name] = f"Attack victim{i}" if kind else "ForceAttack Terrain"
     clicked = f"victim{i}" if kind else f"{x + 6}|{y}"
     clicks.append(f"{'+'.join(group)}>{clicked}")
+# Their own row, below the mouse orders.
+carried = {}
+for i, (name, (carrier, reach, jammed)) in enumerate(CARRIERS.items()):
+    x, y = 22 + 34 * i, 114
+    actors += f"\t{name}_a: {carrier}\n\t\tOwner: Multi0\n\t\tLocation: {x - reach},{y}\n"
+    actors += f"\t{name}_d0: 3tnk\n\t\tOwner: Blue\n\t\tLocation: {x},{y}\n"
+    actors += f"\t{name}_s: ezscout\n\t\tOwner: Multi0\n\t\tLocation: {x},{y - 8}\n"
+    if jammed:
+        actors += f"\t{name}_j: mrj\n\t\tOwner: Blue\n\t\tLocation: {x + 2},{y}\n"
+    attacks.append(f"{name}_a>{name}_d0")
+    carried[name] = f"{name}_d0"
 players = "\tPlayerReference@Blue:\n\t\tName: Blue\n\t\tNonCombatant: True\n\t\tFaction: england\n\t\tEnemies: Multi0\n"
 human = "Name: Multi0\n\t\tPlayable: True\n\t\tFaction: Random\n\t\tEnemies: Creeps"
 assert human in text
@@ -123,7 +144,7 @@ text = text.replace("Actors:\n", players + "\nActors:\n" + actors)
     f"\t\tAttacks: {', '.join(attacks)}\n"
     f"\t\tMouseAttacks: {', '.join(clicks)}\n"
     f"\t\tAttackMoves: {', '.join(moves)}\n"
-    f"\t\tWatch: {', '.join(n + s for n in SCENARIOS for s in ('_d0', '_a'))}\n"
+    f"\t\tWatch: {', '.join(n + s for n in SCENARIOS for s in ('_d0', '_a'))}, {', '.join(carried.values())}\n"
     "\t\tResultTick: 400\n\t\tExitTick: 410\n"
     "EZFPV:\n\tDroneOrderProbe:\nEZLOITER:\n\tDroneOrderProbe:\n"
     "3TNK:\n\tHealth:\n\t\tHP: 120000\nWEAP:\n\tHealth:\n\t\tHP: 120000\n")
@@ -135,7 +156,7 @@ if run.returncode:
     sys.exit(run.returncode)
 health = {name: int(value) for name, value in re.findall(r"result (\w+)_d0=(\d+)", log)}
 attackers = {name: int(value) for name, value in re.findall(r"result (\w+)_a=(\d+)", log)}
-failed = len(SCENARIOS) - len(health) + int("HARNESS exit" not in log)
+failed = len(SCENARIOS) + len(CARRIERS) - len(health) + int("HARNESS exit" not in log)
 events = set(log.splitlines())
 for name, order in probes.items():
     if f"HARNESS click {name} {order}" not in events or f"HARNESS fired {name}" not in events:
@@ -151,6 +172,12 @@ for name, (attacker, defenders, ok) in SCENARIOS.items():
         failed += not passed
         against = " + ".join(kind for kind, _, _ in defenders)
         print(f"{'PASS' if passed else 'FAIL'} {name}: {attacker} vs {against} -> {defenders[0][0]} at {health[name]}%, {attacker} at {attackers[name]}%")
+for name, (carrier, reach, jammed) in CARRIERS.items():
+    if name in health:
+        passed = health[name] < 100
+        failed += not passed
+        where = f"{reach} cells{' through a jammer' if jammed else ''}"
+        print(f"{'PASS' if passed else 'FAIL'} {name}: {carrier} at {where} -> 3tnk at {health[name]}%")
 if failed:
     print(log[-3000:])
     sys.exit(1)

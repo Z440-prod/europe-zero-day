@@ -65,7 +65,7 @@ actor-ezarjun =
 
 actor-ezbrahmos =
     .name = BrahMos Launcher
-    .description = Fires one fast, heavy missile at very long range. Needs a spotter and an escort.
+    .description = One fast missile at very long range for tanks and buildings. Poor against soldiers.
 
 actor-eztype10 =
     .name = Type 10
